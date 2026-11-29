@@ -16,69 +16,58 @@
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css?v=8">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Serif+KR:wght@600;700&display=swap">
 <style>
-/* 자료실 (2026-11-29) — 학구적·고급스러운 아카이브 디자인 */
-.arc-sec{background:#F7F3EA;background-image:linear-gradient(rgba(20,40,75,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,40,75,.045) 1px,transparent 1px);background-size:28px 28px;padding:84px 0 96px;border-top:1px solid #E6DCC6}
-.arc-head{text-align:center;max-width:720px;margin:0 auto 46px}
-.arc-kicker{display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;letter-spacing:.32em;color:#9A7B3C;font-weight:700}
-.arc-kicker i{width:46px;height:1px;background:linear-gradient(90deg,transparent,#C9A45C,transparent)}
-.arc-head h2{font-family:"Noto Serif KR",serif;font-weight:700;font-size:clamp(30px,3.6vw,44px);color:#14284B;margin:14px 0 0;letter-spacing:-.01em}
-.arc-head h2 small{display:block;font-family:"Cormorant Garamond","Noto Serif KR",serif;font-style:italic;font-weight:500;font-size:.5em;color:#9A7B3C;letter-spacing:.08em;margin-top:6px}
-.arc-head p{color:#5A6478;margin-top:14px;line-height:1.75}
-.arc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
-.arc-room{background:#FFFDF8;border-radius:6px 18px 18px 6px;box-shadow:0 1px 0 #E9DFC9,0 24px 50px -28px rgba(20,40,75,.45);border:1px solid #E9E1CF;overflow:hidden;position:relative}
-.arc-room::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--rc);box-shadow:inset -2px 0 0 rgba(0,0,0,.15)}
-.arc-room.r1{--rc:#1F4D3F;--rcl:#2E6B57}.arc-room.r2{--rc:#14284B;--rcl:#244A7E}.arc-room.r3{--rc:#6B1E2E;--rcl:#8E2E43}
-.arc-cover{position:relative;padding:28px 26px 24px 36px;color:#fff;background:radial-gradient(420px 160px at 100% 0%,rgba(201,164,92,.28),transparent 60%),linear-gradient(135deg,var(--rc),var(--rcl));min-height:224px}
-.arc-cover::after{content:"";position:absolute;left:36px;right:26px;bottom:16px;height:1px;background:linear-gradient(90deg,rgba(201,164,92,.9),rgba(201,164,92,0))}
-.arc-no{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-style:italic;font-size:17px;letter-spacing:.12em;color:#E8CF94}
-.arc-cover h3{font-family:"Noto Serif KR",serif;font-weight:700;font-size:25px;line-height:1.35;margin:8px 0 12px;letter-spacing:-.01em}
-.arc-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(232,207,148,.7);color:#F6E7C2;background:rgba(255,255,255,.08)}
-.arc-badge.lock::before{content:"";width:10px;height:11px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath fill='%23F6E7C2' d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E")}
-.arc-badge.open::before{content:"";width:7px;height:7px;border-radius:50%;background:#8FE0B8;box-shadow:0 0 8px #8FE0B8}
-.arc-desc{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.82);margin-top:14px}
-.arc-body{padding:20px 22px 24px 32px}
+/* 자료실 (2026-11-29 v2) — 다른 메뉴 페이지와 같은 톤 */
+.arc-sec{background:#fff;padding-top:56px}
+.arc-head{margin-bottom:34px}
+.arc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.arc-room{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.arc-room.r1{--rc:var(--teal);--rt:#E3F4EE}.arc-room.r2{--rc:var(--sky);--rt:#E6F0FB}.arc-room.r3{--rc:var(--coral);--rt:#FFEDE6}
+.arc-cover{padding:24px 24px 20px;background:var(--rt);border-bottom:1px solid var(--line)}
+.arc-no{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--rc)}
+.arc-cover h3{font-size:22px;font-weight:800;line-height:1.35;color:var(--navy);margin:6px 0 12px}
+.arc-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;background:#fff;color:var(--rc);border:1px solid currentColor}
+.arc-badge.lock::before{content:"";width:10px;height:11px;background:currentColor;-webkit-mask:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E");mask:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E")}
+.arc-badge.open::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.arc-desc{font-size:14.5px;line-height:1.65;color:var(--muted);margin-top:12px}
+.arc-body{padding:18px 22px 22px}
 .arc-index{list-style:none;margin:0;padding:0;counter-reset:arc}
-.arc-index li{counter-increment:arc;display:grid;grid-template-columns:auto auto 1fr auto;align-items:baseline;gap:10px;padding:13px 4px;border-bottom:1px dashed #D9CDB2;font-size:14.5px;color:#1E2B42}
-.arc-index li::before{content:counter(arc,decimal-leading-zero);font-family:"Cormorant Garamond","Noto Serif KR",serif;font-style:italic;color:#9A7B3C;font-size:15px}
+.arc-index li{counter-increment:arc;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.arc-index li::before{content:counter(arc,decimal-leading-zero);font-weight:800;color:var(--rc);font-size:13px}
 .arc-index li:last-child{border-bottom:0}
 .arc-index b{font-weight:700;grid-column:3;min-width:0}
-.arc-index em{font-style:normal;font-size:12px;color:#9AA3B2;white-space:nowrap}
-.arc-index li.pending b{color:#3A4760}
-.arc-tag{grid-column:2;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--rc);border:1px solid currentColor;border-radius:4px;padding:1px 6px;opacity:.85}
-.arc-open{width:100%;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:12px;border:1px solid #E2D6BC;background:linear-gradient(#FFFDF8,#F8F2E4);font:inherit;font-weight:800;font-size:15.5px;color:#14284B;cursor:pointer;text-align:left}
-.arc-open:hover{border-color:#C9A45C;box-shadow:0 8px 20px -12px rgba(154,123,60,.6)}
-.arc-open i{margin-left:auto;font-style:normal;color:#B3263E;font-size:19px}
-.arc-lock{width:30px;height:30px;border-radius:50%;flex:none;background:var(--rc) no-repeat center/13px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath fill='%23F6E7C2' d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E")}
+.arc-index em{font-style:normal;font-size:12.5px;color:#9AA3B2;white-space:nowrap}
+.arc-tag{grid-column:2;font-size:11px;font-weight:800;color:var(--rc);background:var(--rt);border-radius:6px;padding:2px 7px}
+.arc-open{width:100%;display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--soft);font:inherit;font-weight:800;font-size:15.5px;color:var(--navy);cursor:pointer;text-align:left}
+.arc-open:hover{border-color:var(--rc);background:#fff;box-shadow:var(--shadow-sm)}
+.arc-open i{margin-left:auto;font-style:normal;color:var(--rc);font-size:19px}
+.arc-lock{width:30px;height:30px;border-radius:50%;flex:none;background:var(--rc) no-repeat center/13px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath fill='%23fff' d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E")}
 .arc-room.unlocked .arc-open{display:none}
-.arc-room.unlocked .arc-badge.lock{border-color:#8FE0B8;color:#D9F5E7}
-.arc-folder{border:1px solid #E6DCC6;border-radius:12px;background:#FFFEFA;overflow:hidden}
-.arc-folder-head{padding:16px 18px 14px;border-bottom:1px solid #EFE6D3;background:linear-gradient(90deg,rgba(201,164,92,.14),transparent)}
-.arc-date{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-style:italic;color:#9A7B3C;font-size:14px;letter-spacing:.08em}
-.arc-folder-head h4{font-family:"Noto Serif KR",serif;font-size:18.5px;color:#14284B;margin:4px 0 2px}
-.arc-folder-head p{font-size:12.5px;color:#7A8396}
+.arc-folder{border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;overflow:hidden}
+.arc-folder-head{padding:15px 18px 13px;border-bottom:1px solid var(--line);background:var(--soft)}
+.arc-date{font-size:12.5px;font-weight:800;color:var(--rc);letter-spacing:.04em}
+.arc-folder-head h4{font-size:17.5px;font-weight:800;color:var(--navy);margin:4px 0 2px}
+.arc-folder-head p{font-size:13px;color:var(--muted)}
 .arc-cols{display:grid;grid-template-columns:1fr;gap:0}
 .arc-cols section{padding:12px 16px 6px}
-.arc-cols section+section{border-top:1px solid #EFE6D3}
-.arc-cols h5{font-size:13px;font-weight:800;color:#9A7B3C;letter-spacing:.06em;margin:4px 0 2px;display:flex;align-items:center;gap:8px}
-.arc-cols h5::after{content:"";flex:1;height:1px;background:#EFE6D3}
-.arc-cols .arc-index li{font-size:13.5px;padding:10px 2px}
-.arc-note{margin:34px auto 0;max-width:760px;text-align:center;font-size:12.5px;color:#7A8396;line-height:1.7}
+.arc-cols section+section{border-top:1px solid var(--line)}
+.arc-cols h5{font-size:13.5px;font-weight:800;color:var(--navy);margin:4px 0 2px;display:flex;align-items:center;gap:8px}
+.arc-cols h5::after{content:"";flex:1;height:1px;background:var(--line)}
+.arc-cols .arc-index li{font-size:14px;padding:10px 2px}
+.arc-note{margin:30px auto 0;max-width:760px;text-align:center;font-size:13px;color:var(--muted);line-height:1.7}
 /* 비밀번호 창 */
-.arc-pw{border:0;padding:0;border-radius:18px;max-width:min(380px,calc(100vw - 32px));width:100%;box-shadow:0 30px 70px rgba(10,20,40,.45)}
-.arc-pw::backdrop{background:rgba(10,20,40,.55);backdrop-filter:blur(3px)}
-.arc-pw-box{padding:28px 26px 22px;background:#FFFDF8;text-align:center}
-.arc-pw-icon{display:block;width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#14284B no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath fill='%23E8CF94' d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E");box-shadow:0 0 0 6px rgba(201,164,92,.25)}
-.arc-pw h3{font-family:"Noto Serif KR",serif;font-size:20px;color:#14284B}
-.arc-pw p{font-size:13.5px;color:#5A6478;margin:6px 0 14px}
-.arc-pw input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;letter-spacing:.3em;text-align:center;padding:12px;border:1px solid #D9CDB2;border-radius:10px;background:#fff}
-.arc-pw input:focus{outline:2px solid #C9A45C;border-color:#C9A45C}
-.arc-pw small{display:block;min-height:18px;margin-top:8px;color:#B3263E;font-weight:700;font-size:12.5px}
+.arc-pw{border:0;padding:0;border-radius:var(--r-md);max-width:min(380px,calc(100vw - 32px));width:100%;box-shadow:var(--shadow)}
+.arc-pw::backdrop{background:rgba(18,41,74,.5)}
+.arc-pw-box{padding:28px 26px 22px;background:#fff;text-align:center}
+.arc-pw-icon{display:block;width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--navy) no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath fill='%23F5B841' d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E")}
+.arc-pw h3{font-size:20px;font-weight:800;color:var(--navy)}
+.arc-pw p{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.arc-pw input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;letter-spacing:.3em;text-align:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.arc-pw input:focus{outline:2px solid var(--sky);border-color:var(--sky);background:#fff}
+.arc-pw small{display:block;min-height:18px;margin-top:8px;color:var(--coral);font-weight:700;font-size:12.5px}
 .arc-pw-btns{display:flex;gap:10px;margin-top:10px}.arc-pw-btns .btn{flex:1}
-@media (max-width:1000px){.arc-grid{grid-template-columns:1fr;max-width:640px;margin:0 auto}.arc-cover{min-height:0}.arc-cols{grid-template-columns:1fr 1fr}.arc-cols section+section{border-top:0;border-left:1px solid #EFE6D3}}
-@media (max-width:640px){.arc-sec{padding:60px 0 80px}.arc-cols{grid-template-columns:1fr}.arc-cols section+section{border-left:0;border-top:1px solid #EFE6D3}.arc-cover h3{font-size:22px}}
+@media (max-width:1000px){.arc-grid{grid-template-columns:1fr;max-width:640px;margin:0 auto}.arc-cols{grid-template-columns:1fr 1fr}.arc-cols section+section{border-top:0;border-left:1px solid var(--line)}}
+@media (max-width:640px){.arc-sec{padding-top:44px}.arc-cols{grid-template-columns:1fr}.arc-cols section+section{border-left:0;border-top:1px solid var(--line)}.arc-cover h3{font-size:20px}}
 </style>
 <script src="assets/season.js?v=3"></script>
 </head>
@@ -107,11 +96,7 @@
 </div></section>
 
 <section class="arc-sec" id="archive"><div class="wrap">
-  <header class="arc-head">
-    <div class="arc-kicker"><span>JUNGBUSAN DONGSIM</span><i></i><span>RESOURCE LIBRARY</span></div>
-    <h2>자료실 <small>Archive</small></h2>
-    <p>열람 권한에 따라 세 개의 자료방으로 나뉩니다. 잠긴 자료방은 안내받은 비밀번호로 열 수 있습니다.</p>
-  </header>
+  <div class="center arc-head"><div class="eyebrow" style="color:var(--teal);justify-content:center">RESOURCE LIBRARY</div><h2 style="margin-top:8px">자료실</h2><p class="lead">열람 권한에 따라 세 개의 자료방으로 나뉩니다. 잠긴 자료방은 안내받은 비밀번호로 열 수 있습니다.</p></div>
 
   <div class="arc-grid">
     <!-- Ⅰ 최신동향 및 교육트렌드 -->
