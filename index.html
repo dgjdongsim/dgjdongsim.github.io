@@ -25,6 +25,15 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"중부산동심","alternateName":"JUNGBUSAN DONGSIM","description":"부산 유치원·어린이집을 위한 유아교육 프로그램, 원내행사, 부모교육, 원 운영 지원","url":"https://jbdongsim.co.kr/","logo":"https://jbdongsim.co.kr/assets/icon-192.png","image":"https://jbdongsim.co.kr/images/hero-3d-9.jpg","telephone":"051-900-4777","foundingDate":"2017","address":{"@type":"PostalAddress","streetAddress":"거제천로18번길 17 2층 (양정동)","addressLocality":"부산진구","addressRegion":"부산광역시","addressCountry":"KR"},"areaServed":"부산광역시","sameAs":["https://pf.kakao.com/_wYFNX","https://blog.naver.com/dongsimbusan"]}</script>
 <script src="assets/season.js?v=3"></script>
 <style id="home-gap">/* 2026-11-29 소통·상담과 공식 채널 사이 간격 축소 */#services{padding-bottom:24px!important}#channels{padding-top:32px!important}@media(max-width:1180px){#services{padding-bottom:20px!important}#channels{padding-top:24px!important}}</style>
+<style id="sem-tab">/* 2026-11-29 태블릿: 세미나 안내를 왼쪽(배지·제목·일정 한 덩어리) + 오른쪽(버튼 세로) 두 칸으로 정리 */
+@media(min-width:601px) and (max-width:1099px){
+ #notice-seminar .seminar-row{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto;column-gap:22px!important;row-gap:10px!important;align-items:start!important}
+ #notice-seminar .seminar-row>.tag{grid-column:1;grid-row:1;justify-self:start;align-self:start}
+ #notice-seminar .seminar-row>div:not(.seminar-actions){grid-column:1;grid-row:2;min-width:0}
+ #notice-seminar .seminar-row>.seminar-actions{grid-column:2;grid-row:1 / span 2;flex-direction:column;align-items:stretch;align-self:center;flex-wrap:nowrap}
+ #notice-seminar .seminar-row>.seminar-actions .btn{justify-content:center;text-align:center}
+ #notice-seminar .seminar-row h3{margin-top:0}
+}</style>
 </head>
 <body data-page="home">
 <a class="sr" href="#main">본문 바로가기</a>
