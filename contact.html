@@ -68,6 +68,12 @@
     <label>문의 내용<textarea name="msg" rows="3" placeholder="궁금한 점을 적어 주세요"></textarea></label>
     <div class="err" id="err"></div>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div class="pv-consent" id="pvConsent">
+      <div class="pv-consent-box"><b>개인정보 수집·이용 안내</b>
+        <ul><li>수집 항목: 성함, 연락처(필수) / 구분, 원 유형, 원 이름, 관심 영역, 문의 내용(선택)</li><li>이용 목적: 상담 연락과 안내</li><li>보유 기간: 상담 완료 후 1년 (삭제 요청 시 바로 파기)</li><li>동의하지 않으셔도 됩니다. 다만 이 신청서로는 접수되지 않으니 전화 051-900-4777로 문의해 주세요.</li></ul>
+        <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침 전체 보기</a></div>
+      <label class="pv-agree"><input type="checkbox" name="agree" id="pvAgree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
+    </div>
     <button class="btn btn-teal" type="submit" id="sendBtn">신청 내용 전송하기</button>
     <p class="fnote">전송하기를 누르면 신청 내용이 중부산동심 대표에게 카카오톡으로 바로 전달됩니다. 적어 주신 정보는 상담 연락에만 사용합니다.</p>
     <div class="result" id="result" hidden>
@@ -102,6 +108,7 @@
       </dl>
     </div>
   </div>
+  <a class="fpriv" href="/privacy" style="display:inline-block;margin:22px 0 0;color:var(--mustard);font-weight:800;font-size:16px;text-decoration:none">개인정보처리방침</a>
   <div class="copy">© 2026 중부산동심. All rights reserved. · 각 프로그램의 이름과 자료는 해당 공급사의 자산입니다.</div>
 </div></footer>
 
@@ -117,5 +124,11 @@
 <script src="assets/site.js?v=area15"></script>
 <script src="assets/visits.js" defer></script>
 <script src="/assets/stats.js" defer></script>
+<style>
+.pv-consent{margin:2px 0 4px}.pv-consent-box{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.pv-consent-box b{color:var(--navy);font-size:14px}.pv-consent-box ul{margin:6px 0 6px;padding-left:18px}.pv-consent-box a{color:var(--sky);font-weight:700;text-decoration:underline}
+.pv-agree{display:flex!important;align-items:center;gap:8px;margin-top:10px;font-weight:800;font-size:14.5px;color:var(--navy);flex-direction:row!important}.pv-agree input{width:18px;height:18px;flex:none;margin:0}
+</style>
+<script>(function(){var f=document.getElementById('form');if(!f)return;f.addEventListener('submit',function(e){var a=document.getElementById('pvAgree');if(a&&!a.checked){e.preventDefault();e.stopImmediatePropagation();var er=document.getElementById('err');if(er){er.style.display='block';er.textContent='개인정보 수집·이용에 동의해 주셔야 신청서를 보낼 수 있습니다.';}a.focus();}},true);})();</script>
 </body>
 </html>
