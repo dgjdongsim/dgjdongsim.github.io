@@ -216,3 +216,10 @@ if (prog) addEventListener('scroll', () => { const h = document.documentElement;
   a.innerHTML = '<i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg></i>대표인사말';
   if (/^\/about(\.html)?\/?$/.test(location.pathname)) a.classList.add('on');
   d.appendChild(a); })();
+
+/* 2026-11-29 하단 메뉴 자료실: PC는 원운영상품과 대표인사말 사이, 태블릿·휴대폰은 맨 오른쪽 */
+(function(){ const d = document.querySelector('nav.dock'); if (!d || d.querySelector('.dock-res')) return;
+  const a = document.createElement('a'); a.className = 'dock-res'; a.dataset.p = 'resources'; a.href = '/resources'; a.setAttribute('aria-label', '자료실');
+  a.innerHTML = '<i><svg viewBox="0 0 24 24"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="M14.500 5.200l4.300-1.100 3.200 15-4.300 1.100z"/><path d="M5.500 8h2M10.500 8h2"/></svg></i>자료실';
+  if (/^\/resources(\.html)?\/?$/.test(location.pathname)) { a.classList.add('on'); d.querySelectorAll('a.on').forEach(x=>x.classList.remove('on')); a.classList.add('on'); }
+  const ab = d.querySelector('.dock-about'); if (ab) d.insertBefore(a, ab); else d.appendChild(a); })();
