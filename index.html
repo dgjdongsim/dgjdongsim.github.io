@@ -53,6 +53,20 @@
  #notice-seminar .sem-when{font-size:clamp(12.5px,calc((100vw - 100px) / 21),15px);letter-spacing:-.02em}
  #notice-seminar .sem-perk{font-size:clamp(13px,calc((100vw - 100px) / 19.5),15.5px);padding:10px 12px;gap:8px}
 }</style>
+<style id="sem-car-css">/* 2026-11-29 세미나 안내 4쪽 넘겨 보기 */
+.sp-car{position:relative;overflow:hidden;border-radius:8px;touch-action:pan-y}
+.sp-track{display:flex;transition:transform .35s ease}
+.seminar-panel .sp-track img.sp-sl{flex:0 0 100%;width:100%;height:auto;border-radius:8px;user-select:none;-webkit-user-drag:none}
+.sp-nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(18,41,74,.72);color:#fff;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);padding:0 0 3px}
+.sp-pv{left:8px}.sp-nx{right:8px}
+.sp-nv[disabled]{opacity:.25;cursor:default}
+.sp-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+.sp-dots{display:flex;gap:7px}
+.sp-dots button{width:9px;height:9px;border-radius:999px;border:0;background:#CBD5E1;padding:0;cursor:pointer;transition:width .2s}
+.sp-dots button.on{width:24px;background:var(--navy)}
+.sp-cnt{font-size:13px;font-weight:700;color:var(--muted)}
+@media(max-width:700px){.sp-nv{width:38px;height:38px;font-size:24px}.sp-pv{left:4px}.sp-nx{right:4px}}
+</style>
 </head>
 <body data-page="home">
 <a class="sr" href="#main">본문 바로가기</a>
@@ -110,7 +124,7 @@
 </div>
 
 <div id="seminar-20261209" class="seminar-overlay" role="dialog" aria-modal="true" aria-label="12월 9일 AI가 도와줄지니 세미나 안내">
-  <div class="seminar-panel"><a class="seminar-close" href="#notice-seminar" aria-label="세미나 안내 닫기">×</a><h2>12월 9일 AI가 도와줄지니 세미나</h2><img src="images/seminar-20261209.jpg" alt="12월 9일 수요일 오전 10시 30분과 오후 2시, 거제교회 드림문화센터 5층 교육장. AI가 도와줄지니 나답게 빛나는 오리엔테이션 세미나 안내 포스터" width="678" height="960"><div class="seminar-panel-actions"><a class='btn btn-yellow' href='/contact#quick-contact'>참석 신청·문의</a><button type="button" class="btn btn-line" id="semShare" style="font-family:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--navy);color:var(--navy);line-height:inherit">교육 링크 공유</button></div></div>
+  <div class="seminar-panel"><a class="seminar-close" href="#notice-seminar" aria-label="세미나 안내 닫기">×</a><h2>12월 9일 AI가 도와줄지니 세미나</h2><div class="sp-car" id="spCar"><div class="sp-track"><img class="sp-sl" src="images/seminar-20261209.jpg" alt="12월 9일 수요일 오전 10시 30분과 오후 2시, 거제교회 드림문화센터 5층 교육장. AI가 도와줄지니 나답게 빛나는 오리엔테이션 세미나 안내 포스터" width="678" height="960"><img class="sp-sl" src="images/seminar-20261209-2.jpg" alt="AI가 도와줄지니 미리보기 2쪽: 1. 무럭무럭 마을, 2. 우리원 집들이" width="1017" height="1440" loading="lazy"><img class="sp-sl" src="images/seminar-20261209-3.jpg" alt="AI가 도와줄지니 미리보기 3쪽: 3. 꼬마능력자, 4. 두근두근 총출동" width="1017" height="1440" loading="lazy"><img class="sp-sl" src="images/seminar-20261209-4.jpg" alt="AI가 도와줄지니 미리보기 4쪽: 5. 교사 소개 영상, 6. 엔딩 영상" width="1017" height="1440" loading="lazy"></div><button type="button" class="sp-nv sp-pv" aria-label="이전 쪽">‹</button><button type="button" class="sp-nv sp-nx" aria-label="다음 쪽">›</button></div><div class="sp-bar"><div class="sp-dots"><button type="button" aria-label="1쪽" class="on"></button><button type="button" aria-label="2쪽"></button><button type="button" aria-label="3쪽"></button><button type="button" aria-label="4쪽"></button></div><span class="sp-cnt">1 / 4</span></div><div class="seminar-panel-actions"><a class='btn btn-yellow' href='/contact#quick-contact'>참석 신청·문의</a><button type="button" class="btn btn-line" id="semShare" style="font-family:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--navy);color:var(--navy);line-height:inherit">교육 링크 공유</button></div></div>
 </div>
 
 <section class="mbook" id="morning-books" aria-label="원장님이 읽는 아침책방"></section>
@@ -204,5 +218,11 @@
 function toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:99999;background:#12294A;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25)';document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
 function copy(){var s=title+'\n'+text+'\n'+url;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){toast('교육 링크를 복사했습니다. 카카오톡 등에 붙여넣어 보내 주세요.')},function(){prompt('아래 링크를 복사해 주세요',url)})}else{prompt('아래 링크를 복사해 주세요',url)}}
 b.addEventListener('click',function(){if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(e){if(e&&e.name!=='AbortError')copy()})}else copy()});})();</script>
+<script>(function(){var c=document.getElementById('spCar');if(!c)return;var t=c.querySelector('.sp-track'),n=t.children.length,i=0,pv=c.querySelector('.sp-pv'),nx=c.querySelector('.sp-nx'),dots=[].slice.call(document.querySelectorAll('.sp-dots button')),cnt=document.querySelector('.sp-cnt');
+function go(k){i=Math.max(0,Math.min(n-1,k));t.style.transform='translateX('+(-100*i)+'%)';pv.disabled=i===0;nx.disabled=i===n-1;dots.forEach(function(d,j){d.classList.toggle('on',j===i)});if(cnt)cnt.textContent=(i+1)+' / '+n}
+pv.addEventListener('click',function(){go(i-1)});nx.addEventListener('click',function(){go(i+1)});dots.forEach(function(d,j){d.addEventListener('click',function(){go(j)})});
+var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+document.addEventListener('keydown',function(e){if(location.hash!=='#seminar-20261209')return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+window.addEventListener('hashchange',function(){if(location.hash==='#seminar-20261209')go(0)});go(0);})();</script>
 </body>
 </html>
