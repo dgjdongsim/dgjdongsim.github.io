@@ -11,7 +11,7 @@
     off = localStorage.getItem('jb-notrack') === '1';
   } catch (e) {}
   window.JBStats = { off: off, track: function (name, params) { if (off) return; try { if (window.gtag && GA_ID) gtag('event', name, params || {}); } catch (e) {} } };
-  if (off) { if (/[?&]notrack=1\b/.test(location.search)) setTimeout(function () { alert('이 기기는 이제 홈페이지 통계에서 제외됩니다.'); }, 300); return; }
+  if (off) { if (/[?&]notrack=1\b/.test(location.search)) window.addEventListener('load', function () { var d = document.createElement('div'); d.textContent = '이 기기는 홈페이지 통계에서 제외됩니다.'; d.style.cssText = 'position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:99999;background:#12294A;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25)'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4000); }); return; }
   function load(src, cb) { var s = document.createElement('script'); s.async = true; s.src = src; if (cb) s.onload = cb; document.head.appendChild(s); }
   // 네이버 애널리틱스
   window.wcs_add = window.wcs_add || {}; window.wcs_add['wa'] = NAVER_WA;
