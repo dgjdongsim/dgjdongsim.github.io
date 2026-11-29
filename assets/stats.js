@@ -2,7 +2,7 @@
    내부 접속 제외: 한 번 https://jbdongsim.co.kr/?notrack=1 로 들어오면 그 기기·브라우저는 통계에서 빠짐 (?notrack=0 으로 해제) */
 (function () {
   var NAVER_WA = '8c47d739786a28';
-  var GA_ID = ''; // 예: 'G-XXXXXXXXXX'
+  var GA_ID = 'G-WM6P2QE5QQ'; // 구글 애널리틱스 (nyk150829@gmail.com, 계정 중부산동심)
   var off = false;
   try {
     var q = location.search;
