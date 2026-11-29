@@ -809,3 +809,13 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 .dock a.dock-res.on i{background:var(--navy)}.dock a.dock-res.on svg{stroke:#fff}
 /* 2026-11-29 아침책방 아이콘 다시 표시 (태블릿·휴대폰) */
 @media(max-width:1180px){.dock a.dock-res{display:grid!important}}
+
+/* 2026-11-29 상단 메뉴: 자료실 추가 + 모든 메뉴 글자 높이 한 줄로 맞춤 (두 줄 메뉴의 작은 글씨는 아래에 따로) */
+@media(min-width:1081px){
+ .top nav.main{align-items:center}
+ .top nav.main>a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:46px;min-height:46px;padding-top:0!important;padding-bottom:0!important;line-height:1.2}
+ .top nav.main>a.support-nav-link{position:relative;flex-direction:row;line-height:1.2}
+ .top nav.main>a.support-nav-link span{line-height:1.2}
+ .top nav.main>a.support-nav-link small{position:absolute;left:0;right:0;top:calc(50% + 11px);text-align:center;transform:none;line-height:11px}
+}
+@media(min-width:1181px){.top nav.main{gap:2px}.top nav.main>a{padding-left:9px!important;padding-right:9px!important}.top nav.main>a.nav-book{margin:0 12px}}
