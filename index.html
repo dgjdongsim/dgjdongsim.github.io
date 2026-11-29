@@ -34,6 +34,10 @@
  #notice-seminar .seminar-row>.seminar-actions .btn{justify-content:center;text-align:center}
  #notice-seminar .seminar-row h3{margin-top:0}
 }</style>
+<style id="sem-pin-css">/* 2026-11-29 세미나 안내 강조: 왼쪽 위 고정핀 */
+#notice-seminar{position:relative;overflow:visible}
+#notice-seminar .sem-pin{position:absolute;left:6px;top:-22px;width:52px;height:52px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3CradialGradient%20id%3D'h'%20cx%3D'38%25'%20cy%3D'32%25'%20r%3D'70%25'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23FF8A7A'%2F%3E%3Cstop%20offset%3D'.55'%20stop-color%3D'%23E53935'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23A61B1B'%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D'n'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%239AA3AE'%2F%3E%3Cstop%20offset%3D'.5'%20stop-color%3D'%23F2F4F7'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%237D8792'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D'M31%2040%20L33%2040%20L32.6%2062%20L31.4%2062%20Z'%20fill%3D'url(%23n)'%2F%3E%3Cellipse%20cx%3D'32'%20cy%3D'38.5'%20rx%3D'13'%20ry%3D'4.5'%20fill%3D'%23B71C1C'%2F%3E%3Cpath%20d%3D'M23%2022%20Q32%2026%2041%2022%20L39%2037%20Q32%2040%2025%2037%20Z'%20fill%3D'url(%23h)'%2F%3E%3Cellipse%20cx%3D'32'%20cy%3D'20'%20rx%3D'15'%20ry%3D'11'%20fill%3D'url(%23h)'%2F%3E%3Cellipse%20cx%3D'27'%20cy%3D'16'%20rx%3D'5'%20ry%3D'3'%20fill%3D'%23fff'%20opacity%3D'.55'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transform:rotate(-28deg);transform-origin:50% 90%;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.35));z-index:5;pointer-events:none}
+@media(max-width:600px){#notice-seminar .sem-pin{width:44px;height:44px;left:4px;top:-19px}}</style>
 </head>
 <body data-page="home">
 <a class="sr" href="#main">본문 바로가기</a>
@@ -73,7 +77,7 @@
     <a aria-label='영아·오감놀이 교육 프로그램 보기' class='pin pin-link' href='/programs?area=%EC%98%81%EC%95%84%C2%B7%EC%98%A4%EA%B0%90%EB%86%80%EC%9D%B4' style='left:14.3%;top:40%'>영아·오감놀이</a>
   </div>
   <div class="notice-stack">
-  <div class="notice" id="notice-seminar"><div class="box">
+  <div class="notice" id="notice-seminar"><span class="sem-pin" aria-hidden="true"></span><div class="box">
   <div class="row seminar-row"><span class="tag o">📢 12월 9일 세미나 일정</span><div><h3>AI가 도와줄지니(나답게 오리엔테이션)</h3><p>2026년 12월 9일(수) 오전 10시 30분 · 오후 2시 · 원장님 대상<br>거제교회 드림문화센터 5층 교육장</p></div><div class="seminar-actions"><a class="btn btn-navy btn-sm" href="#seminar-20261209">일정 보기</a><a class="btn btn-line btn-sm" href="https://empower-ot-2027.sera1213.chatgpt.site/" target="_blank" rel="noopener noreferrer">세미나 자세히보기</a></div></div>
 </div></div>
   <div class="notice gift-notice" id="seasonal-gifts"><div class="box">
@@ -98,7 +102,7 @@
 
 <section class="stats"><div class="wrap"><div class="grid">
   <div class="stat"><b>2017<small>년</small></b><span>설립</span></div>
-  <div class="stat"><b><span data-n="programs">19</span><small>개</small></b><span>영유아교육프로그램</span></div>
+  <div class="stat"><b><span data-n="programs">28</span><small>개</small></b><span>영유아교육프로그램</span></div>
   <div class="stat"><b>30<small>여종</small></b><span>찾아가는 원내행사</span></div>
   <div class="stat"><b>부산</b><span>유치원 · 어린이집 방문 상담</span></div>
 </div></div></section>
