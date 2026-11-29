@@ -174,7 +174,7 @@ if (form) {
     const show = ok => { if (title) title.textContent = ok ? '신청 내용이 전송되었습니다. 확인 후 빠르게 연락드리겠습니다.' : '전송이 잘 되지 않았습니다. 아래 방법으로 보내 주세요.'; if (btns) btns.style.display = ok ? 'none' : ''; r.hidden = false; r.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     if (btn) { btn.disabled = true; btn.textContent = '전송 중…'; }
     fetch(FORM_API, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
-      .then(res => res.json()).then(d => { show(!!(d && d.ok)); if (d && d.ok) { form.reset(); } })
+      .then(res => res.json()).then(d => { show(!!(d && d.ok)); if (d && d.ok) { form.reset(); try { window.JBStats && JBStats.track('generate_lead', { form: 'contact' }); } catch (e) {} } })
       .catch(() => show(false))
       .finally(() => { if (btn) { btn.disabled = false; btn.textContent = '신청 내용 전송하기'; } });
   });
