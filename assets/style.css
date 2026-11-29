@@ -820,9 +820,9 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 }
 @media(min-width:1181px){.top nav.main{gap:2px}.top nav.main>a{padding-left:9px!important;padding-right:9px!important}.top nav.main>a.nav-book{margin:0 12px}}
 
-/* 2026-11-29 로고와 '중부산동심' 글자 높이 맞춤 (글자 묶음의 실제 가운데를 로고 가운데에) */
-header.top .brand>div{position:relative;top:5px}
-@media(max-width:600px){header.top .brand>div{top:4px}}
+/* 2026-11-29 로고 윗변과 '중부산동심' 글자 윗끝을 한 줄로 맞춤 (PC·태블릿·휴대폰) */
+header.top .brand>div{position:relative;top:2px}
+@media(max-width:600px){header.top .brand>div{top:2px}}
 
 /* 2026-11-29 대표님 요청: PC(1181px 이상)에서는 하단 고정 메뉴 숨김. 태블릿·휴대폰은 그대로 */
 @media(min-width:1181px){.dock{display:none!important}footer{padding-bottom:48px!important}}

@@ -1,5 +1,5 @@
 /* 중부산동심 움직이는 로고 (2026-11-29 v3)
-   앞면 = 원래 로고 그림을 해·새싹·책·반짝이 층으로 나눠 함께 움직임, 10초마다 한 바퀴 돌며 뒷면 "동심"이 스쳐 보임 */
+   앞면 = 원래 로고 그림을 해·새싹·책·반짝이 층으로 나눠 함께 움직임, 10초마다 한 바퀴 돌며 뒷면 "동심"에서 0.8초 멈춤 */
 (function () {
   if (window.__jbLogo) return; window.__jbLogo = 1;
   var V = '4';
@@ -25,9 +25,9 @@
     '.jl-spark{animation:jlTw 1s ease-in-out infinite alternate}',
     '.jl-shadow{position:absolute;left:12%;width:76%;bottom:calc(var(--s)*-.16);height:calc(var(--s)*.12);border-radius:50%;background:radial-gradient(closest-side,rgba(18,41,74,.35),rgba(18,41,74,0));animation:jlShadow 10s ease-in-out infinite}',
     /* 회전: 한 바퀴 바로 돌아 나옴 (뒷면은 스쳐 지나감) */
-    '@keyframes jlTurn{0%{transform:translateY(0) rotateX(6deg) rotateY(-14deg)}16%{transform:translateY(calc(var(--s)*-.05)) rotateX(-3deg) rotateY(14deg)}32%{transform:translateY(0) rotateX(6deg) rotateY(-14deg)}48%{transform:translateY(calc(var(--s)*-.05)) rotateX(-3deg) rotateY(14deg)}60%{transform:translateY(calc(var(--s)*-.06)) rotateX(0) rotateY(-14deg)}72%{transform:translateY(0) rotateX(6deg) rotateY(346deg)}86%{transform:translateY(calc(var(--s)*-.05)) rotateX(-3deg) rotateY(374deg)}100%{transform:translateY(0) rotateX(6deg) rotateY(346deg)}}',
-    '@keyframes jlShadow{0%,32%,72%,100%{transform:scale(1);opacity:1}16%,48%,86%{transform:scale(.9);opacity:.8}60%{transform:scale(.85);opacity:.7}}',
-    '@keyframes jlShine{0%,74%{left:-60%}84%,100%{left:130%}}',
+    '@keyframes jlTurn{0%{transform:translateY(0) rotateX(6deg) rotateY(-14deg)}16%{transform:translateY(calc(var(--s)*-.05)) rotateX(-3deg) rotateY(14deg)}32%{transform:translateY(0) rotateX(6deg) rotateY(-14deg)}48%{transform:translateY(calc(var(--s)*-.05)) rotateX(-3deg) rotateY(14deg)}58%{transform:translateY(calc(var(--s)*-.06)) rotateX(0) rotateY(-14deg)}65%,73%{transform:translateY(calc(var(--s)*-.06)) rotateX(0) rotateY(180deg)}80%{transform:translateY(0) rotateX(6deg) rotateY(346deg)}90%{transform:translateY(calc(var(--s)*-.05)) rotateX(-3deg) rotateY(374deg)}100%{transform:translateY(0) rotateX(6deg) rotateY(346deg)}}',
+    '@keyframes jlShadow{0%,32%,80%,100%{transform:scale(1);opacity:1}16%,48%,90%{transform:scale(.9);opacity:.8}58%,73%{transform:scale(.85);opacity:.7}}',
+    '@keyframes jlShine{0%,81%{left:-60%}91%,100%{left:130%}}',
     '@keyframes jlGlow{from{transform:scale(.85);opacity:.5}to{transform:scale(1.25);opacity:1}}',
     '@keyframes jlSun{to{transform:rotate(360deg)}}',
     '@keyframes jlSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}',
