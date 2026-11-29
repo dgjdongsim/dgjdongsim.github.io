@@ -823,3 +823,6 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 /* 2026-11-29 로고와 '중부산동심' 글자 높이 맞춤 (글자 묶음의 실제 가운데를 로고 가운데에) */
 header.top .brand>div{position:relative;top:5px}
 @media(max-width:600px){header.top .brand>div{top:4px}}
+
+/* 2026-11-29 대표님 요청: PC(1181px 이상)에서는 하단 고정 메뉴 숨김. 태블릿·휴대폰은 그대로 */
+@media(min-width:1181px){.dock{display:none!important}footer{padding-bottom:48px!important}}
