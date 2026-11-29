@@ -1,7 +1,7 @@
 (() => {
 const AREAS = [
-  ['사회정서','images/area-01.png'],['영어','images/area-02.png'],['독서','images/area-03.png'],['과학','images/area-04.png'],['미술','images/area-05.png'],['영아반','images/area-06.png'],
-  ['코딩','images/area-07.png'],['누리과정','images/area-08.png'],['생태','images/area-09.png'],['디지털·AI','images/area-10.png'],['PBL프로젝트','images/area-11.png'],['한글·수','images/area-12.png']
+  ['사회정서','images/area-01.png'],['영어','images/area-02.png'],['독서·문해력','images/area-03.png'],['과학','images/area-04.png'],['미술','images/area-05.png'],['영아·오감놀이','images/area-06.png'],
+  ['코딩·AI','images/area-07.png'],['누리과정','images/area-08.png'],['생태','images/area-09.png'],['PBL프로젝트','images/area-11.png'],['한글·수','images/area-12.png']
 ];
 const PROGRAMS = [
   {area:'사회정서', name:'셀업키즈 (SEL UP)', vendor:'신한에듀', target:'유아반전용', ages:['유아'], intro:'K-SEL 5대 역량을 놀이로 키우는 사회정서학습 프로그램입니다.', points:['K-SEL 5대 핵심역량 중심','1~3단계 사회정서 성장','SEL 그림책·게임·마음 일기장','매일 아침 클래스 타임 카드']},
@@ -10,22 +10,22 @@ const PROGRAMS = [
   {area:'영어', name:'티키토키', vendor:'비상교육', target:'영아반전용', ages:['영아'], intro:'이해한 영어를 직접 말하게 하는 발화 중심 유아 영어 프로그램입니다.', points:['하루 10분 4STEP 루틴 (데일리송·챈트·스토리·노래)','스토리 애니메이션으로 이해하고 챈트로 익히기','스피킹북·이중언어 그림책·워크북·포스터','QR 영상과 디지털 라이브러리로 가정 연계']},
   {area:'영어', name:'점핑잉글리시', vendor:'', target:'4~7세', ages:['영아','유아'], intro:'매일 듣고 따라 하며 배우는 4~7세 영어 프로그램입니다.', points:['4~7세 단계별 교재','동화·파닉스·문형 영상','회화·단어 영상 콘텐츠','매일 노출·반복 학습']},
   {area:'영어', name:'원어민 영어수업', vendor:'', target:'유치원·어린이집', ages:['영아','유아'], points:['원어민 선생님이 진행하는 영어 수업','노래·놀이·체험 활동으로 자연스러운 영어 노출','수업 구성과 시범수업은 상담으로 안내']},
-  {area:'독서', name:'책보플러스', vendor:'키즈엠', target:'만 2~5세', ages:['영아','유아'], intro:'그림책 한 권을 읽고, 말하고, 만들며 문해 놀이로 깊이 만납니다.', points:['매월 그림책 2권·놀이책·말잼 키트','표지·그림·어휘를 살피는 단계별 읽기','말잼 챈트·카드로 어휘 말하기','흥미→이해→표현→확장 4단계 수업','연령별 연간 구성과 교실용 놀이 자료']},
-  {area:'독서', name:'이야기모자', vendor:'키즈엠', target:'만 2~5세', ages:['영아','유아'], intro:'아이가 책 속 주인공이 되어 이야기를 몸과 말로 경험하는 독서 프로그램입니다.', points:['만 2세 감각부터 5세 표현 독서까지','주 1회 마음 읽기·문해·몸·퀴즈 놀이','월 그림책 3권 (만 2세는 2권)','매일 독서 E-Book 17권과 가정 연계','안전·전래·사회정서·역사·직업 주제']},
-  {area:'독서', name:'세힘', vendor:'비상교육', target:'영아 ~ 유아', ages:['영아','유아'], intro:'그림책을 읽은 뒤 손과 몸으로 이야기의 장면을 다시 만나는 책놀이입니다.', points:['그림책 장면을 관찰하고 이야기 나누기','스티커 붙이기·그리기 등 참여형 책놀이','인물과 상황을 상상하고 자기 말로 표현','책 읽기를 놀이·체험 활동으로 연결']},
+  {area:'독서·문해력', name:'책보플러스', vendor:'키즈엠', target:'만 2~5세', ages:['영아','유아'], intro:'그림책 한 권을 읽고, 말하고, 만들며 문해 놀이로 깊이 만납니다.', points:['매월 그림책 2권·놀이책·말잼 키트','표지·그림·어휘를 살피는 단계별 읽기','말잼 챈트·카드로 어휘 말하기','흥미→이해→표현→확장 4단계 수업','연령별 연간 구성과 교실용 놀이 자료']},
+  {area:'독서·문해력', name:'이야기모자', vendor:'키즈엠', target:'만 2~5세', ages:['영아','유아'], intro:'아이가 책 속 주인공이 되어 이야기를 몸과 말로 경험하는 독서 프로그램입니다.', points:['만 2세 감각부터 5세 표현 독서까지','주 1회 마음 읽기·문해·몸·퀴즈 놀이','월 그림책 3권 (만 2세는 2권)','매일 독서 E-Book 17권과 가정 연계','안전·전래·사회정서·역사·직업 주제']},
+  {area:'독서·문해력', name:'세힘', vendor:'비상교육', target:'영아 ~ 유아', ages:['영아','유아'], intro:'그림책을 읽은 뒤 손과 몸으로 이야기의 장면을 다시 만나는 책놀이입니다.', points:['그림책 장면을 관찰하고 이야기 나누기','스티커 붙이기·그리기 등 참여형 책놀이','인물과 상황을 상상하고 자기 말로 표현','책 읽기를 놀이·체험 활동으로 연결']},
   {area:'과학', name:'도대체과학연구소', vendor:'키즈엠', target:'유아 · STEP 1~3', ages:['유아'], intro:'변인 모둠 재료로 스스로 차이를 발견하는 유아 과학 프로그램입니다.', points:['재료를 바꿔 보는 변인 실험','젤리아이 디지털 실험실','원리·생물·실험 연구소','매월 사이언스 데이 행사']},
   {area:'과학', name:'엉뚱한 과학', vendor:'레몬에듀', target:'유아', ages:['유아'], intro:'질문하고 탐구하며 함께 살아가는 미래형 유아 과학입니다.', points:['주차별 자기주도·협동·문화·환경','1~3단계 변인 제공 탐구','물리·화학·생명 탐구 교구']},
   {area:'미술', name:'꼬모아르떼', vendor:'비상교육', target:'4세~7세', ages:['영아','유아'], intro:'아이의 표현이 작품이 되는 비상교육 유아 미술 프로그램입니다.', points:['생각→표현→기록→공유 4단계 미술','월 3회 생활 주제 + 4주차 퓨전아르떼','매월 단계별 드로잉 북, KC 인증 재료','AI 도슨트·갤러리로 작품 기록·감상']},
   {area:'미술', name:'드아트빌', vendor:'신한에듀', target:'유아', ages:['유아'], intro:'생각하고 표현하는 디자인 미술 놀이 프로그램입니다.', points:['다양한 유형의 화지 활동','스스로 고른 재료로 표현','나만의 작품 만들기']},
   {area:'미술', name:'프레아트빌', vendor:'신한에듀', target:'만1~2세', ages:['영아'], intro:'색을 만지고 마음을 표현하는 만1~2세 영아 미술입니다.', points:['색과 재료를 손으로 만지는 감각 표현','소리·움직임과 함께하는 표현','결과보다 과정을 즐기는 미술']},
-  {area:'영아반', name:'오플레이', vendor:'신한에듀', target:'만 1~2세', ages:['영아'], intro:'두뇌 발달과 오감 자극을 돕는 영아 첫놀이 프로그램입니다.', points:['Step별 오감 놀잇감','모양 블록 넣기·끌차 놀이','톱니바퀴책 등 놀이 그림책','말놀이 그림책·자연친구책·안전화보']},
-  {area:'영아반', name:'플레이콩', vendor:'키즈엠', target:'만 1~2세', ages:['영아'], intro:'영아의 진짜 놀이를 지원하는 오감과 상상 놀이 프로그램입니다.', points:['만 1세 알콩이 오감놀이','만 2세 달콩이 상상놀이','놀이 그림책·실사책·퍼포먼스 DAY','매월 플라스틱 없는 놀잇감 3종','기본생활·안전교육 카드']},
-  {area:'영아반', name:'하임슐레', vendor:'비상교육', target:'영아', ages:['영아'], intro:'놀이로 시작하는 영아 발달과업 프로그램입니다.', points:['K-DST 기반 5대 발달 영역 설계','신체·언어·인지·사회성·자조','흥미 교구→발달과업 교구→워크북','매호 발달과업 교구 2종·흥미 교구 1종','문해력 그림책·놀이 레시피','성장에 맞춰 깊어지는 5단계·KC 인증']},
-  {area:'코딩', name:'챗키드로', target:'유아 · STEP 1~3', ages:['유아'], intro:'챗GPT와 AI 코딩을 융합한 유아 코딩 로봇 수업입니다.', points:['3단계 코딩 로봇·드론·블록','원에서 1인 1교구 수업','수료 후 가정으로 지급','가정용 앱·디지털 워크북']},
+  {area:'영아·오감놀이', name:'오플레이', vendor:'신한에듀', target:'만 1~2세', ages:['영아'], intro:'두뇌 발달과 오감 자극을 돕는 영아 첫놀이 프로그램입니다.', points:['Step별 오감 놀잇감','모양 블록 넣기·끌차 놀이','톱니바퀴책 등 놀이 그림책','말놀이 그림책·자연친구책·안전화보']},
+  {area:'영아·오감놀이', name:'플레이콩', vendor:'키즈엠', target:'만 1~2세', ages:['영아'], intro:'영아의 진짜 놀이를 지원하는 오감과 상상 놀이 프로그램입니다.', points:['만 1세 알콩이 오감놀이','만 2세 달콩이 상상놀이','놀이 그림책·실사책·퍼포먼스 DAY','매월 플라스틱 없는 놀잇감 3종','기본생활·안전교육 카드']},
+  {area:'영아·오감놀이', name:'하임슐레', vendor:'비상교육', target:'영아', ages:['영아'], intro:'놀이로 시작하는 영아 발달과업 프로그램입니다.', points:['K-DST 기반 5대 발달 영역 설계','신체·언어·인지·사회성·자조','흥미 교구→발달과업 교구→워크북','매호 발달과업 교구 2종·흥미 교구 1종','문해력 그림책·놀이 레시피','성장에 맞춰 깊어지는 5단계·KC 인증']},
+  {area:'코딩·AI', name:'챗키드로', target:'유아 · STEP 1~3', ages:['유아'], intro:'챗GPT와 AI 코딩을 융합한 유아 코딩 로봇 수업입니다.', points:['3단계 코딩 로봇·드론·블록','원에서 1인 1교구 수업','수료 후 가정으로 지급','가정용 앱·디지털 워크북']},
   {area:'누리과정', name:'누리과정 플러스', vendor:'비상교육', target:'3~5세', ages:['유아'], intro:'누리과정 36개 주제를 담은 유아학교 통합 프로그램입니다.', points:['누리과정 36개 주제','실물 재료·EBS 누리샘 연계','영역별 활동 자료·지도서','가정 연계 자료 제공']},
   {area:'생태', name:'초록별 도보미', vendor:'나은교육', target:'만1세~만5세', ages:['영아','유아'], intro:'자연놀이와 탄소중립을 배우는 통합 환경 교육입니다.', points:['자연놀이·탄소중립 2영역','돋보기·씨앗 심기 키트','분리배출함·기후 변화 실험','워크북·디지털 콘텐츠·가정 연계 QR']},
-  {area:'디지털·AI', name:'테비박스', vendor:'에듀앤플레이', target:'유아 기관', ages:['유아'], intro:'놀이 중심 유아기관 통합 디지털 플랫폼입니다.', points:['매월 무료 콘텐츠 업데이트','누리과정·에듀·아트 BOX','AR 동물랜드 카드','테비홈 가정 연계']},
-  {area:'디지털·AI', name:'젤리아이', vendor:'키즈엠', target:'유아', ages:['유아'], intro:'오프라인과 AI 디지털을 잇는 유아 통합 플랫폼입니다.', points:['온·오프라인 블렌디드 학습','독서·한글·수학·영어·과학','한글·수학 어드벤처와 연동','젤리홈 가정 연계']},
+  {area:'코딩·AI', name:'테비박스', vendor:'에듀앤플레이', target:'유아 기관', ages:['유아'], intro:'놀이 중심 유아기관 통합 디지털 플랫폼입니다.', points:['매월 무료 콘텐츠 업데이트','누리과정·에듀·아트 BOX','AR 동물랜드 카드','테비홈 가정 연계']},
+  {area:'코딩·AI', name:'젤리아이', vendor:'키즈엠', target:'유아', ages:['유아'], intro:'오프라인과 AI 디지털을 잇는 유아 통합 플랫폼입니다.', points:['온·오프라인 블렌디드 학습','독서·한글·수학·영어·과학','한글·수학 어드벤처와 연동','젤리홈 가정 연계']},
   {area:'PBL프로젝트', name:'나은프로젝트', vendor:'나은교육', target:'유아', ages:['유아'], intro:'6주 동안 한 주제를 깊이 탐구하는 프로젝트 수업입니다.', points:['6주 단위 프로젝트 수업','전시로 배움 나누기','부모참관 수업으로 마무리']},
   {area:'PBL프로젝트', name:'한국프로젝트', vendor:'한국프로젝트출판사', target:'만 2~5세', ages:['영아','유아'], intro:'아이가 직접 질문하고 탐구하며 생각을 나누는 프로젝트 수업입니다.', points:['연 5회 주제 프로젝트','기대해·가게놀이·화가·동시·마무리','주제별 4주 수업 분량','온라인 교사 교육과 교사 지원 자료']},
   {area:'한글·수', label:'한글', name:'한글어드벤처', vendor:'키즈엠', target:'만 3~5세', ages:['유아'], intro:'자음 모음 캐릭터 스토리로 배우는 한글 수업입니다.', points:['매일 10분 데일리 콘텐츠','소리 중심 파닉스 커리큘럼','자음 모음 캐릭터 스토리','TV조선 3년간 전국 방영']},
@@ -40,6 +40,12 @@ const page = document.body.dataset.page || 'home';
 const icon = a => AREAS.find(x => x[0] === a)[1];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const q = new URLSearchParams(location.search);
+// 2026-11-29 영역 이름 변경·통합: 예전 주소(?area=독서 등)도 새 이름으로 연결
+const AREA_ALIAS = {'독서':'독서·문해력','영아반':'영아·오감놀이','코딩':'코딩·AI','디지털·AI':'코딩·AI'};
+const areaOf = n => (n && AREA_ALIAS[n]) || n;
+const qArea = areaOf(q.get('area'));
+// 첫 화면·교육 프로그램 인포그래픽 11개 영역 위치 (그림 images/hero-3d-11.jpg 기준, % 좌표)
+const HERO_HOTS = [["독서·문해력",21.5,5.6,15,21],["영어",42.3,1.7,15,21],["과학",62,6.7,15,21],["미술",76.8,19.8,15,21],["누리과정",80.1,40.5,15,21],["생태",70.6,61,15,21],["한글·수",51.8,71.3,15,21],["PBL프로젝트",31.3,71.3,15,21],["코딩·AI",13,60.3,15,21],["사회정서",4.2,40.7,15,21],["영아·오감놀이",6.8,20.8,15,21]];
 
 // 메뉴 표시
 $$('[data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === page || a.dataset.p2 === page));
@@ -56,6 +62,7 @@ if (tiles) {
   areaGuide.innerHTML = '<div class="area-guide-head"><span>2027 교육 프로그램 자료 미리보기</span><button type="button" class="area-guide-close" aria-label="팝업 닫기">×</button></div><div class="area-guide-body"></div>';
   document.body.append(areaGuide);
   const openAreaGuide = n => {
+    n = areaOf(n);
     const list = PROGRAMS.filter(p => p.area === n);
     areaGuide.querySelector('.area-guide-body').innerHTML = `
       <div class="area-guide-title"><img src="${icon(n)}" alt=""><div><small>중부산동심 자체 요약 자료</small><h2 id="area-guide-title">${esc(n)} 프로그램</h2><p>${list.length}개 프로그램을 한눈에 비교해 보세요.</p></div></div>
@@ -80,19 +87,9 @@ if (tiles) {
   // 첫 화면 인포그래픽의 그림 9곳과 영역 배지도 동일한 자료 팝업을 연다.
   const heroArt = $('.hero-art');
   if (heroArt) {
-    const hotspots = [
-      ['독서', '14.6%', '7%', '17.6%', '23%'],
-      ['영어', '40.4%', '1.5%', '18%', '22%'],
-      ['과학', '65.8%', '5.4%', '16%', '24%'],
-      ['미술', '77%', '30%', '16.6%', '22%'],
-      ['생태', '73.2%', '54.7%', '16%', '22.5%'],
-      ['한글·수', '53.4%', '70%', '18.6%', '24.4%'],
-      ['PBL프로젝트', '31.8%', '68%', '17%', '26.4%'],
-      ['코딩', '10.4%', '54.2%', '16.4%', '24.4%'],
-      ['사회정서', '5.7%', '30%', '15.8%', '21.7%']
-    ];
+    const hotspots = HERO_HOTS.map(([n, l, t, w, h]) => [n, l + '%', t + '%', w + '%', h + '%']);
     heroArt.insertAdjacentHTML('beforeend', hotspots.map(([n, left, top, width, height]) => `<a class="hero-hotspot" href="programs.html?area=${encodeURIComponent(n)}" data-area="${n}" aria-label="${n} 프로그램 자료 팝업 열기" aria-haspopup="dialog" style="left:${left};top:${top};width:${width};height:${height}"></a>`).join(''));
-    $$('.pin-link', heroArt).forEach(a => { a.dataset.area = a.textContent.trim() === '코딩·AI' ? '코딩' : a.textContent.trim(); a.setAttribute('aria-haspopup', 'dialog'); a.setAttribute('aria-label', a.dataset.area + ' 프로그램 자료 팝업 열기'); });
+    $$('.pin-link', heroArt).forEach(a => { a.dataset.area = areaOf(a.textContent.trim()); a.setAttribute('aria-haspopup', 'dialog'); a.setAttribute('aria-label', a.dataset.area + ' 프로그램 자료 팝업 열기'); });
     heroArt.addEventListener('click', e => { const hit = e.target.closest('.hero-hotspot,.pin-link'); if (!hit) return; e.preventDefault(); openAreaGuide(hit.dataset.area); });
   }
 }
@@ -109,7 +106,7 @@ const mmOk = (name, t) => { const L = (window.JBMedia && window.JBMedia.lib) || 
 const cardLinkHtml = (name, t, id, area) => (!/^https?:/.test(id) || /youtu/.test(id)) && !/\.html/.test(id) ? (mmOk(name, t) ? `<button type="button" class="card-link" data-mm-prog="${esc(name)}" data-mm-kind="${mmKind(t)}"${area ? ` data-mm-area="${esc(area)}"` : ''}>${t}</button>` : '') : (() => { const [h, x] = cardHref(id); return `<a class="card-link" href="${h}"${x}>${t}</a>`; })();
 const cards = $('#cards');
 if (cards) {
-  let age = 'all', area = AREAS.some(a => a[0] === q.get('area')) ? q.get('area') : 'all';
+  let age = 'all', area = AREAS.some(a => a[0] === qArea) ? qArea : 'all';
   const areaBtns = $('#areaBtns');
   areaBtns.innerHTML = AREAS.map(([n, img]) => `<button type="button" data-area="${n}"><img src="${img}" alt="">${n}</button>`).join('');
   const render = () => {
@@ -127,6 +124,12 @@ if (cards) {
   };
   $('#ageSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { age = b.dataset.age; render(); } });
   areaBtns.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { area = area === b.dataset.area ? 'all' : b.dataset.area; render(); } });
+  // 2026-11-29 교육 프로그램 첫 화면 그림(영역 이름·그림)을 누르면 그 영역 프로그램만 보이게 연동
+  const pArt = $('.phero-art');
+  if (pArt) {
+    pArt.insertAdjacentHTML('beforeend', HERO_HOTS.map(([n, l, t, w, h]) => `<a class="hero-hotspot" href="programs.html?area=${encodeURIComponent(n)}#list" data-area="${n}" aria-label="${n} 프로그램 보기" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></a>`).join(''));
+    pArt.addEventListener('click', e => { const a = e.target.closest('[data-area]'); if (!a) return; e.preventDefault(); area = areaOf(a.dataset.area); render(); const L = $('#list'); if (L) L.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  }
   document.addEventListener('click', e => { if (e.target.id === 'clr') { e.preventDefault(); area = 'all'; render(); } });
   const guide = document.createElement('dialog');
   guide.className = 'program-guide';
@@ -152,7 +155,7 @@ const form = $('#form');
 if (form) {
   const extra = ['원내행사', '부모교육행사', '원 운영 지원'];
   $('#checks').innerHTML = AREAS.map(a => a[0]).concat(extra).map(n => `<label><input type="checkbox" name="area" value="${n}">${n}</label>`).join('');
-  const pre = q.get('area'); if (pre) { const c = $$('#checks input').find(i => i.value === pre); if (c) c.checked = true; }
+  const pre = qArea; if (pre) { const c = $$('#checks input').find(i => i.value === pre); if (c) c.checked = true; }
   if (q.get('program')) form.msg.value = q.get('program') + ' 자료를 받아 보고 싶습니다.';
   let text = '';
   form.addEventListener('submit', e => {

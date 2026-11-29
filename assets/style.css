@@ -798,3 +798,7 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 
 /* 2026-11-28 대표님 요청: 메뉴 페이지마다 버튼·그림 위치 통일 (설명 문단 높이 고정: PC·태블릿 2줄, 휴대폰 3줄 / 학부모 안내 제목 2줄로) */
 .phero .wrap>:first-child>p{min-height:3.3em}@media (max-width:700px){.phero .wrap>:first-child>p{min-height:4.95em}}body[data-page="parents"] .phero h1{font-size:clamp(24px,3.2vw,39px);min-height:calc(clamp(30px,3.9vw,48px) * 2.48)}
+
+/* 2026-11-29 교육 프로그램 첫 화면 그림도 클릭 연동 (11개 영역) */
+.phero-art .hero-hotspot{position:absolute;z-index:1;display:block;border-radius:35%;cursor:pointer}
+.phero-art .pin-link{z-index:2;cursor:pointer;text-decoration:none}
