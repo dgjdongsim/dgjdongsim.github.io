@@ -819,3 +819,7 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
  .top nav.main>a.support-nav-link small{position:absolute;left:0;right:0;top:calc(50% + 11px);text-align:center;transform:none;line-height:11px}
 }
 @media(min-width:1181px){.top nav.main{gap:2px}.top nav.main>a{padding-left:9px!important;padding-right:9px!important}.top nav.main>a.nav-book{margin:0 12px}}
+
+/* 2026-11-29 로고와 '중부산동심' 글자 높이 맞춤 (글자 묶음의 실제 가운데를 로고 가운데에) */
+header.top .brand>div{position:relative;top:5px}
+@media(max-width:600px){header.top .brand>div{top:4px}}
