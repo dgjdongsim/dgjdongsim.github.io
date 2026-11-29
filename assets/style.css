@@ -807,4 +807,5 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 .dock a.dock-res{display:grid}
 .dock a.dock-res i{background:#F3ECDD}.dock a.dock-res svg{stroke:#9A7B3C}
 .dock a.dock-res.on i{background:var(--navy)}.dock a.dock-res.on svg{stroke:#fff}
-@media(max-width:1180px){.dock a[data-p='book'],.dock a.dock-book{display:none!important}.dock a.dock-res{display:grid!important}}
+/* 2026-11-29 아침책방 아이콘 다시 표시 (태블릿·휴대폰) */
+@media(max-width:1180px){.dock a.dock-res{display:grid!important}}
