@@ -38,6 +38,21 @@
 #notice-seminar{position:relative;overflow:visible}
 #notice-seminar .sem-pin{position:absolute;left:6px;top:-22px;width:52px;height:52px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3CradialGradient%20id%3D'h'%20cx%3D'38%25'%20cy%3D'32%25'%20r%3D'70%25'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23FF8A7A'%2F%3E%3Cstop%20offset%3D'.55'%20stop-color%3D'%23E53935'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23A61B1B'%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D'n'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%239AA3AE'%2F%3E%3Cstop%20offset%3D'.5'%20stop-color%3D'%23F2F4F7'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%237D8792'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D'M31%2040%20L33%2040%20L32.6%2062%20L31.4%2062%20Z'%20fill%3D'url(%23n)'%2F%3E%3Cellipse%20cx%3D'32'%20cy%3D'38.5'%20rx%3D'13'%20ry%3D'4.5'%20fill%3D'%23B71C1C'%2F%3E%3Cpath%20d%3D'M23%2022%20Q32%2026%2041%2022%20L39%2037%20Q32%2040%2025%2037%20Z'%20fill%3D'url(%23h)'%2F%3E%3Cellipse%20cx%3D'32'%20cy%3D'20'%20rx%3D'15'%20ry%3D'11'%20fill%3D'url(%23h)'%2F%3E%3Cellipse%20cx%3D'27'%20cy%3D'16'%20rx%3D'5'%20ry%3D'3'%20fill%3D'%23fff'%20opacity%3D'.55'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transform:rotate(-28deg);transform-origin:50% 90%;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.35));z-index:5;pointer-events:none}
 @media(max-width:600px){#notice-seminar .sem-pin{width:44px;height:44px;left:4px;top:-19px}}</style>
+<style id="sem-perk-css">/* 2026-11-29 세미나 안내: 제목 한 줄, 일정·장소 두 줄, 참석 혜택 강조 바 */
+#notice-seminar .sem-when span{display:block}
+#notice-seminar .sem-perk{grid-column:1/-1;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:12px;background:linear-gradient(90deg,#FFD24D,#FFE79A 60%,#FFF3C9);border-left:5px solid #E08A00;box-shadow:0 6px 16px -8px rgba(224,138,0,.55);color:#12294A;font-size:15.5px;line-height:1.35}
+#notice-seminar .sem-perk b{font-weight:800;letter-spacing:-.02em}
+#notice-seminar .sem-perk em{font-style:normal;color:#C2401F}
+#notice-seminar .sem-perk-ic{font-size:20px;line-height:1;flex:none}
+#notice-seminar .sem-perk::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:semPerkShine 3.2s ease-in-out infinite}
+@keyframes semPerkShine{0%,55%{left:-40%}85%,100%{left:120%}}
+@media(prefers-reduced-motion:reduce){#notice-seminar .sem-perk::after{animation:none;display:none}}
+@media(min-width:601px) and (max-width:1099px){#notice-seminar .seminar-row>div.sem-perk{grid-column:1 / -1!important;grid-row:3!important}}
+@media(max-width:600px){
+ #notice-seminar .seminar-row h3{white-space:nowrap;letter-spacing:-.03em;font-size:clamp(14px,calc((100vw - 100px) / 16.6),24px)}
+ #notice-seminar .sem-when{font-size:clamp(12.5px,calc((100vw - 100px) / 21),15px);letter-spacing:-.02em}
+ #notice-seminar .sem-perk{font-size:clamp(13px,calc((100vw - 100px) / 19.5),15.5px);padding:10px 12px;gap:8px}
+}</style>
 </head>
 <body data-page="home">
 <a class="sr" href="#main">본문 바로가기</a>
@@ -78,7 +93,7 @@
   </div>
   <div class="notice-stack">
   <div class="notice" id="notice-seminar"><span class="sem-pin" aria-hidden="true"></span><div class="box">
-  <div class="row seminar-row"><span class="tag o">📢 12월 9일 세미나 일정</span><div><h3>AI가 도와줄지니(나답게 오리엔테이션)</h3><p>2026년 12월 9일(수) 오전 10시 30분 · 오후 2시 · 원장님 대상<br>거제교회 드림문화센터 5층 교육장</p></div><div class="seminar-actions"><a class="btn btn-navy btn-sm" href="#seminar-20261209">일정 보기</a><a class="btn btn-line btn-sm" href="https://empower-ot-2027.sera1213.chatgpt.site/" target="_blank" rel="noopener noreferrer">세미나 자세히보기</a></div></div>
+  <div class="row seminar-row"><span class="tag o">📢 12월 9일 세미나 일정</span><div><h3>AI가 도와줄지니(나답게 오리엔테이션)</h3><p class="sem-when"><span>2026년 12월 9일(수) 오전 10시 30분 · 오후 2시</span><span>원장님 대상 · 거제교회 드림문화센터 5층 교육장</span></p></div><div class="seminar-actions"><a class="btn btn-navy btn-sm" href="#seminar-20261209">일정 보기</a><a class="btn btn-line btn-sm" href="https://empower-ot-2027.sera1213.chatgpt.site/" target="_blank" rel="noopener noreferrer">세미나 자세히보기</a></div><div class="sem-perk"><span class="sem-perk-ic" aria-hidden="true">🎁</span><b>참석원에 한해 <em>특급 OT솔루션자료</em> 제공</b></div></div>
 </div></div>
   <div class="notice gift-notice" id="seasonal-gifts"><div class="box">
   <div class="row"><span class="tag g">🎅 겨울 선물</span><div><h3>크리스마스 캐릭터 니트 모자</h3><p>연말 사진이 더 귀여워지는 니트 모자 · 판매가 11,000원</p></div><a class="btn btn-teal btn-sm" href="#gift-hat">자세히 보기</a></div>
