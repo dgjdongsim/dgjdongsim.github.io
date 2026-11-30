@@ -196,5 +196,11 @@
   section.event-theme-panel[data-count] .event-card-rail{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-columns:auto;overflow:visible;padding:0 0 4px;scroll-snap-type:none}
 }
 </style>
+<style id="ev-pc5">
+/* PC: 영상 5편인 행사는 4개 + 1개로 배치 */
+@media (min-width:901px){
+  section.event-theme-panel[data-count="5"] .event-card-rail{grid-auto-flow:row!important;grid-template-rows:none!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-columns:auto!important;overflow:visible!important;padding:0 0 4px!important;scroll-snap-type:none!important}
+}
+</style>
 </body>
 </html>
