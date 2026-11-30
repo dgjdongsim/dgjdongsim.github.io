@@ -127,6 +127,16 @@
 .ot-songs li{justify-content:flex-start;gap:14px}.ot-songs li .ot-song-t{flex:1;min-width:0}
 .ot-prog{height:3px;border-radius:3px;background:rgba(245,196,81,.25);margin-top:6px;overflow:hidden}.ot-prog i{display:block;height:100%;width:0;background:#F5C451}
 .ot-song .ot-prog{background:rgba(18,41,74,.12)}.ot-song .ot-prog i{background:#12294A}
+
+/* 2026-12-01 연구소 2026 첫 번째 음반 앨범 필름 */
+.ot-album{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:16px;padding:30px;border-radius:24px;background:linear-gradient(135deg,#2B2F38,#1C1F26);border:1px solid rgba(255,255,255,.12);color:#fff}
+.ot-album-eye{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#F5C451}
+.ot-album h3{margin:12px 0 0;font-size:clamp(24px,2.6vw,32px);line-height:1.25;color:#fff;letter-spacing:-.03em}
+.ot-album h3 em{display:block;font-style:normal;color:#9ED8F0}
+.ot-album p{margin:14px 0 0;color:rgba(255,255,255,.78);line-height:1.75;word-break:keep-all}
+.ot-album-pill{display:inline-block;margin-top:16px;padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;font-weight:700}
+.ot-album-v video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;object-fit:cover}
+@media(max-width:900px){.ot-album{grid-template-columns:1fr;padding:22px;gap:18px}}
 </style>
 <script src="assets/season.js?v=3"></script>
 <style id="ot27">
@@ -253,6 +263,15 @@ body.ot-locked .ot-body{display:none}
 
 <section class="ot-sec" style="padding-top:0"><div class="wrap">
   <button type="button" class="ot-allsong" data-dl="songs" data-label="전체음원"><span class="ic" aria-hidden="true">🎵</span><span><small>4가지 주제곡 · 교사 소개곡 2종 · 엔딩곡 2종 · OT 전곡 모음집</small><b>전체음원 다운로드</b></span><i>받기 ⬇</i></button>
+  <div class="ot-album">
+    <div class="ot-album-tx">
+      <div class="ot-album-eye">EMPOWERMENT LAB · AI가 도와줄지니</div>
+      <h3>2026 첫 번째 음반<em>나를 믿는 마음으로</em></h3>
+      <p>기억에 남는 선생님의 한마디를 모아, 아이와 어른의 마음을 잇는 노래로 만들었습니다.</p>
+      <span class="ot-album-pill">앨범 필름 · 04:26</span>
+    </div>
+    <div class="ot-album-v"><video controls playsinline preload="none" poster="images/ot27/album-poster.jpg"><source src="assets/ot27-album.mp4" type="video/mp4"></video></div>
+  </div>
   <p class="ot-note">🔒 이 페이지는 비밀번호를 확인한 파트너원만 볼 수 있습니다. 한 번 열면 창을 닫을 때까지 다시 묻지 않습니다.<br>자료의 저작권은 임파워먼트연구소에 있으며, 안내된 범위 안에서 원 운영 목적으로만 사용해 주세요.</p>
 </div></section>
 
@@ -440,6 +459,7 @@ body.ot-locked .ot-body{display:none}
   document.addEventListener('click', function(e){ var btn = e.target.closest('.ot-play'); if (!btn) return; e.preventDefault();
     if (cur === btn) { if (au.paused) { au.play(); btn.classList.add('on'); } else { au.pause(); btn.classList.remove('on'); } return; }
     reset(); cur = btn; au.src = btn.dataset.song; au.play().catch(function(){}); btn.classList.add('on'); });
+  var vd = document.querySelector('.ot-album video'); if (vd) { vd.addEventListener('play', function(){ if (!au.paused) { au.pause(); if (cur) cur.classList.remove('on'); } }); au.addEventListener('play', function(){ if (!vd.paused) vd.pause(); }); }
   document.addEventListener('visibilitychange', function(){ if (document.hidden && !au.paused) { au.pause(); if (cur) cur.classList.remove('on'); } });
 })();
 </script>
