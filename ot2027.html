@@ -208,6 +208,10 @@
 .ot-body .ot-album h3,.ot-body .ot-album p,.ot-body .ot-album .ot-album-eye{text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
 .ot-body .ot-album-pill{background:rgba(0,0,0,.45)}
 @media(max-width:900px){.ot-body .ot-album{background:linear-gradient(180deg,rgba(8,6,2,.25) 0%,rgba(8,6,2,.6) 42%,rgba(8,6,2,.88) 100%),url(images/ot27/album-record-flip.jpg) left -40px top/auto 44% no-repeat,#0B0906!important}}
+
+/* 2026-12-01 앨범 칸: 원래 방향 CD·마이크, 기기별 위치 자동 계산 */
+.ot-body .ot-album{background:linear-gradient(90deg,rgba(8,6,2,.85) 0%,rgba(8,6,2,.55) var(--abg-g1,36%),rgba(8,6,2,.08) var(--abg-g2,55%),rgba(8,6,2,0) 100%),url(images/ot27/album-record.jpg) var(--abg-pos,right top)/var(--abg-size,auto 100%) no-repeat,#0B0906!important}
+@media(max-width:900px){.ot-body .ot-album{background:linear-gradient(90deg,rgba(8,6,2,.8) 0%,rgba(8,6,2,.45) 50%,rgba(8,6,2,.05) 78%,rgba(8,6,2,0) 100%),url(images/ot27/album-record.jpg) var(--abg-pos,right top)/var(--abg-size,auto 44%) no-repeat,#0B0906!important}}
 </style>
 <script src="assets/season.js?v=4"></script>
 <style id="ot27">
@@ -533,6 +537,24 @@ body.ot-locked .ot-body{display:none}
     reset(); cur = btn; au.src = btn.dataset.song; au.play().catch(function(){}); btn.classList.add('on'); });
   var vd = document.querySelector('.ot-album video'); if (vd) { vd.addEventListener('play', function(){ if (!au.paused) { au.pause(); if (cur) cur.classList.remove('on'); } }); au.addEventListener('play', function(){ if (!vd.paused) vd.pause(); }); }
   document.addEventListener('visibilitychange', function(){ if (document.hidden && !au.paused) { au.pause(); if (cur) cur.classList.remove('on'); } });
+})();
+</script>
+<script>
+(function(){
+  /* 앨범 칸 배경(CD·마이크) 위치: PC는 마이크가 글과 영상 사이, 태블릿·휴대폰은 글 오른쪽 빈 곳에 CD·마이크 모두 */
+  var R = 1400/787;
+  function place(){
+    var a = document.querySelector('.ot-album'); if (!a) return;
+    var tx = a.querySelector('.ot-album-tx'), v = a.querySelector('.ot-album-v'); if (!tx || !v) return;
+    var r = a.getBoundingClientRect(), t = tx.getBoundingClientRect(), vr = v.getBoundingClientRect();
+    var H, W, x;
+    if (vr.left > t.right - 5) { H = r.height; W = H * R; x = (vr.left - r.left) - 80 - 0.83 * W; a.style.setProperty('--abg-g1','30%'); a.style.setProperty('--abg-g2','48%'); }
+    else { H = Math.min(t.bottom - r.top + 20, r.width < 500 ? r.width * 0.95 : r.width * 0.62); W = H * R; x = r.width - 0.915 * W - (r.width < 500 ? 4 : 0); }
+    a.style.setProperty('--abg-size', 'auto ' + Math.round(H) + 'px');
+    a.style.setProperty('--abg-pos', Math.round(x) + 'px 0px');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+  window.addEventListener('load', place); window.addEventListener('resize', place);
 })();
 </script>
 <script src="/assets/stats.js" defer></script>
