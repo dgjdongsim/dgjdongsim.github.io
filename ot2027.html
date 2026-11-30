@@ -126,7 +126,7 @@
 .ot-hbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .ot-hbtns a{display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;text-decoration:none;font-weight:800;font-size:15px;background:rgba(255,255,255,.06)}
 .ot-hbtns a:hover{background:rgba(255,255,255,.16)}
-.ot-jini{justify-self:center;width:min(260px,70vw);overflow:visible;line-height:1;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(140px,36vw);background:radial-gradient(circle,rgba(245,196,81,.35) 0,rgba(245,196,81,.08) 55%,rgba(245,196,81,0) 70%);animation:otFloat 3.2s ease-in-out infinite alternate}
+.ot-jini{justify-self:center;align-self:end;margin-bottom:-70px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:otFloat 3.2s ease-in-out infinite alternate}.ot-jini img{display:block;height:min(360px,46vw);width:auto}
 @keyframes otFloat{from{transform:translateY(0)}to{transform:translateY(-12px)}}
 .ot-sec{padding:56px 0}
 .ot-allsong{display:flex;align-items:center;gap:16px;background:#12294A;color:#fff;border-radius:22px;padding:20px 24px;text-decoration:none;margin-top:-34px;position:relative;box-shadow:0 14px 30px rgba(18,41,74,.18);cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
@@ -151,6 +151,7 @@
 .ot-vis .em{font-size:clamp(56px,8vw,92px);line-height:1}
 .ot-vis small{margin-top:12px;font-size:13px;font-weight:800;color:#8A94A8;letter-spacing:.06em}
 .ot-vis b{font-size:clamp(24px,3vw,34px);color:#12294A;letter-spacing:-.03em;margin-top:4px}
+.ot-art{position:relative;padding:22px 26% 0 0}.ot-art a{display:block;border-radius:14px;overflow:hidden;box-shadow:0 12px 26px rgba(18,41,74,.16);background:#fff}.ot-art img{display:block;width:100%;height:auto}.ot-slide{aspect-ratio:16/9}.ot-slide img{height:100%;object-fit:cover}.ot-book{position:absolute;right:0;top:0;width:34%;transform:rotate(3deg);border:4px solid #fff}.ot-book:hover,.ot-slide:hover{filter:brightness(1.04)}.ot-hint{margin:12px 0 0;font-size:12.5px;color:#5A6780;font-weight:700}
 .ot-story h3{font-size:clamp(26px,3vw,34px);margin:0;color:#12294A;letter-spacing:-.03em}
 .ot-story h3 small{display:block;font-size:16px;color:#5A6780;margin-top:2px}
 .ot-story .q{font-weight:800;color:#12294A;font-size:18px;margin:12px 0 6px}
@@ -179,7 +180,7 @@
 .ot-seas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .ot-seas article{border-radius:24px;padding:26px;background:linear-gradient(135deg,#FFF6DD,#FDE7C4);scroll-margin-top:90px}
 .ot-seas article.g{background:linear-gradient(135deg,#E6F0FF,#D9E4FB)}
-.ot-seas .em{font-size:40px}
+.ot-seas article{display:grid;grid-template-columns:110px 1fr;column-gap:18px;align-items:center}.ot-seas article>*:not(.ot-char){grid-column:2}.ot-char{grid-row:1 / span 5;width:110px;height:auto;border-radius:16px;mix-blend-mode:multiply}
 .ot-seas small{display:block;margin-top:10px;font-weight:800;color:#B0761C;font-size:13px}
 .ot-seas article.g small{color:#3A5BA0}
 .ot-seas h3{margin:4px 0 6px;font-size:24px;color:#12294A}
@@ -200,7 +201,7 @@ body.ot-locked .ot-body{display:none}
 .ot-gbox .row{display:flex;gap:8px}.ot-gbox .row>*{flex:1;justify-content:center}
 .ot-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#12294A;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14.5px;z-index:9999;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
 .ot-toast.on{opacity:1}
-@media(max-width:900px){.ot-hero .wrap{grid-template-columns:1fr}.ot-jini{width:180px;font-size:110px;order:-1}.ot-st-grid{grid-template-columns:1fr}.ot-seas{grid-template-columns:1fr}}
+@media(max-width:900px){.ot-hero .wrap{grid-template-columns:1fr}.ot-jini{order:-1;margin-bottom:0}.ot-jini img{height:200px}.ot-st-grid{grid-template-columns:1fr}.ot-seas{grid-template-columns:1fr}}
 @media(max-width:600px){.ot-hero{padding:40px 0 56px}.ot-tabs{grid-template-columns:repeat(2,1fr)}.ot-dl{grid-template-columns:1fr}.ot-story{padding:20px;border-radius:22px}.ot-allsong{flex-wrap:wrap}.ot-allsong i{margin-left:0}}
 </style>
 </head>
@@ -235,7 +236,7 @@ body.ot-locked .ot-body{display:none}
     <p>네 가지 이야기로 여는 우리 원다운 시작.<br>OT별 PPT · 운영안내서 · 주제곡과 영상 · 디자인·마케팅 모음을 유치원용과 어린이집용으로 나눠 받으세요.</p>
     <div class="ot-hbtns"><a href="#stories">4가지 OT 자료 보기</a><a href="#ending">🎬 발표회·행사 엔딩영상편</a><a href="#graduation">🎓 졸업식편</a></div>
   </div>
-  <div class="ot-jini" aria-hidden="true">🧞</div>
+  <div class="ot-jini"><img src="images/ot27/jini-welcome.png" alt="환하게 웃으며 원장님을 맞이하는 지니" width="401" height="598"></div>
 </div></section>
 
 <section class="ot-sec" style="padding-top:0"><div class="wrap">
@@ -252,7 +253,7 @@ body.ot-locked .ot-body{display:none}
   <article class="ot-story c1" id="st01">
     <div class="ot-st-top"><span>매일 조금씩 자라는 우리 원</span><span>01 / 04</span></div>
     <div class="ot-st-grid">
-      <div class="ot-vis"><span class="em" aria-hidden="true">🌱</span><small>2027학년도 오리엔테이션</small><b>무럭무럭 마을</b></div>
+      <div class="ot-art"><a class="ot-slide" href="images/ot27/village-slide.png" target="_blank" rel="noopener"><img src="images/ot27/village-slide.png" alt="무럭무럭 마을 PPT 표지" loading="lazy"></a><a class="ot-book" href="images/ot27/village-guide.png" target="_blank" rel="noopener"><img src="images/ot27/village-guide.png" alt="무럭무럭 마을 운영안내서 표지" loading="lazy"></a><p class="ot-hint">이미지를 누르면 크게 볼 수 있어요 ↗</p></div>
       <div>
         <h3>무럭무럭 마을</h3>
         <div class="q">아이의 하루에서 발견하는 작은 성장</div>
@@ -266,7 +267,7 @@ body.ot-locked .ot-body{display:none}
   <article class="ot-story c2" id="st02">
     <div class="ot-st-top"><span>매일 가고 싶은 우리 원에 놀러 오세요</span><span>02 / 04</span></div>
     <div class="ot-st-grid">
-      <div class="ot-vis"><span class="em" aria-hidden="true">🏡</span><small>2027학년도 오리엔테이션</small><b>우리원 집들이</b></div>
+      <div class="ot-art"><a class="ot-slide" href="images/ot27/house-slide.png" target="_blank" rel="noopener"><img src="images/ot27/house-slide.png" alt="우리원 집들이 PPT 표지" loading="lazy"></a><a class="ot-book" href="images/ot27/house-guide.png" target="_blank" rel="noopener"><img src="images/ot27/house-guide.png" alt="우리원 집들이 운영안내서 표지" loading="lazy"></a><p class="ot-hint">이미지를 누르면 크게 볼 수 있어요 ↗</p></div>
       <div>
         <h3>우리원 집들이</h3>
         <div class="q">낯선 첫 만남을 반가운 시작으로</div>
@@ -280,7 +281,7 @@ body.ot-locked .ot-body{display:none}
   <article class="ot-story c3" id="st03">
     <div class="ot-st-top"><span>내 안에 있는 커다란 힘</span><span>03 / 04</span></div>
     <div class="ot-st-grid">
-      <div class="ot-vis"><span class="em" aria-hidden="true">💪</span><small>2027학년도 오리엔테이션</small><b>꼬마 능력자</b></div>
+      <div class="ot-art"><a class="ot-slide" href="images/ot27/heroes-slide.png" target="_blank" rel="noopener"><img src="images/ot27/heroes-slide.png" alt="꼬마 능력자 PPT 표지" loading="lazy"></a><a class="ot-book" href="images/ot27/heroes-guide.png" target="_blank" rel="noopener"><img src="images/ot27/heroes-guide.png" alt="꼬마 능력자 운영안내서 표지" loading="lazy"></a><p class="ot-hint">이미지를 누르면 크게 볼 수 있어요 ↗</p></div>
       <div>
         <h3>꼬마 능력자</h3>
         <div class="q">작은 행동 속에 담긴 큰 배움</div>
@@ -294,7 +295,7 @@ body.ot-locked .ot-body{display:none}
   <article class="ot-story c4" id="st04">
     <div class="ot-st-top"><span>더 큰 세상으로 이어달리는 2027</span><span>04 / 04</span></div>
     <div class="ot-st-grid">
-      <div class="ot-vis"><span class="em" aria-hidden="true">🏃</span><small>2027학년도 오리엔테이션</small><b>두근두근 총출동</b></div>
+      <div class="ot-art"><a class="ot-slide" href="images/ot27/festival-updated-slide.png" target="_blank" rel="noopener"><img src="images/ot27/festival-updated-slide.png" alt="두근두근 총출동 PPT 표지" loading="lazy"></a><a class="ot-book" href="images/ot27/festival-updated-guide.png" target="_blank" rel="noopener"><img src="images/ot27/festival-updated-guide.png" alt="두근두근 총출동 운영안내서 표지" loading="lazy"></a><p class="ot-hint">이미지를 누르면 크게 볼 수 있어요 ↗</p></div>
       <div>
         <h3>두근두근 총출동<small>러닝 페스티벌</small></h3>
         <div class="q">함께 자란 만큼, 다음 걸음으로</div>
@@ -326,8 +327,8 @@ body.ot-locked .ot-body{display:none}
   <h2>AI가 도와줄지니 제철 콘텐츠</h2>
   <p class="ot-lead">오리엔테이션 다음, 한 해의 마지막 장면까지 우리 원답게.</p>
   <div class="ot-seas">
-    <article id="ending"><div class="em" aria-hidden="true">🎬</div><small>제철 콘텐츠</small><h3>발표회 / 행사 엔딩영상편</h3><p>나 많이 큰 것 같아 · 이따만큼 사랑해요</p><button type="button" data-dl="ending" data-label="발표회·행사 엔딩영상편">자료 받기 →</button></article>
-    <article id="graduation" class="g"><div class="em" aria-hidden="true">🎓</div><small>제철 콘텐츠</small><h3>졸업식편</h3><p>우리들의 굿뉴스 · 추억의 스노우볼</p><button type="button" data-dl="graduation" data-label="졸업식편">자료 받기 →</button></article>
+    <article id="ending"><img class="ot-char" src="images/ot27/char-end.jpg" alt="" width="188" height="233" loading="lazy"><small>제철 콘텐츠</small><h3>발표회 / 행사 엔딩영상편</h3><p>나 많이 큰 것 같아 · 이따만큼 사랑해요</p><button type="button" data-dl="ending" data-label="발표회·행사 엔딩영상편">자료 받기 →</button></article>
+    <article id="graduation" class="g"><img class="ot-char" src="images/ot27/char-grad.jpg" alt="" width="183" height="264" loading="lazy"><small>제철 콘텐츠</small><h3>졸업식편</h3><p>우리들의 굿뉴스 · 추억의 스노우볼</p><button type="button" data-dl="graduation" data-label="졸업식편">자료 받기 →</button></article>
   </div>
 </div></section>
 
