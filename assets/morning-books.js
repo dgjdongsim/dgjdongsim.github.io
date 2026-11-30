@@ -97,6 +97,7 @@
       '<p class="mb-note">이 요약은 중부산동심이 책을 읽고 정리한 글입니다. 자세한 내용은 책에서 확인해 주세요.</p>' +
       '<div class="mb-btns"><button type="button" class="btn btn-line mb-share" data-book="' + x.date + '">공유하기</button></div></div>';
     dlg.showModal();
+    (function () { var v = dlg.querySelector('.mb-vwrap video'); if (!v) return; v.preload = 'auto'; try { var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; var q = v.play(); if (q && q.catch) q.catch(function () {}); }); } catch (e) {} })();
     if (history.replaceState) history.replaceState(null, '', '#book-' + x.date);
   };
   var openVideo = function (date) {
