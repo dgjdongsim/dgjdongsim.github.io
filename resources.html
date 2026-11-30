@@ -68,6 +68,43 @@
 .arc-pw-btns{display:flex;gap:10px;margin-top:10px}.arc-pw-btns .btn{flex:1}
 @media (max-width:1000px){.arc-grid{grid-template-columns:1fr;max-width:640px;margin:0 auto}.arc-cols{grid-template-columns:1fr 1fr}.arc-cols section+section{border-top:0;border-left:1px solid var(--line)}}
 @media (max-width:640px){.arc-sec{padding-top:44px}.arc-cols{grid-template-columns:1fr}.arc-cols section+section{border-left:0;border-top:1px solid var(--line)}.arc-cover h3{font-size:20px}}
+
+/* 자료실 한 화면 배치 (2026-11-30) */
+.arc-preview{margin-bottom:14px}
+.arc-hint{font-size:13.5px;line-height:1.6;color:var(--rc);background:var(--rt);border-radius:var(--r-sm);padding:12px 14px;margin:0 0 10px;font-weight:600;word-break:keep-all}
+.arc-plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.arc-plist li{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--soft);font-size:14.5px;color:var(--navy)}
+.arc-plist b{font-weight:700;flex:1;min-width:0}
+.arc-pl-lock{flex:none;width:12px;height:13px;background:var(--rc);opacity:.75;-webkit-mask:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E");mask:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E")}
+.arc-room.unlocked .arc-preview{display:none}
+@media (min-width:1001px){
+  .arc-grid{align-items:stretch}
+  .arc-room{display:flex;flex-direction:column}
+  .arc-body{flex:1;display:flex;flex-direction:column}
+  .arc-body>.arc-open{margin-top:auto!important}
+  #room-trend .tr-pin{gap:12px;padding:10px 12px;margin:0 0 6px;border-width:1px}
+  #room-trend .tr-pin img{width:50px;height:70px;border-radius:7px}
+  #room-trend .tr-pin b{font-size:14.5px;margin-top:4px;line-height:1.35}
+  #room-trend .tr-pin p{display:none}
+  #room-trend .tr-pin-m{margin-top:5px;font-size:12px}
+  #room-trend .tr-pin-go{font-size:12px;padding:3px 10px}
+  #room-trend .tr-pin-b{font-size:11px;padding:2px 7px}
+  #trendLatest .tr-files{display:none}
+  #trendLatest .tr-item{padding:10px 2px}
+  #trendLatest .tr-title{font-size:14.5px;margin-top:4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #trendLatest .tr-meta{font-size:12px}
+
+  .arc-cover{padding:20px 24px 16px}
+  .arc-cover h3{font-size:20px;margin:4px 0 10px}
+  .arc-desc{font-size:13.5px;margin-top:10px;line-height:1.6}
+  .arc-body{padding:14px 20px 18px}
+  .arc-hint{padding:10px 12px;font-size:13px}
+  .arc-plist li{padding:10px 14px;font-size:14px}
+  #room-trend .tr-pin{padding:9px 12px}
+  #room-trend .tr-pin img{width:44px;height:62px}
+  #trendLatest .tr-item:nth-child(n+5){display:none}
+  .arc-open{padding:13px 16px}
+}
 </style>
 <script src="assets/season.js?v=3"></script>
 </head>
@@ -122,6 +159,7 @@
         <p class="arc-desc">중부산동심과 함께하는 파트너원을 위한 세미나·오리엔테이션·제철 콘텐츠 자료방입니다.</p>
       </div>
       <div class="arc-body">
+        <div class="arc-preview"><p class="arc-hint">안내받은 비밀번호를 입력하면 세미나·오리엔테이션·제철 콘텐츠 자료를 볼 수 있습니다.</p><ul class="arc-plist"><li><b>12/9 AI가 도와줄지니 OT자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li><li><b>세미나 자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li><li><b>오리엔테이션 자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li><li><b>제철 콘텐츠 자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li></ul></div>
         <button type="button" class="arc-open" data-open="partner"><span class="arc-lock" aria-hidden="true"></span>파트너 전용 자료 열기<i>→</i></button>
         <div class="arc-secret" hidden>
           <div class="arc-folder">
@@ -162,6 +200,7 @@
         <p class="arc-desc">임직원과 특별활동 강사를 위한 수업 운영·교육 자료방입니다.</p>
       </div>
       <div class="arc-body">
+        <div class="arc-preview"><p class="arc-hint">임직원·특별활동강사에게 안내드린 비밀번호로 수업 운영 자료를 열 수 있습니다.</p><ul class="arc-plist"><li><b>수업 운영 자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li><li><b>교육 자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li></ul></div>
         <button type="button" class="arc-open" data-open="staff"><span class="arc-lock" aria-hidden="true"></span>임직원·강사 전용 자료 열기<i>→</i></button>
         <div class="arc-secret" hidden>
           <ol class="arc-index">
