@@ -24,6 +24,9 @@
   var counted = false;
   try { counted = localStorage.getItem('jb-visit-day') === day; } catch (e) {}
   var bot = navigator.webdriver || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent);
+  // 2026-12-01: 내부 접속 제외(?notrack=1로 설정한 기기·브라우저)는 방문자 수에도 넣지 않음
+  var mine = false; try { if (/[?&]notrack=1\b/.test(location.search)) localStorage.setItem('jb-notrack', '1'); if (/[?&]notrack=0\b/.test(location.search)) localStorage.removeItem('jb-notrack'); mine = localStorage.getItem('jb-notrack') === '1'; } catch (e) {}
+  bot = bot || mine;
   var hit = !counted && !bot;
   var fmt = function (n) { return Number(n || 0).toLocaleString('ko-KR'); };
   function call(key) {
