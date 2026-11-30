@@ -239,6 +239,13 @@
 .ot-body .ot-dl button.d[data-dl] small,.ot-body .ot-dl button.d[data-dl] b{color:#031138;text-shadow:none;opacity:1}
 .ot-body .ot-dl button.d[data-dl] .ic.ic-kid{border-color:#031138}
 .ot-body .ot-dl button.k[data-dl] .ic.ic-kid{border-color:#FEBE3E}
+
+/* 2026-12-01 다운로드 버튼 그림: 배경·글씨 없이 그림만 오려 버튼 색 위에 (4가지 이야기 공통) */
+.ot-dl button[data-dl^="muruk"]{--otimg:url(images/ot27/btn-village.png)}
+.ot-dl button[data-dl^="house"]{--otimg:url(images/ot27/btn-house.png)}
+.ot-dl button[data-dl^="power"]{--otimg:url(images/ot27/btn-heroes.png)}
+.ot-dl button[data-dl^="run"]{--otimg:url(images/ot27/btn-run.png)}
+.ot-body .ot-dl button[data-dl]::after{top:8px;bottom:8px;right:10px;width:26%;background:var(--otimg) right center/contain no-repeat;-webkit-mask:none;mask:none}
 </style>
 <script src="assets/season.js?v=4"></script>
 <style id="ot27">
