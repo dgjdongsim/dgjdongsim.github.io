@@ -212,6 +212,18 @@
 /* 2026-12-01 앨범 칸: 원래 방향 CD·마이크, 기기별 위치 자동 계산 */
 .ot-body .ot-album{background:linear-gradient(90deg,rgba(8,6,2,.85) 0%,rgba(8,6,2,.55) var(--abg-g1,36%),rgba(8,6,2,.08) var(--abg-g2,55%),rgba(8,6,2,0) 100%),url(images/ot27/album-record.jpg) var(--abg-pos,right top)/var(--abg-size,auto 100%) no-repeat,#0B0906!important}
 @media(max-width:900px){.ot-body .ot-album{background:linear-gradient(90deg,rgba(8,6,2,.8) 0%,rgba(8,6,2,.45) 50%,rgba(8,6,2,.05) 78%,rgba(8,6,2,0) 100%),url(images/ot27/album-record.jpg) var(--abg-pos,right top)/var(--abg-size,auto 44%) no-repeat,#0B0906!important}}
+
+/* 2026-12-01 주제곡 목록: 계이름 음표 버튼 (도~높은도) */
+.ot-play.ot-key{flex-direction:column;gap:0;line-height:1;position:relative}
+.ot-play.ot-key span{display:none}
+.ot-note-g{font-style:normal;font-size:15px;color:#12294A;margin-top:-1px}
+.ot-songs .ot-key .ot-note-n{font-size:13px;font-weight:900;color:#12294A;letter-spacing:-.02em;text-shadow:none}
+.ot-play.ot-key.hi::before{content:"";position:absolute;top:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#12294A}
+.ot-play.ot-key.hi .ot-note-g{margin-top:3px}
+.ot-play.ot-key.on .ot-note-g{font-size:0}
+.ot-play.ot-key.on .ot-note-g::after{content:"❚❚";font-size:11px;letter-spacing:-1px}
+.ot-play.ot-key:not(.on):hover .ot-note-g{animation:otNoteHop .5s ease}
+@keyframes otNoteHop{40%{transform:translateY(-3px) rotate(-8deg)}}
 </style>
 <script src="assets/season.js?v=4"></script>
 <style id="ot27">
@@ -420,14 +432,14 @@ body.ot-locked .ot-body{display:none}
   <p class="ot-lead">모든 곡은 <b>전체음원 다운로드</b>에서 한 번에 받을 수 있습니다.</p></div>
   <button type="button" class="ot-allsong ot-allsong-s" data-dl="songs" data-label="전체음원"><span class="ic" aria-hidden="true">🎵</span><span><small>4가지 주제곡 · 교사 소개곡 2종 · 엔딩곡 2종 · OT 전곡 모음집</small><b>전체음원 다운로드</b></span><i>받기 ⬇</i></button></div>
   <div class="ot-songs"><ul>
-    <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-01.mp3" aria-label="무엇이든 무럭무럭 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>01 무럭무럭 마을</small><b>무엇이든 무럭무럭</b></div><span>01:26</span></li>
-    <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-02.mp3" aria-label="우리 금방 친해질걸 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>02 우리원 집들이</small><b>우리 금방 친해질걸</b></div><span>00:56</span></li>
-    <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-03.mp3" aria-label="꼬마 능력자의 근사한 하루 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>03 꼬마 능력자</small><b>꼬마 능력자의 근사한 하루</b></div><span>01:10</span></li>
-    <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-04.mp3" aria-label="우리가 달리는 이유 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>04 두근두근 총출동 러닝 페스티벌</small><b>우리가 달리는 이유</b></div><span>01:58</span></li>
-    <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-teacher-01.mp3" aria-label="선생님은 너를 믿어 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>공통 제공 · 교사 소개곡</small><b>선생님은 너를 믿어</b></div><span>02:34</span></li>
-    <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-teacher-02.mp3" aria-label="가자가자! 신나는 세상 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>공통 제공 · 교사 소개곡</small><b>가자가자! 신나는 세상</b></div><span>02:00</span></li>
-    <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-ending-01.mp3" aria-label="천하무적이 될거야 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>공통 제공 · 엔딩곡</small><b>천하무적이 될거야</b></div><span>01:01</span></li>
-    <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-ending-02.mp3" aria-label="어린시절 듣고 싶었던 말 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>공통 제공 · 엔딩곡</small><b>어린시절 듣고 싶었던 말</b></div><span>01:40</span></li>
+    <li><button type="button" class="ot-play ot-key" data-song="/assets/audio/ot27-song-01.mp3" aria-label="무엇이든 무럭무럭 듣기 (도)"><i class="ot-note-g" aria-hidden="true">♪</i><b class="ot-note-n" aria-hidden="true">도</b></button><div class="ot-song-t"><small>01 무럭무럭 마을</small><b>무엇이든 무럭무럭</b></div><span>01:26</span></li>
+    <li><button type="button" class="ot-play ot-key" data-song="/assets/audio/ot27-song-02.mp3" aria-label="우리 금방 친해질걸 듣기 (레)"><i class="ot-note-g" aria-hidden="true">♪</i><b class="ot-note-n" aria-hidden="true">레</b></button><div class="ot-song-t"><small>02 우리원 집들이</small><b>우리 금방 친해질걸</b></div><span>00:56</span></li>
+    <li><button type="button" class="ot-play ot-key" data-song="/assets/audio/ot27-song-03.mp3" aria-label="꼬마 능력자의 근사한 하루 듣기 (미)"><i class="ot-note-g" aria-hidden="true">♪</i><b class="ot-note-n" aria-hidden="true">미</b></button><div class="ot-song-t"><small>03 꼬마 능력자</small><b>꼬마 능력자의 근사한 하루</b></div><span>01:10</span></li>
+    <li><button type="button" class="ot-play ot-key" data-song="/assets/audio/ot27-song-04.mp3" aria-label="우리가 달리는 이유 듣기 (파)"><i class="ot-note-g" aria-hidden="true">♪</i><b class="ot-note-n" aria-hidden="true">파</b></button><div class="ot-song-t"><small>04 두근두근 총출동 러닝 페스티벌</small><b>우리가 달리는 이유</b></div><span>01:58</span></li>
+    <li><button type="button" class="ot-play ot-key" data-song="/assets/audio/ot27-teacher-01.mp3" aria-label="선생님은 너를 믿어 듣기 (솔)"><i class="ot-note-g" aria-hidden="true">♪</i><b class="ot-note-n" aria-hidden="true">솔</b></button><div class="ot-song-t"><small>공통 제공 · 교사 소개곡</small><b>선생님은 너를 믿어</b></div><span>02:34</span></li>
+    <li><button type="button" class="ot-play ot-key" data-song="/assets/audio/ot27-teacher-02.mp3" aria-label="가자가자! 신나는 세상 듣기 (라)"><i class="ot-note-g" aria-hidden="true">♪</i><b class="ot-note-n" aria-hidden="true">라</b></button><div class="ot-song-t"><small>공통 제공 · 교사 소개곡</small><b>가자가자! 신나는 세상</b></div><span>02:00</span></li>
+    <li><button type="button" class="ot-play ot-key" data-song="/assets/audio/ot27-ending-01.mp3" aria-label="천하무적이 될거야 듣기 (시)"><i class="ot-note-g" aria-hidden="true">♪</i><b class="ot-note-n" aria-hidden="true">시</b></button><div class="ot-song-t"><small>공통 제공 · 엔딩곡</small><b>천하무적이 될거야</b></div><span>01:01</span></li>
+    <li><button type="button" class="ot-play ot-key hi" data-song="/assets/audio/ot27-ending-02.mp3" aria-label="어린시절 듣고 싶었던 말 듣기 (높은 도)"><i class="ot-note-g" aria-hidden="true">♪</i><b class="ot-note-n" aria-hidden="true">도</b></button><div class="ot-song-t"><small>공통 제공 · 엔딩곡</small><b>어린시절 듣고 싶었던 말</b></div><span>01:40</span></li>
   </ul></div>
 </div></section>
 
