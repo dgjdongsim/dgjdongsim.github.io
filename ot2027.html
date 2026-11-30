@@ -186,6 +186,14 @@
 .ot-eye-br{display:none}
 .ot-eye-k{white-space:nowrap}
 @media(max-width:600px){.ot-eye-br{display:inline}.ot-eye-dot{display:none}}
+
+/* 2026-12-01 OT자료 다운로드 버튼: 유치원용 빨강(루돌프·썰매), 어린이집용 초록(트리), 아이 아이콘 */
+.ot-body .ot-dl button.k{background:linear-gradient(90deg,rgba(150,10,24,.9) 0%,rgba(165,14,30,.45) 34%,rgba(170,14,30,0) 52%),url(images/ot27/btn-k-rudolph.jpg) 75% center/auto 135% no-repeat,#B3121F}
+.ot-body .ot-dl button.d{background:linear-gradient(90deg,rgba(14,80,30,.92) 0%,rgba(18,95,38,.75) 40%,rgba(18,95,38,0) 70%),url(images/ot27/btn-d-tree.jpg) right center/cover no-repeat}
+.ot-dl button{min-height:78px;box-shadow:0 8px 18px rgba(18,41,74,.18)}
+.ot-dl button b{text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.ot-dl button .ic.ic-kid{width:50px;height:50px;border-radius:50%;background:#fff;overflow:hidden;padding:0;border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.ot-dl button .ic.ic-kid img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
 </style>
 <script src="assets/season.js?v=4"></script>
 <style id="ot27">
@@ -340,7 +348,7 @@ body.ot-locked .ot-body{display:none}
         <p>하루하루 쌓이는 아이의 작은 변화를 함께 발견하고, 함께 자라는 우리 원의 모습을 부모님께 전하는 이야기입니다.</p>
         <div class="ot-song"><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-01.mp3" aria-label="무엇이든 무럭무럭 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>서사가 담긴 주제곡</small><b>무엇이든 무럭무럭</b></div><span>01:26</span></div>
         <div class="ot-chips"><span>PPT</span><span>운영안내서·리플렛</span><span>원 소개 영상</span><span>디자인·마케팅 모음</span><span class="x">+ 분리활동자료</span></div>
-        <div class="ot-dl"><button type="button" class="k" data-dl="muruk-k" data-label="무럭무럭 마을 · 유치원"><span class="ic">🏫</span><span><small>OT자료 다운로드</small><b>유치원용</b></span></button><button type="button" class="d" data-dl="muruk-d" data-label="무럭무럭 마을 · 어린이집"><span class="ic">🧸</span><span><small>OT자료 다운로드</small><b>어린이집용</b></span></button></div>
+        <div class="ot-dl"><button type="button" class="k" data-dl="muruk-k" data-label="무럭무럭 마을 · 유치원"><span class="ic ic-kid"><img src="images/ot27/kid-k.png" alt="" loading="lazy"></span><span><small>OT자료 다운로드</small><b>유치원용</b></span></button><button type="button" class="d" data-dl="muruk-d" data-label="무럭무럭 마을 · 어린이집"><span class="ic ic-kid"><img src="images/ot27/kid-d.png" alt="" loading="lazy"></span><span><small>OT자료 다운로드</small><b>어린이집용</b></span></button></div>
       </div>
     </div>
   </article>
@@ -354,7 +362,7 @@ body.ot-locked .ot-body{display:none}
         <p>우리 원을 찾은 가족을 따뜻하게 맞이하며 공간과 선생님을 소개하고, 서로 친해지는 시작을 담았습니다.</p>
         <div class="ot-song"><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-02.mp3" aria-label="우리 금방 친해질걸 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>서사가 담긴 주제곡</small><b>우리 금방 친해질걸</b></div><span>00:56</span></div>
         <div class="ot-chips"><span>PPT</span><span>운영안내서·리플렛</span><span>원 소개 영상</span><span>디자인·마케팅 모음</span><span class="x">+ 분리활동자료</span></div>
-        <div class="ot-dl"><button type="button" class="k" data-dl="house-k" data-label="우리원 집들이 · 유치원"><span class="ic">🏫</span><span><small>OT자료 다운로드</small><b>유치원용</b></span></button><button type="button" class="d" data-dl="house-d" data-label="우리원 집들이 · 어린이집"><span class="ic">🧸</span><span><small>OT자료 다운로드</small><b>어린이집용</b></span></button></div>
+        <div class="ot-dl"><button type="button" class="k" data-dl="house-k" data-label="우리원 집들이 · 유치원"><span class="ic ic-kid"><img src="images/ot27/kid-k.png" alt="" loading="lazy"></span><span><small>OT자료 다운로드</small><b>유치원용</b></span></button><button type="button" class="d" data-dl="house-d" data-label="우리원 집들이 · 어린이집"><span class="ic ic-kid"><img src="images/ot27/kid-d.png" alt="" loading="lazy"></span><span><small>OT자료 다운로드</small><b>어린이집용</b></span></button></div>
       </div>
     </div>
   </article>
@@ -368,7 +376,7 @@ body.ot-locked .ot-body{display:none}
         <p>아이의 작은 행동에 숨은 배움과 가능성을 부모님께 전하고, 연령별 교실에서 교사와 부모가 함께 나눌 이야기로 이어집니다.</p>
         <div class="ot-song"><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-03.mp3" aria-label="꼬마 능력자의 근사한 하루 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>서사가 담긴 주제곡</small><b>꼬마 능력자의 근사한 하루</b></div><span>01:10</span></div>
         <div class="ot-chips"><span>PPT</span><span>운영안내서·리플렛</span><span>원 소개 영상</span><span>디자인·마케팅 모음</span><span class="x">+ 연령별 교실 교사–부모 OT 자료</span></div>
-        <div class="ot-dl"><button type="button" class="k" data-dl="power-k" data-label="꼬마 능력자 · 유치원"><span class="ic">🏫</span><span><small>OT자료 다운로드</small><b>유치원용</b></span></button><button type="button" class="d" data-dl="power-d" data-label="꼬마 능력자 · 어린이집"><span class="ic">🧸</span><span><small>OT자료 다운로드</small><b>어린이집용</b></span></button></div>
+        <div class="ot-dl"><button type="button" class="k" data-dl="power-k" data-label="꼬마 능력자 · 유치원"><span class="ic ic-kid"><img src="images/ot27/kid-k.png" alt="" loading="lazy"></span><span><small>OT자료 다운로드</small><b>유치원용</b></span></button><button type="button" class="d" data-dl="power-d" data-label="꼬마 능력자 · 어린이집"><span class="ic ic-kid"><img src="images/ot27/kid-d.png" alt="" loading="lazy"></span><span><small>OT자료 다운로드</small><b>어린이집용</b></span></button></div>
       </div>
     </div>
   </article>
@@ -382,7 +390,7 @@ body.ot-locked .ot-body{display:none}
         <p>아이와 함께 배우고 달려온 시간을 돌아보고, 더 넓은 세상으로 이어질 배움을 기대하는 이야기입니다.</p>
         <div class="ot-song"><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-04.mp3" aria-label="우리가 달리는 이유 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>서사가 담긴 주제곡</small><b>우리가 달리는 이유</b></div><span>01:58</span></div>
         <div class="ot-chips"><span>PPT</span><span>운영안내서·리플렛</span><span>원 소개 영상</span><span>디자인·마케팅 모음</span></div>
-        <div class="ot-dl"><button type="button" class="k" data-dl="run-k" data-label="두근두근 총출동 · 유치원"><span class="ic">🏫</span><span><small>OT자료 다운로드</small><b>유치원용</b></span></button><button type="button" class="d" data-dl="run-d" data-label="두근두근 총출동 · 어린이집"><span class="ic">🧸</span><span><small>OT자료 다운로드</small><b>어린이집용</b></span></button></div>
+        <div class="ot-dl"><button type="button" class="k" data-dl="run-k" data-label="두근두근 총출동 · 유치원"><span class="ic ic-kid"><img src="images/ot27/kid-k.png" alt="" loading="lazy"></span><span><small>OT자료 다운로드</small><b>유치원용</b></span></button><button type="button" class="d" data-dl="run-d" data-label="두근두근 총출동 · 어린이집"><span class="ic ic-kid"><img src="images/ot27/kid-d.png" alt="" loading="lazy"></span><span><small>OT자료 다운로드</small><b>어린이집용</b></span></button></div>
       </div>
     </div>
   </article>
