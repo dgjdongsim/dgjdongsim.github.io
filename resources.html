@@ -77,6 +77,7 @@
 .arc-plist b{font-weight:700;flex:1;min-width:0}
 .arc-pl-lock{flex:none;width:12px;height:13px;background:var(--rc);opacity:.75;-webkit-mask:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E");mask:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M5 9V6a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 18 10.5v10A1.5 1.5 0 0 1 16.5 22h-13A1.5 1.5 0 0 1 2 20.5v-10A1.5 1.5 0 0 1 3.5 9zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E")}
 .arc-room.unlocked .arc-preview{display:none}
+.arc-plist li[data-open]{cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}.arc-plist li[data-open]:hover,.arc-plist li[data-open]:focus-visible{border-style:solid;border-color:var(--rc);background:#fff;box-shadow:var(--shadow-sm);outline:none}
 @media (min-width:1001px){
   .arc-grid{align-items:stretch}
   .arc-room{display:flex;flex-direction:column}
@@ -158,7 +159,7 @@
         <p class="arc-desc">중부산동심과 함께하는 파트너원을 위한 전용 자료방입니다.</p>
       </div>
       <div class="arc-body">
-        <div class="arc-preview"><p class="arc-hint">안내받은 비밀번호를 입력하면 파트너원 전용 자료를 볼 수 있습니다.</p><ul class="arc-plist"><li><b>12/9 AI가 도와줄지니 OT자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li></ul></div>
+        <div class="arc-preview"><p class="arc-hint">안내받은 비밀번호를 입력하면 파트너원 전용 자료를 볼 수 있습니다.</p><ul class="arc-plist"><li data-open="partner" role="button" tabindex="0" title="비밀번호 입력"><b>12/9 AI가 도와줄지니 OT자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li></ul></div>
         <button type="button" class="arc-open" data-open="partner"><span class="arc-lock" aria-hidden="true"></span>파트너 전용 자료 열기<i>→</i></button>
         <div class="arc-secret" hidden>
           <div class="arc-folder">
@@ -199,7 +200,7 @@
         <p class="arc-desc">임직원과 특별활동 강사를 위한 수업 운영·교육 자료방입니다.</p>
       </div>
       <div class="arc-body">
-        <div class="arc-preview"><p class="arc-hint">임직원·특별활동강사에게 안내드린 비밀번호로 수업 운영 자료를 열 수 있습니다.</p><ul class="arc-plist"><li><b>수업 운영 자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li><li><b>교육 자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li></ul></div>
+        <div class="arc-preview"><p class="arc-hint">임직원·특별활동강사에게 안내드린 비밀번호로 수업 운영 자료를 열 수 있습니다.</p><ul class="arc-plist"><li data-open="staff" role="button" tabindex="0" title="비밀번호 입력"><b>수업 운영 자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li><li data-open="staff" role="button" tabindex="0" title="비밀번호 입력"><b>교육 자료</b><span class="arc-pl-lock" aria-hidden="true"></span></li></ul></div>
         <button type="button" class="arc-open" data-open="staff"><span class="arc-lock" aria-hidden="true"></span>임직원·강사 전용 자료 열기<i>→</i></button>
         <div class="arc-secret" hidden>
           <ol class="arc-index">
@@ -280,6 +281,7 @@
   try { ['partner','staff'].forEach(function(k){ if (sessionStorage.getItem('arc-'+k) === '1') unlock(k); }); } catch(e){}
   async function hash(s){ var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('jbds-archive:'+s)); return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join(''); }
   document.addEventListener('click', function(e){ var b = e.target.closest('[data-open]'); if(!b) return; cur = b.dataset.open; sub.textContent = NAME[cur] + ' 비밀번호를 입력해 주세요.'; msg.textContent = ''; inp.value = ''; dlg.showModal(); setTimeout(function(){ inp.focus(); }, 50); });
+  document.addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('li[data-open]')) { e.preventDefault(); e.target.click(); } });
   document.getElementById('arcPwCancel').addEventListener('click', function(){ dlg.close(); });
   dlg.querySelector('form').addEventListener('submit', async function(e){ e.preventDefault(); var v = inp.value.trim(); if(!v){ msg.textContent = '비밀번호를 입력해 주세요.'; return; }
     if ((await hash(v)) === H[cur]) { try{ sessionStorage.setItem('arc-'+cur,'1'); }catch(err){} unlock(cur); dlg.close(); var r = document.querySelector('[data-room="'+cur+'"]'); if (r) r.scrollIntoView({behavior:'smooth', block:'start'}); }
