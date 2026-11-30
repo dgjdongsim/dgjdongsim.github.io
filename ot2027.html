@@ -137,6 +137,14 @@
 .ot-album-pill{display:inline-block;margin-top:16px;padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;font-weight:700}
 .ot-album-v video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;object-fit:cover}
 @media(max-width:900px){.ot-album{grid-template-columns:1fr;padding:22px;gap:18px}}
+
+/* 2026-12-01 전체음원 바를 주제곡 제목 옆으로 */
+.ot-songhead{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}
+.ot-songhead .ot-lead{margin-bottom:0}
+.ot-allsong.ot-allsong-s{margin-top:0;width:auto;max-width:520px;flex:0 1 520px}
+.ot-album{margin-top:-34px;position:relative}
+@media(max-width:900px){.ot-songhead{flex-direction:column;align-items:stretch;gap:14px}.ot-allsong.ot-allsong-s{max-width:none;flex:none;width:100%}}
+@media(max-width:600px){.ot-allsong.ot-allsong-s{flex-wrap:nowrap;gap:12px;padding:14px 16px;border-radius:18px}.ot-allsong.ot-allsong-s .ic{font-size:24px}.ot-allsong.ot-allsong-s small{font-size:11.5px;line-height:1.4}.ot-allsong.ot-allsong-s b{font-size:16px}.ot-allsong.ot-allsong-s i{margin-left:auto;padding:8px 12px;font-size:13px}}
 </style>
 <script src="assets/season.js?v=3"></script>
 <style id="ot27">
@@ -262,7 +270,7 @@ body.ot-locked .ot-body{display:none}
 </div></section>
 
 <section class="ot-sec" style="padding-top:0"><div class="wrap">
-  <button type="button" class="ot-allsong" data-dl="songs" data-label="전체음원"><span class="ic" aria-hidden="true">🎵</span><span><small>4가지 주제곡 · 교사 소개곡 2종 · 엔딩곡 2종 · OT 전곡 모음집</small><b>전체음원 다운로드</b></span><i>받기 ⬇</i></button>
+  
   <div class="ot-album">
     <div class="ot-album-tx">
       <div class="ot-album-eye">EMPOWERMENT LAB · AI가 도와줄지니</div>
@@ -340,9 +348,10 @@ body.ot-locked .ot-body{display:none}
 </div></section>
 
 <section class="ot-sec" style="padding-top:10px"><div class="wrap">
-  <div class="ot-h">SONGS</div>
+  <div class="ot-songhead"><div><div class="ot-h">SONGS</div>
   <h2>서사가 담긴 주제곡</h2>
-  <p class="ot-lead">모든 곡은 위 <b>전체음원 다운로드</b>에 들어 있습니다.</p>
+  <p class="ot-lead">모든 곡은 <b>전체음원 다운로드</b>에서 한 번에 받을 수 있습니다.</p></div>
+  <button type="button" class="ot-allsong ot-allsong-s" data-dl="songs" data-label="전체음원"><span class="ic" aria-hidden="true">🎵</span><span><small>4가지 주제곡 · 교사 소개곡 2종 · 엔딩곡 2종 · OT 전곡 모음집</small><b>전체음원 다운로드</b></span><i>받기 ⬇</i></button></div>
   <div class="ot-songs"><ul>
     <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-01.mp3" aria-label="무엇이든 무럭무럭 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>01 무럭무럭 마을</small><b>무엇이든 무럭무럭</b></div><span>01:26</span></li>
     <li><button type="button" class="ot-play" data-song="/assets/audio/ot27-song-02.mp3" aria-label="우리 금방 친해질걸 듣기"><span aria-hidden="true"></span></button><div class="ot-song-t"><small>02 우리원 집들이</small><b>우리 금방 친해질걸</b></div><span>00:56</span></li>
