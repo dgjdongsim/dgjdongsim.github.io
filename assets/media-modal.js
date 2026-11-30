@@ -124,12 +124,13 @@
     return '<div class="mv"><div class="mv-stage"><button type="button" class="mv-all" aria-label="전체 쪽 목록 보기">▦ 전체 쪽 보기 (' + n + ')</button><button type="button" class="mv-arrow prev" aria-label="이전 쪽">‹</button><img class="mv-img" alt=""><button type="button" class="mv-arrow next" aria-label="다음 쪽">›</button></div>' +
       '<div class="mv-bar"><button type="button" class="mv-prev">← <span class="mv-txt">이전</span></button><b class="mv-num">1 / ' + n + '</b><input type="range" class="mv-range" min="1" max="' + n + '" value="1" aria-label="쪽 이동"><button type="button" class="mv-next"><span class="mv-txt">다음</span> →</button><button type="button" class="mv-big">크게 보기</button></div></div>';
   }
+  function fitImg(img, host) { if (!img || !host || !img.naturalWidth) return; var cs = getComputedStyle(host); var cw = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ch = host.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); if (cw < 50 || ch < 50) return; var s = Math.min(cw / img.naturalWidth, ch / img.naturalHeight); img.style.width = Math.floor(img.naturalWidth * s) + 'px'; img.style.height = Math.floor(img.naturalHeight * s) + 'px'; img.style.maxWidth = 'none'; img.style.maxHeight = 'none'; }
   var mvList = [], mvIdx = 0;
   function mvShow(i) {
     if (!mvList.length) return; mvIdx = Math.max(0, Math.min(mvList.length - 1, i));
     var img = box.querySelector('.mv-img'); if (!img) return;
-    img.classList.add('ld'); img.onload = function () { img.classList.remove('ld'); };
-    img.src = mvList[mvIdx]; img.alt = (current && current.title || '') + ' 카탈로그 ' + (mvIdx + 1) + '쪽';
+    img.classList.add('ld'); img.onload = function () { img.classList.remove('ld'); fitImg(img, box.querySelector('.mv-stage')); };
+    img.src = mvList[mvIdx]; if (img.complete && img.naturalWidth) setTimeout(function () { img.classList.remove('ld'); fitImg(img, box.querySelector('.mv-stage')); }, 0); img.alt = (current && current.title || '') + ' 카탈로그 ' + (mvIdx + 1) + '쪽';
     var n = mvList.length;
     box.querySelector('.mv-num').textContent = (mvIdx + 1) + ' / ' + n;
     box.querySelector('.mv-range').value = mvIdx + 1;
@@ -214,7 +215,7 @@
   var zImg = mz.querySelector('.mz-stage img'), zCap = mz.querySelector('.mz-cap'), zList = [], zIdx = 0, zTitle = '';
   function zShow(i) {
     zIdx = (i + zList.length) % zList.length; mz.classList.remove('zoom');
-    zImg.src = zList[zIdx]; zImg.alt = zTitle + ' ' + (zIdx + 1) + '쪽';
+    zImg.style.width = zImg.style.height = zImg.style.maxWidth = zImg.style.maxHeight = ''; zImg.onload = function () { if (!mz.classList.contains('zoom')) fitImg(zImg, mz.querySelector('.mz-stage')); }; zImg.src = zList[zIdx]; if (zImg.complete && zImg.naturalWidth) setTimeout(function () { if (!mz.classList.contains('zoom')) fitImg(zImg, mz.querySelector('.mz-stage')); }, 0); zImg.alt = zTitle + ' ' + (zIdx + 1) + '쪽';
     zCap.innerHTML = esc(zTitle) + '<small>' + (zList.length > 1 ? (zIdx + 1) + ' / ' + zList.length + ' · 좌우로 넘기고, ' : '') + '누르면 더 크게</small>';
     mz.querySelector('.mz-stage').scrollTop = 0;
   }
@@ -223,7 +224,7 @@
   mz.addEventListener('click', function (e) {
     if (e.target.closest('.mz-prev')) return zShow(zIdx - 1);
     if (e.target.closest('.mz-next')) return zShow(zIdx + 1);
-    if (e.target === zImg) { mz.classList.toggle('zoom'); return; }
+    if (e.target === zImg) { mz.classList.toggle('zoom'); if (mz.classList.contains('zoom')) { zImg.style.width = zImg.style.height = zImg.style.maxWidth = zImg.style.maxHeight = ''; } else fitImg(zImg, mz.querySelector('.mz-stage')); return; }
     if (e.target.closest('.mz-x') || e.target.classList.contains('mz-stage')) zClose();
   });
   document.addEventListener('keydown', function (e) {
@@ -234,6 +235,7 @@
   var zx = null;
   mz.addEventListener('touchstart', function (e) { zx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
   mz.addEventListener('touchend', function (e) { if (zx === null || mz.classList.contains('zoom')) return; var dx = e.changedTouches[0].clientX - zx; if (Math.abs(dx) > 50 && zList.length > 1) zShow(zIdx + (dx < 0 ? 1 : -1)); zx = null; });
+  window.addEventListener('resize', function () { if (mz.classList.contains('on') && !mz.classList.contains('zoom')) fitImg(zImg, mz.querySelector('.mz-stage')); var mi = box.querySelector('.mv-img'); if (box.classList.contains('on') && mi && mi.offsetParent) fitImg(mi, box.querySelector('.mv-stage')); });
   window.JBMedia = { open: open, lib: LIB, zoom: zOpen };
   var unTarget = function () { document.querySelectorAll('a[href*="youtube.com/watch"],a[href*="youtu.be/"]').forEach(function (a) { if (!a.closest('footer')) { a.removeAttribute('target'); a.setAttribute('aria-label', (a.getAttribute('aria-label') || '').replace(' (새 창)', '')); } }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', unTarget); else unTarget();
