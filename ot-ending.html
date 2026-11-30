@@ -132,6 +132,10 @@
 .ot-card .ot-thumb:hover{transform:translateY(-2px)}
 .ot-card .ot-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 @media(max-width:420px){.ot-cards .ot-card{grid-template-columns:minmax(0,1fr) 42%;gap:12px;padding:18px}.ot-card h3{font-size:19px}}
+
+/* 2026-12-01 사진 스킨 (흐린 배경) - PC·태블릿·휴대폰 공통 */
+.ot-hero.ot-photo{background:linear-gradient(180deg,rgba(12,22,46,.55) 0%,rgba(12,22,46,.72) 100%),url(images/ot27/hero-ending-choir.jpg) center/cover no-repeat !important}
+.ot-hero.ot-photo h1,.ot-hero.ot-photo p{text-shadow:0 2px 12px rgba(0,0,0,.45)}
 </style>
 <script src="assets/season.js?v=3"></script>
 <style id="ot27">
@@ -264,7 +268,7 @@ body.ot-locked .ot-body{display:none}
 </form></section>
 
 <div class="ot-body">
-<section class="ot-hero sub"><div class="wrap">
+<section class="ot-hero sub ot-photo"><div class="wrap">
   <div>
     <div class="ot-eye">AI가 도와줄지니 제철 마케팅 · 제철콘텐츠</div>
     <h1>발표회 / 행사 엔딩영상편</h1>
