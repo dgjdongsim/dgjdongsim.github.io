@@ -67,12 +67,31 @@
     ".mm-box.has-side .mm-foot{display:none}",
     "@media(max-width:899px){.mm-box.wide{height:auto;max-height:94vh}.mm-box.wide .mm-body{overflow:auto;display:block}.mm-split,.mm-box.has-side .mm-split{display:block}.mm-main{padding:10px 10px 12px}.mv-stage{height:min(58vh,560px);padding:0 4px}.mv-arrow{width:38px;height:38px;font-size:22px}.mv-bar{gap:8px;padding-top:10px}.mv-bar button{padding:8px 12px;font-size:13px}.mv-num{min-width:52px;font-size:14px}.mm-side{border-left:0;border-top:1px solid #EEF1F6;padding:16px 16px 18px}.ms-name{font-size:21px}.mm-mscroll{overflow:visible}}",
     "@media(max-width:480px){.mv-bar .mv-txt{display:none}.mv-bar{gap:6px}.mv-bar button{padding:8px 10px;font-size:12.5px}.mv-num{min-width:44px;font-size:13px}.mv-range{min-width:24px}.mm-box.wide .mm-body{overflow-x:hidden}}",
+    ".mm.mm-full{padding:0}",
+    ".mm-box.mwide{width:100%;height:100%;max-height:none;border-radius:0}",
+    ".mm-box.mwide .mm-head small{color:#D9694F;font-size:14px;margin-bottom:3px}.mm-box.mwide .mm-head h3{font-size:21px}",
+    ".mm-box.mwide .mm-body{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0;flex:1}",
+    ".mm-box.mwide .mm-split{display:flex;flex-direction:column;flex:1;min-height:0}",
+    ".mm-box.mwide .mm-main{flex:1;min-height:0;display:flex;flex-direction:column;background:#EDF1F7;padding:14px 12px 0}",
+    ".mm-box.mwide .mv-stage{flex:1;min-height:0;height:auto;padding:0 2px 14px}",
+    ".mm-box.mwide .mv-arrow,.mm-box.mwide .mv-range{display:none}",
+    ".mm-box.mwide .mv-bar{background:#fff;margin:0 -12px;padding:12px;border-top:1px solid #EEF1F6;gap:8px}",
+    ".mm-box.mwide .mv-num{flex:1;font-size:17px}",
+    ".mm-box.mwide .mv-bar button{padding:10px 16px;font-size:14.5px}",
+    ".mm-box.mwide .mv-bar .mv-txt{display:inline}",
+    ".mm-box.mwide .mm-mscroll{overflow:auto;padding-bottom:14px}",
+    ".mm-foot .mm-tel{display:none}.mm-box.mwide .mm-foot .mm-tel{display:block;background:#fff;color:#12294A;border:1.5px solid #12294A}",
+    ".mm-box.mwide .mm-share{display:none}",
+    ".mm-box.mwide .mm-foot{grid-template-columns:1fr 1fr;gap:10px;padding:12px;border-top:1px solid #EEF1F6}",
+    ".mm-box.mwide .mm-cta{background:#3F8F6E}",
+    ".mm-box.mwide .mm-foot a{padding:14px 6px;font-size:15px}",
+    "@media(max-width:380px){.mm-box.mwide .mv-bar button{padding:9px 11px;font-size:13px}.mm-box.mwide .mv-num{font-size:15px}.mm-box.mwide .mm-foot a{font-size:13.5px}}",
     '@media(max-height:560px){.mm{padding:6px}.mm-box{max-height:98vh;border-radius:16px}.mm-head{padding:8px 12px 6px 18px}.mm-head h3{font-size:16px}.mm-head small{font-size:11px;margin:0}.mm-x{width:36px;height:36px;line-height:36px;font-size:22px}.mm-tabs{padding:6px 18px 0}.mm-tabs button{padding:5px 12px;font-size:13px}.mm-body{padding:8px 18px 10px}.mm-foot{grid-template-columns:2fr 1fr;gap:8px;padding:8px 18px 10px}.mm-foot a,.mm-foot button{padding:9px;font-size:14px}}'
   ].join('');
   document.head.appendChild(css);
   var box = document.createElement('div');
   box.className = 'mm'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-  box.innerHTML = '<div class="mm-box"><div class="mm-head"><h3></h3><button type="button" class="mm-x" aria-label="닫기">×</button></div><div class="mm-tabs" hidden></div><div class="mm-body"></div><div class="mm-foot"><a class="mm-cta" href="/contact#quick-contact">상담하기</a><button type="button" class="mm-share">링크 공유</button></div></div>';
+  box.innerHTML = '<div class="mm-box"><div class="mm-head"><h3></h3><button type="button" class="mm-x" aria-label="닫기">×</button></div><div class="mm-tabs" hidden></div><div class="mm-body"></div><div class="mm-foot"><a class="mm-cta" href="/contact#quick-contact">상담하기</a><a class="mm-tel" href="tel:0519004777">전화 051-900-4777</a><button type="button" class="mm-share">링크 공유</button></div></div>';
   document.body.appendChild(box);
   var $ = function (s) { return box.querySelector(s); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
@@ -126,12 +145,12 @@
     [].forEach.call($('.mm-tabs').children, function (b) { b.classList.toggle('on', b.dataset.v === view); });
     var host = box.querySelector('.mm-main') || $('.mm-body'), h = '';
     if (view === 'video') h = '<div class="mm-mscroll"><div class="mm-label">' + (it.videoLabel || '제품 영상') + '</div>' + videoHtml(it) + '</div>';
-    else if (view === 'cat') h = isPC() ? catHtml(it) : catGrid(it);
+    else if (view === 'cat') h = (isPC() || box.querySelector('.mm-box.mwide')) ? catHtml(it) : catGrid(it);
     else if (view === 'topic') h = '<div class="mm-mscroll">' + topicHtml(it) + '</div>';
     else if (view === 'frame') h = '<iframe class="mm-frame" src="' + it.frame + '" title="' + esc(it.title) + '" allowfullscreen></iframe>';
     else if (view === 'html') h = it.html;
     host.innerHTML = h;
-    if (view === 'cat' && isPC()) { mvList = catList(it); mvShow(0); } else mvList = [];
+    if (view === 'cat' && (isPC() || box.querySelector('.mm-box.mwide'))) { mvList = catList(it); mvShow(0); } else mvList = [];
     host.scrollTop = 0; $('.mm-body').scrollTop = 0;
   }
   function open(it, view) {
@@ -146,9 +165,11 @@
     var cta = $('.mm-cta');
     cta.textContent = it.ctaText || '이 프로그램 상담하기';
     cta.href = '/contact?area=' + encodeURIComponent(it.area || '') + (it.program ? '&program=' + encodeURIComponent(it.program) : '') + '#quick-contact';
-    var wide = isPC() && !!(it.cat || it.info) && !it.html && !it.frame, side = wide && !!it.info;
-    $('.mm-box').classList.toggle('wide', wide); $('.mm-box').classList.toggle('has-side', side);
-    $('.mm-body').innerHTML = wide ? '<div class="mm-split"><div class="mm-main"></div>' + (side ? sideHtml(it) : '') + '</div>' : '';
+    var wide = isPC() && !!(it.cat || it.info) && !it.html && !it.frame, side = wide && !!it.info, mwide = !isPC() && !!it.cat && !it.html && !it.frame;
+    $('.mm-box').classList.toggle('wide', wide); $('.mm-box').classList.toggle('has-side', side); $('.mm-box').classList.toggle('mwide', mwide); box.classList.toggle('mm-full', mwide);
+    $('.mm-body').innerHTML = (wide || mwide) ? '<div class="mm-split"><div class="mm-main"></div>' + (side ? sideHtml(it) : '') + '</div>' : '';
+    if (mwide && it.info && it.info.area) $('.mm-head h3').innerHTML = '<small>' + esc(it.info.area) + '</small>' + esc(it.title || '');
+    if (mwide) $('.mm-cta').textContent = '상담 신청하기';
     box.classList.add('mm-on'); box.classList.add('on'); box.classList.toggle('mm-pe', !!it.html);
     document.body.classList.add('mm-lock');
     show(view || (it.html ? 'html' : it.frame ? 'frame' : opts.length ? opts[0][0] : 'cat'));
