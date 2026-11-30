@@ -172,6 +172,17 @@
  .arc-cover h3{font-size:17.5px;letter-spacing:-.03em}
  .arc-cover .arc-desc{font-size:12.5px}
 }
+
+/* 2026-12-01 자료실 배너 3개: 각 페이지 스킨과 같게 */
+.ot-trio .ot-s2.n{background:radial-gradient(400px 200px at 90% 0%,rgba(255,214,120,.28),rgba(0,0,0,0) 60%),linear-gradient(160deg,#6E0B18 0%,#A8142A 48%,#7C0E1E 100%)}
+.ot-trio .ot-s2.y{background:linear-gradient(180deg,rgba(12,22,46,.5),rgba(12,22,46,.7)),url(images/ot27/hero-ending-choir.jpg) center/cover no-repeat}
+.ot-trio .ot-s2.g{background:linear-gradient(180deg,rgba(12,22,46,.5),rgba(12,22,46,.7)),url(images/ot27/hero-grad-caps.jpg) center 35%/cover no-repeat}
+.ot-trio .ot-s2.y,.ot-trio .ot-s2.g{color:#fff;box-shadow:0 10px 22px rgba(18,41,74,.22)}
+.ot-trio .ot-s2.y b,.ot-trio .ot-s2.g b{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.ot-trio .ot-s2.y em,.ot-trio .ot-s2.g em{color:rgba(255,255,255,.88)}
+.ot-trio .ot-s2.y small,.ot-trio .ot-s2.g small{color:#F5C451}
+.ot-trio .ot-s2.y i,.ot-trio .ot-s2.g i{background:#F5C451;color:#12294A}
+.ot-trio .ot-s2.y img,.ot-trio .ot-s2.g img{mix-blend-mode:normal;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 </style>
 <script src="assets/season.js?v=3"></script>
 </head>
@@ -226,7 +237,7 @@
         <p class="arc-desc">중부산동심과 함께하는 파트너원을 위한 전용 자료방입니다.</p>
       </div>
       <div class="arc-body">
-        <div class="arc-preview"><p class="arc-hint">안내받은 비밀번호를 입력하면 파트너원 전용 자료를 볼 수 있습니다.</p><div class="ot-trio"><a class="ot-s2 n" href="/ot2027" data-ot="/ot2027"><img src="images/ot27/jini-welcome.png" alt="" width="401" height="598"><span><small>AI가 도와줄지니</small><b>2027년 OT자료 제공</b><em>무럭무럭 마을 · 우리원 집들이 · 꼬마 능력자 · 두근두근 총출동 / 전체음원</em><i>자료 받기 →</i></span></a><a class="ot-s2 y" href="/ot-ending" data-ot="/ot-ending"><img src="images/ot27/char-end.jpg" alt="" width="188" height="233" loading="lazy"><span><small>제철 콘텐츠</small><b>발표회 / 행사<br>엔딩영상편</b><em>나 많이 큰 것 같아 · 이따만큼 사랑해요</em><i>자료 받기 →</i></span></a><a class="ot-s2 g" href="/ot-graduation" data-ot="/ot-graduation"><img src="images/ot27/char-grad.jpg" alt="" width="183" height="264" loading="lazy"><span><small>제철 콘텐츠</small><b>졸업식편</b><em>우리들의 굿뉴스 · 추억의 스노우볼</em><i>자료 받기 →</i></span></a></div></div>
+        <div class="arc-preview"><p class="arc-hint">안내받은 비밀번호를 입력하면 파트너원 전용 자료를 볼 수 있습니다.</p><div class="ot-trio" id="otTrio"><a class="ot-s2 n" href="/ot2027" data-ot="/ot2027"><img src="images/ot27/jini-welcome.png" alt="" width="401" height="598"><span><small>AI가 도와줄지니</small><b>2027년 OT자료 제공</b><em>무럭무럭 마을 · 우리원 집들이 · 꼬마 능력자 · 두근두근 총출동 / 전체음원</em><i>자료 받기 →</i></span></a><a class="ot-s2 y" href="/ot-ending" data-ot="/ot-ending"><img src="images/ot27/char-end-cut.png" alt="" loading="lazy"><span><small>제철 콘텐츠</small><b>발표회 / 행사<br>엔딩영상편</b><em>나 많이 큰 것 같아 · 이따만큼 사랑해요</em><i>자료 받기 →</i></span></a><a class="ot-s2 g" href="/ot-graduation" data-ot="/ot-graduation"><img src="images/ot27/char-grad-cut.png" alt="" loading="lazy"><span><small>제철 콘텐츠</small><b>졸업식편</b><em>우리들의 굿뉴스 · 추억의 스노우볼</em><i>자료 받기 →</i></span></a></div></div>
         <a class="arc-open" href="/ot2027" data-ot="/ot2027" style="text-decoration:none"><span class="arc-lock" aria-hidden="true"></span>파트너원 전용 자료 열기<i>→</i></a>
         <div class="arc-secret" hidden>
           <p class="arc-hint" style="margin:10px 0 0">열람 중입니다. 위 <b>2027년 OT자료</b> 배너를 누르면 자료 페이지로 이동합니다.</p>
@@ -334,5 +345,6 @@
 </script>
 <script src="/assets/stats.js" defer></script>
 <script src="/assets/trends.js?v=2" defer></script>
+<script>(function(){ var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10); var q=''; try{ q=new URLSearchParams(location.search).get('season')||''; }catch(e){} var x = q ? q==='xmas' : d < '2027-01-01'; if (!x) { var s=document.createElement('style'); s.textContent='.ot-trio .ot-s2.n{background:radial-gradient(80% 70% at 100% 0,rgba(236,180,220,.3),rgba(236,180,220,0) 60%),linear-gradient(135deg,#2A3A6E 0%,#1B2B57 55%,#12294A 100%)}'; document.head.appendChild(s); } })();</script>
 </body>
 </html>
