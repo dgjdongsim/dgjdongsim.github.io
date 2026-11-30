@@ -85,6 +85,12 @@
     return '';
   }
   function catList(it) { var s = it.cat[0], n = it.cat[1], a = []; for (var i = 1; i <= n; i++) a.push('images/cat-' + s + '-' + pad(i) + '.jpg'); return a; }
+  function catGrid(it) {
+    var s = it.cat[0], n = it.cat[1], h = '<div class="mm-pages">';
+    for (var i = 1; i <= n; i++) h += '<button type="button" data-zi="' + (i - 1) + '" aria-label="' + i + '쪽 크게 보기"><img src="images/cat-' + s + '-' + pad(i) + '.jpg" alt="' + esc(it.title || '') + ' 카탈로그 ' + i + '쪽" loading="' + (i < 5 ? 'eager' : 'lazy') + '"><span>' + i + '</span></button>';
+    return '<p class="mm-hint" style="margin:0 0 10px">' + n + '쪽 · 보고 싶은 쪽을 누르면 크게 열려요.</p>' + h + '</div>';
+  }
+  var isPC = function () { return !window.matchMedia || window.matchMedia('(min-width:1181px)').matches; };
   function catHtml(it) {
     var n = it.cat[1];
     return '<div class="mv"><div class="mv-stage"><button type="button" class="mv-arrow prev" aria-label="이전 쪽">‹</button><img class="mv-img" alt=""><button type="button" class="mv-arrow next" aria-label="다음 쪽">›</button></div>' +
@@ -120,12 +126,12 @@
     [].forEach.call($('.mm-tabs').children, function (b) { b.classList.toggle('on', b.dataset.v === view); });
     var host = box.querySelector('.mm-main') || $('.mm-body'), h = '';
     if (view === 'video') h = '<div class="mm-mscroll"><div class="mm-label">' + (it.videoLabel || '제품 영상') + '</div>' + videoHtml(it) + '</div>';
-    else if (view === 'cat') h = catHtml(it);
+    else if (view === 'cat') h = isPC() ? catHtml(it) : catGrid(it);
     else if (view === 'topic') h = '<div class="mm-mscroll">' + topicHtml(it) + '</div>';
     else if (view === 'frame') h = '<iframe class="mm-frame" src="' + it.frame + '" title="' + esc(it.title) + '" allowfullscreen></iframe>';
     else if (view === 'html') h = it.html;
     host.innerHTML = h;
-    if (view === 'cat') { mvList = catList(it); mvShow(0); } else mvList = [];
+    if (view === 'cat' && isPC()) { mvList = catList(it); mvShow(0); } else mvList = [];
     host.scrollTop = 0; $('.mm-body').scrollTop = 0;
   }
   function open(it, view) {
@@ -140,7 +146,7 @@
     var cta = $('.mm-cta');
     cta.textContent = it.ctaText || '이 프로그램 상담하기';
     cta.href = '/contact?area=' + encodeURIComponent(it.area || '') + (it.program ? '&program=' + encodeURIComponent(it.program) : '') + '#quick-contact';
-    var wide = !!(it.cat || it.info) && !it.html && !it.frame, side = wide && !!it.info;
+    var wide = isPC() && !!(it.cat || it.info) && !it.html && !it.frame, side = wide && !!it.info;
     $('.mm-box').classList.toggle('wide', wide); $('.mm-box').classList.toggle('has-side', side);
     $('.mm-body').innerHTML = wide ? '<div class="mm-split"><div class="mm-main"></div>' + (side ? sideHtml(it) : '') + '</div>' : '';
     box.classList.add('mm-on'); box.classList.add('on'); box.classList.toggle('mm-pe', !!it.html);
