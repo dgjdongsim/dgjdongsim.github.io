@@ -1,4 +1,4 @@
-/* 중부산동심 움직이는 로고 (2026-12-01 v4)
+/* 중부산동심 움직이는 로고 (2026-12-01 v5)
    희망교육 방식: 네모 판(두께 있음) 위로 해·새싹·책장·반짝이가 서로 다른 높이에 떠 있어 돌 때 분리돼 보임.
    움직임: 좌우로 크게 두 번 흔들림 → 한 바퀴 돌며 뒷면 "동심"에서 0.8초 멈춤 → 앞면으로 돌아옴 (10초 주기) */
 (function () {
@@ -8,6 +8,8 @@
     '.jlogo{--s:50px;position:relative;display:block;flex:none;width:var(--s);height:var(--s);perspective:calc(var(--s)*4.4)}',
     '@media(max-width:600px){.jlogo{--s:42px}}',
     '.jlogo span,.jlogo i,.jlogo b,.jlogo em,.jlogo img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}',
+    'header.top .brand .jlogo span,header.top .brand .jlogo i,header.top .brand .jlogo b,header.top .brand .jlogo em,header.top .brand .jlogo img,header.top .brand .jlogo u{margin:0!important;padding:0!important;max-width:none!important;min-height:0!important;object-fit:fill!important;white-space:normal}',
+    'header.top .brand .jlogo img{width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none!important}',
     '.jl-tile,.jl-orb{transform-style:preserve-3d}',
     '.jl-tile{transform:rotateX(9deg) rotateY(-28deg);animation:jlTurn 10s ease-in-out infinite;will-change:transform}',
     /* 판 두께 */
