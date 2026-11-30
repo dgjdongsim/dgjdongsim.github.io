@@ -1,4 +1,4 @@
-/* 중부산동심 계절 배경 (2026-11-28 대표님 요청)
+/* 중부산동심 계절 배경 (2026-11-28 대표님 요청, 12-01 OT자료 페이지 포함)
    - ~2026-12-31: 크리스마스(빨강 배경·눈·트리 조명·반짝이는 별) - 첫 화면, 각 메뉴 페이지 머리, 맨 아래 연락처(푸터)
    - 2027-01-01 ~ 2027-02-28: 홋카이도 설원(하얀 겨울 하늘·눈·설산·눈 덮인 마을)
    - 2027-03-01부터: 원래 파란 배경
@@ -43,7 +43,7 @@
 
   if (X) {
     css +=
-      '.home-hero,.phero{background:radial-gradient(700px 420px at 85% 10%,rgba(255,214,120,.26),rgba(0,0,0,0) 60%),radial-gradient(600px 400px at 5% 95%,rgba(255,255,255,.10),rgba(0,0,0,0) 60%),linear-gradient(160deg,#6E0B18 0%,#A8142A 48%,#7C0E1E 100%)!important}' +
+      '.home-hero,.phero,.ot-hero:not(.ot-photo){background:radial-gradient(700px 420px at 85% 10%,rgba(255,214,120,.26),rgba(0,0,0,0) 60%),radial-gradient(600px 400px at 5% 95%,rgba(255,255,255,.10),rgba(0,0,0,0) 60%),linear-gradient(160deg,#6E0B18 0%,#A8142A 48%,#7C0E1E 100%)!important}' +
       'footer{background:radial-gradient(600px 300px at 90% 0%,rgba(255,214,120,.18),rgba(0,0,0,0) 60%),linear-gradient(170deg,#5E0914 0%,#8E1023 55%,#650B18 100%)!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{background:rgba(255,255,255,.1)!important}';
   } else {
@@ -166,6 +166,18 @@
         G.setAttribute('aria-hidden', 'true');
         G.innerHTML = '<div class="sn-hill"></div>' + (X ? (tree('1%', 28, '#0F5A3A', 0) + tree('6%', 22, '#137149', 2) + tree('89%', 22, '#137149', 3) + tree('94%', 28, '#0F5A3A', 5)) : '');
         ph.appendChild(G);
+      }
+    }
+    // 2026-12-01 파트너 OT자료 페이지(.ot-hero)도 같은 계절 장식 (겨울 설원 기간에는 남색 바탕 유지, 눈만)
+    var oh = document.querySelector('.ot-hero');
+    if (oh) {
+      decorate(oh, { flakes: small ? 40 : 70, stars: small ? 10 : 20, starTop: 40, dark: true });
+      if (X && !oh.classList.contains('ot-photo') && !oh.querySelector(':scope > .sn-ground')) {
+        var G2 = document.createElement('div');
+        G2.className = 'sn-ground';
+        G2.setAttribute('aria-hidden', 'true');
+        G2.innerHTML = '<div class="sn-hill"></div>' + tree('1%', 28, '#0F5A3A', 0) + tree('6%', 22, '#137149', 2) + tree('89%', 22, '#137149', 3) + tree('94%', 28, '#0F5A3A', 5);
+        oh.appendChild(G2);
       }
     }
     var ft = document.querySelector('footer');
