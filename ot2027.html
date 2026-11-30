@@ -224,6 +224,21 @@
 .ot-play.ot-key.on .ot-note-g::after{content:"❚❚";font-size:11px;letter-spacing:-1px}
 .ot-play.ot-key:not(.on):hover .ot-note-g{animation:otNoteHop .5s ease}
 @keyframes otNoteHop{40%{transform:translateY(-3px) rotate(-8deg)}}
+
+/* 2026-12-01 OT자료 다운로드 8개: 로고 색(남색 #031138·노랑 #FEBE3E) + 이야기별 대표 그림 */
+.ot-dl button[data-dl^="muruk"]{--otimg:url(images/ot27/village-slide.png)}
+.ot-dl button[data-dl^="house"]{--otimg:url(images/ot27/house-slide.png)}
+.ot-dl button[data-dl^="power"]{--otimg:url(images/ot27/heroes-slide.png)}
+.ot-dl button[data-dl^="run"]{--otimg:url(images/ot27/festival-updated-slide.png)}
+.ot-body .ot-dl button.k[data-dl]{background:#031138;color:#FEBE3E}
+.ot-body .ot-dl button.d[data-dl]{background:#FEBE3E;color:#031138}
+.ot-body .ot-dl button[data-dl]{position:relative;overflow:hidden}
+.ot-body .ot-dl button[data-dl]::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36%;background:var(--otimg) center/cover no-repeat;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 50%);mask:linear-gradient(90deg,transparent 0%,#000 50%);pointer-events:none}
+.ot-body .ot-dl button[data-dl]>span{position:relative;z-index:1}
+.ot-body .ot-dl button.k[data-dl] small,.ot-body .ot-dl button.k[data-dl] b{color:#FEBE3E;text-shadow:none;opacity:1}
+.ot-body .ot-dl button.d[data-dl] small,.ot-body .ot-dl button.d[data-dl] b{color:#031138;text-shadow:none;opacity:1}
+.ot-body .ot-dl button.d[data-dl] .ic.ic-kid{border-color:#031138}
+.ot-body .ot-dl button.k[data-dl] .ic.ic-kid{border-color:#FEBE3E}
 </style>
 <script src="assets/season.js?v=4"></script>
 <style id="ot27">
