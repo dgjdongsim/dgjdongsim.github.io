@@ -123,6 +123,15 @@
 .ot-hero.sub .ot-char-hero{align-self:center!important;margin-bottom:0!important}
 .ot-hero.sub .ot-char-hero img{border-radius:0!important;box-shadow:none!important;background:none!important;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35));height:min(220px,34vw)!important;width:auto}
 @media(max-width:900px){.ot-hero.sub .ot-char-hero img{height:160px!important}}
+
+/* 2026-12-01 콘텐츠 카드 오른쪽 썸네일 */
+.ot-cards .ot-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);gap:18px;align-items:center}
+.ot-card-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ot-card-tx button{align-self:flex-start}
+.ot-card .ot-thumb{display:block;align-self:center;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(18,41,74,.14);transition:transform .2s}
+.ot-card .ot-thumb:hover{transform:translateY(-2px)}
+.ot-card .ot-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+@media(max-width:420px){.ot-cards .ot-card{grid-template-columns:minmax(0,1fr) 42%;gap:12px;padding:18px}.ot-card h3{font-size:19px}}
 </style>
 <script src="assets/season.js?v=3"></script>
 <style id="ot27">
@@ -271,7 +280,7 @@ body.ot-locked .ot-body{display:none}
   <div class="ot-h">CONTENTS</div>
   <h2>콘텐츠별 다운로드</h2>
   <p class="ot-lead">필요한 콘텐츠만 골라 받으실 수 있어요.</p>
-  <div class="ot-cards"><article class="ot-card y"><span class="ic" aria-hidden="true">🎬</span><small>엔딩영상 01</small><h3>나 많이 큰 것 같아</h3><button type="button" data-dl="ending-01" data-label="나 많이 큰 것 같아">⬇ 자료 다운로드</button></article><article class="ot-card y"><span class="ic" aria-hidden="true">💛</span><small>엔딩영상 02</small><h3>이따만큼 사랑해요</h3><button type="button" data-dl="ending-02" data-label="이따만큼 사랑해요">⬇ 자료 다운로드</button></article></div>
+  <div class="ot-cards"><article class="ot-card y"><div class="ot-card-tx"><span class="ic" aria-hidden="true">🎬</span><small>엔딩영상 01</small><h3>나 많이 큰 것 같아</h3><button type="button" data-dl="ending-01" data-label="나 많이 큰 것 같아">⬇ 자료 다운로드</button></div><button type="button" class="ot-thumb" data-dl="ending-01" data-label="자료" aria-label="자료 폴더 열기"><img src="images/ot27/th-ending-01.jpg" alt="" loading="lazy" width="640" height="400"></button></article><article class="ot-card y"><div class="ot-card-tx"><span class="ic" aria-hidden="true">💛</span><small>엔딩영상 02</small><h3>이따만큼 사랑해요</h3><button type="button" data-dl="ending-02" data-label="이따만큼 사랑해요">⬇ 자료 다운로드</button></div><button type="button" class="ot-thumb" data-dl="ending-02" data-label="자료" aria-label="자료 폴더 열기"><img src="images/ot27/th-ending-02.jpg" alt="" loading="lazy" width="640" height="400"></button></article></div>
 </div></section>
 <section class="ot-sec" style="padding-top:0"><div class="wrap">
   <div class="ot-ask"><div><b>📞 자료 이용 문의</b><br>중부산동심 노영근 대표 <a href="tel:01037522699">010-3752-2699</a> · 사무실 <a href="tel:0519004777">051-900-4777</a></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-line" href="/ot2027">2027 OT자료</a><a class="btn btn-navy" href="/resources#room-partner">자료실로</a></div></div>
