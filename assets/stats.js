@@ -1,6 +1,7 @@
 /* 중부산동심 방문 통계 (2026-11-29): 네이버 애널리틱스 + 구글 애널리틱스(ID 설정 시)
    내부 접속 제외: 한 번 https://jbdongsim.co.kr/?notrack=1 로 들어오면 그 기기·브라우저는 통계에서 빠짐 (?notrack=0 으로 해제) */
 /* 움직이는 로고 불러오기 (모든 페이지 공통, 통계 제외와 무관) */
+(function () { try { var P = document.createElement('script'); P.src = '/assets/pcview.js?v=1'; document.head.appendChild(P); } catch (e) {} })();
 (function () { try { var L = document.createElement('script'); L.src = '/assets/logo.js?v=6'; L.async = true; document.head.appendChild(L); } catch (e) {} })();
 (function () {
   var NAVER_WA = '8c47d739786a28';
