@@ -46,7 +46,7 @@
   var cr = document.createElement('div'); cr.className = 'mbgm-credits'; cr.hidden = true;
   cr.innerHTML = '<h4>아침책방 음악 · 곡 정보</h4><ol>' + T.map(function(x,k){ return '<li data-k="'+k+'">['+x.k+'] '+x.c+'<br><small>'+x.e+' · 피아노: '+x.p+' · <a href="'+x.u+'" target="_blank" rel="noopener">Pixabay</a></small></li>'; }).join('') + '</ol><p>모두 Pixabay 콘텐츠 라이선스의 무료 음원입니다(찬송가 곡조는 저작권 보호기간이 끝난 곡). 사이트용으로 음량을 맞추고 긴 곡은 앞부분 6분만 사용했습니다.</p>';
   var btn = box.querySelector('.mbgm-play'), nxt = box.querySelector('.mbgm-next'), inf = box.querySelector('.mbgm-info-btn'), lbl = box.querySelector('.mbgm-label'), ttl = box.querySelector('.mbgm-title');
-  function load(){ audio.src = T[i].f; lbl.textContent = (i === today ? '오늘의 아침 음악' : '아침책방 음악'); ttl.textContent = (i+1) + '/' + T.length + ' · ' + T[i].c; ttl.title = T[i].c + ' (' + T[i].e + ')'; [].forEach.call(cr.querySelectorAll('li'), function(li){ li.classList.toggle('now', +li.dataset.k === i); }); }
+  function load(){ audio.src = T[i].f; lbl.textContent = (i === today ? '오늘의 아침 음악' : '아침책방 음악'); ttl.textContent = (i === today ? '오늘의 곡 · ' : '') + T[i].c; ttl.title = T[i].c + ' (' + T[i].e + ')'; [].forEach.call(cr.querySelectorAll('li'), function(li){ li.classList.toggle('now', +li.dataset.k === i); }); }
   function setOn(on){ box.classList.toggle('on', on); btn.setAttribute('aria-label', on ? '아침 음악 끄기' : '아침 음악 켜기'); }
   function onGesture(e){ if (!waiting || (e && e.target && box.contains(e.target))) return; waiting = false; box.classList.remove('wait'); if (inView && !userPaused && audio.paused) play(); }
   function play(){ var p = audio.play(); setOn(true); if (p && p.catch) p.catch(function(){ setOn(false); if (!waiting) { waiting = true; box.classList.add('wait'); } }); }
