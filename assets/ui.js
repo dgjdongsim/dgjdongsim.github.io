@@ -21,10 +21,11 @@
     '.dock .dock-more.on i{background:var(--navy,#12294A)}.dock .dock-more.on svg{stroke:#fff}',
     '.jb-more{position:fixed;left:0;right:0;bottom:0;z-index:54;display:none;background:rgba(10,22,44,.45)}',
     '.jb-more.on{display:block;top:0}',
-    '.jb-more-box{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(96px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.2)}',
-    '.jb-more-box b{display:block;font-size:15px;color:#12294A;margin:0 4px 12px}',
-    '.jb-more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}',
-    '.jb-more-grid a{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:1px solid #E3E8EF;border-radius:14px;background:#F8FAFD;color:#12294A;font-weight:800;font-size:15px;text-decoration:none}',
+    '.jb-more-box{position:absolute;left:auto;right:10px;bottom:var(--jb-more-b,96px);width:min(250px,72vw);background:#fff;border-radius:20px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.28);text-align:right}',
+    '.jb-more-box::after{content:"";position:absolute;right:calc(var(--jb-more-x,40px) - 9px);bottom:-8px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:3px}',
+    '.jb-more-box b{display:block;font-size:13px;color:#6B7890;margin:2px 6px 8px}',
+    '.jb-more-grid{display:grid;grid-template-columns:1fr;gap:8px}',
+    '.jb-more-grid a{display:flex;align-items:center;justify-content:flex-end;text-align:right;gap:10px;min-height:52px;padding:10px 16px;border:1px solid #E3E8EF;border-radius:14px;background:#F8FAFD;color:#12294A;font-weight:800;font-size:15px;text-decoration:none}',
     '.jb-more-grid a.on{background:#12294A;color:#fff;border-color:#12294A}',
     '.jb-more-grid a small{display:block;font-size:11.5px;font-weight:600;opacity:.7}',
     '@media(max-width:1180px){',
@@ -107,7 +108,9 @@
       var sh = document.createElement('div'); sh.className = 'jb-more'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', '더보기 메뉴');
       sh.innerHTML = '<div class="jb-more-box"><b>더보기</b><div class="jb-more-grid">' + ITEMS.map(function (x) { return '<a href="' + x[0] + '"' + (x[1] === page ? ' class="on" aria-current="page"' : '') + '><span>' + x[2] + (x[3] ? '<small>' + x[3] + '</small>' : '') + '</span></a>'; }).join('') + '</div></div>';
       document.body.appendChild(sh);
-      var openM = function (v) { sh.classList.toggle('on', v); mb.setAttribute('aria-expanded', v ? 'true' : 'false'); };
+      var place = function () { var dr = dock.getBoundingClientRect(), br = mb.getBoundingClientRect(); var bx = sh.querySelector('.jb-more-box'); bx.style.setProperty('--jb-more-b', Math.max(8, Math.round(window.innerHeight - dr.top + 12)) + 'px'); var w = bx.offsetWidth || 250, right = 10; var cx = window.innerWidth - right - (br.left + br.width / 2); bx.style.setProperty('--jb-more-x', Math.min(w - 20, Math.max(20, Math.round(cx))) + 'px'); };
+      var openM = function (v) { if (v) place(); sh.classList.toggle('on', v); if (v) place(); mb.setAttribute('aria-expanded', v ? 'true' : 'false'); };
+      window.addEventListener('resize', function () { if (sh.classList.contains('on')) place(); });
       mb.addEventListener('click', function () { openM(!sh.classList.contains('on')); });
       sh.addEventListener('click', function (e) { if (e.target === sh) openM(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sh.classList.contains('on')) openM(false); });
