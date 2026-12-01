@@ -55,6 +55,16 @@
 .bio-ov .bio-x{position:absolute;right:16px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#031138;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .bio-ov .bio-now{margin:16px 0 22px}
 @media (max-width:760px){.about .sign-row{flex-direction:column;align-items:flex-start}.bio-open{width:100%;justify-content:center}.bio-ov{padding:12px}.bio-ov .ceo-bio{padding:28px 14px 20px;border-radius:20px;max-height:calc(100vh - 24px)}}
+
+/* 2026-12-01 약력 창: 네 칸 배경 사진(보정·살짝 흐림) */
+.ceo-bio .bio-card{--ov:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.84) 46%,rgba(255,255,255,.22) 100%)}
+.ceo-bio .bio-card.c1{background:var(--ov),url(images/ceo-talk-bg.jpg) 62% 30%/cover no-repeat}
+.ceo-bio .bio-card.c2{background:var(--ov),url(images/ceo-grad-bg.jpg) 62% center/cover no-repeat}
+.ceo-bio .bio-card.c3{background:var(--ov),url(images/ceo-stage-bg.jpg) 60% 35%/cover no-repeat}
+.ceo-bio .bio-card.c4{background:var(--ov),url(images/ceo-volunteer-bg.jpg) 40% 30%/cover no-repeat}
+.ceo-bio .bio-card li span,.ceo-bio .bio-card li b,.ceo-bio .bio-card h3{text-shadow:0 0 6px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.9)}
+@media (max-width:1000px){}
+@media (max-width:760px){.ceo-bio .bio-card{--ov:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84))}}
 </style>
 </head>
 <body data-page="about">
