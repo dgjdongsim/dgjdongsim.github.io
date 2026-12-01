@@ -43,9 +43,9 @@
     /* 태블릿 가로: 하단 메뉴 낮게 */
     '@media(min-width:681px) and (max-width:1180px) and (orientation:landscape) and (max-height:820px){',
     '  .dock{padding:4px 14px calc(4px + env(safe-area-inset-bottom,0px))!important}',
-    '  .dock a,.dock .dock-more{font-size:12px!important;gap:2px!important;padding:3px 4px!important}',
-    '  .dock i,.dock .dock-more i{width:30px!important;height:30px!important;border-radius:10px!important}',
-    '  .dock svg{width:18px!important;height:18px!important}',
+    '  .dock a,.dock .dock-more{font-size:15.5px!important;gap:2px!important;padding:3px 4px!important}',
+    '  .dock i,.dock .dock-more i{width:46px!important;height:46px!important;border-radius:13px!important}',
+    '  .dock svg{width:24px!important;height:24px!important}',
     '}',
     /* 태블릿·휴대폰 터치 크기 */
     '@media(max-width:1180px){',
