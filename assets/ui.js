@@ -158,7 +158,7 @@
     function onModal() {
       var mm = document.querySelector('.mm.on'); if (!mm) return;
       var h = mm.querySelector('.mm-head h3'); var note = mm.querySelector('.mm-eb-note');
-      var isEb = h && /^전자칠판/.test(h.textContent.trim());
+      var isEb = h && /전자칠판/.test(h.textContent);
       if (isEb && !note) { var head = mm.querySelector('.mm-head'); if (head) head.insertAdjacentHTML('afterend', '<p class="mm-eb-note">견적 문의: 중부산동심 <a href="tel:0519004777">051-900-4777</a> · 카탈로그 속 \'지사\'는 중부산동심을 뜻합니다.</p>'); }
       else if (!isEb && note) note.remove();
       if (window.innerWidth > 600 || !seen) return;
