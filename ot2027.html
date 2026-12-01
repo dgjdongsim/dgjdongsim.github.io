@@ -390,7 +390,7 @@ body.ot-locked .ot-body{display:none}
 
 <section class="ot-sec" id="stories" style="padding-top:10px"><div class="wrap">
   <div class="ot-h">4 STORIES</div>
-  <h2>어떤 이야기를 함께 열어볼까요?</h2>
+  <h2>어떤 이야기를 함께 열어 볼까요?</h2>
   <p class="ot-lead">OT를 골라 주제와 자료를 살펴보고, 우리 원에 맞는 자료(유치원용 · 어린이집용)를 받으세요.</p>
   <nav class="ot-tabs" aria-label="OT 이야기"><a href="#st01"><small>01</small>무럭무럭 마을</a><a href="#st02"><small>02</small>우리원 집들이</a><a href="#st03"><small>03</small>꼬마 능력자</a><a href="#st04"><small>04</small>두근두근 총출동</a></nav>
   
@@ -561,7 +561,7 @@ body.ot-locked .ot-body{display:none}
   var toast = document.getElementById('otToast'), tt;
   function say(s){ toast.textContent=s; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ toast.classList.remove('on'); },2600); }
   document.addEventListener('click', function(e){ var b = e.target.closest('[data-dl]'); if(!b) return; var u = LINKS[b.dataset.dl];
-    if (u) { var a=document.createElement('a'); a.href=u; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); say('ZIP 파일 다운로드를 시작합니다. 용량이 커서 잠시 걸릴 수 있어요.'); } else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
+    if (u) { var a=document.createElement('a'); a.href=u; a.rel='noopener'; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); say('새 창에서 ZIP 다운로드를 시작합니다. 구글 경고 화면이 뜨면 \'무시하고 다운로드\'를 눌러 주세요.'); } else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
 })();
 </script>
 <script>

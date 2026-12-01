@@ -281,7 +281,7 @@ body.ot-locked .ot-body{display:none}
 <div class="ot-body">
 <section class="ot-hero sub ot-photo"><div class="wrap">
   <div>
-    <div class="ot-eye">AI가 도와줄지니 제철 마케팅 · 제철콘텐츠</div>
+    <div class="ot-eye">AI가 도와줄지니 · 제철 콘텐츠</div>
     <h1>발표회 / 행사 엔딩영상편</h1>
     <p>행사는 끝나도, 우리 원의 사랑을 담은 엔딩은 오래 남는 기억이 됩니다.</p>
   </div>
@@ -370,7 +370,7 @@ body.ot-locked .ot-body{display:none}
   var toast = document.getElementById('otToast'), tt;
   function say(s){ toast.textContent=s; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ toast.classList.remove('on'); },2600); }
   document.addEventListener('click', function(e){ var b = e.target.closest('[data-dl]'); if(!b) return; var u = LINKS[b.dataset.dl];
-    if (u) { var a=document.createElement('a'); a.href=u; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); say('ZIP 파일 다운로드를 시작합니다. 용량이 커서 잠시 걸릴 수 있어요.'); } else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
+    if (u) { var a=document.createElement('a'); a.href=u; a.rel='noopener'; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); say('새 창에서 ZIP 다운로드를 시작합니다. 구글 경고 화면이 뜨면 \'무시하고 다운로드\'를 눌러 주세요.'); } else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
 })();
 </script>
 <script src="/assets/stats.js" defer></script>
