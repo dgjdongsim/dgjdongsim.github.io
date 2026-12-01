@@ -15,7 +15,7 @@
     '.tr-search{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--soft)}' +
     '.tr-count{font-size:13px;color:var(--muted);margin:0 0 6px}.tr-empty{padding:20px 0;color:var(--muted);text-align:center}';
 
-  var PIN = [{href:'/report-tk2027', img:'/images/report-tk2027-01.jpg', badge:'📌 고정 · 리포트', title:'2027 트렌드코리아 유아교육 현장 인사이트 리포트', desc:'10개 키워드를 4막의 흐름으로 읽고, 우리 원에서 바로 해볼 3가지까지 정리했습니다.', meta:'임파워먼트 연구소 · 10쪽'}];
+  var PIN = [{href:'/report-tk2027', img:'/images/report-tk2027-01.jpg', badge:'📌 고정 · 리포트', title:'『트렌드 코리아 2027』을 읽고: 유아교육 현장 인사이트 리포트', desc:'10개 키워드를 4막의 흐름으로 읽고, 우리 원에서 바로 해볼 3가지까지 정리했습니다.', meta:'임파워먼트 연구소 · 10쪽'}];
   css += '.tr-pin{display:flex;gap:16px;align-items:center;margin:4px 0 14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#F3F8FD 0%,#EAF5F1 100%);border:1.5px solid #12294A;box-shadow:0 10px 24px -16px rgba(18,41,74,.5);text-decoration:none;color:inherit;transition:transform .15s}' +
     '.tr-pin:hover{transform:translateY(-2px)}.tr-pin img{flex:none;width:96px;height:136px;object-fit:cover;border-radius:10px;box-shadow:0 6px 14px -6px rgba(18,41,74,.45);background:#fff}' +
     '.tr-pin-b{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:#12294A;border-radius:6px;padding:3px 8px}' +
