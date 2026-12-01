@@ -69,8 +69,7 @@
     '@media(min-width:1081px){body.pg-contact .phero{padding-top:30px!important;padding-bottom:28px!important}body.pg-contact .phero h1{font-size:clamp(34px,3.3vw,46px)!important;margin-bottom:8px}body.pg-contact main>section.first{padding-top:26px!important}}',
     /* 대표인사말: 오른쪽 정보 카드 가운데 정렬, 약력 카드 글자 뒤 반투명 상자 */
     '@media(min-width:1081px){body.pg-about .info{display:flex;flex-direction:column;justify-content:center}}',
-    '.bio-card ul{background:rgba(255,255,255,.8);border-radius:12px;padding:10px 12px!important}',
-    '.bio-card h3{display:inline-block;background:rgba(255,255,255,.8);border-radius:10px;padding:2px 10px}',
+    /* 약력 카드 반투명 상자는 2026-12-01 대표님 요청으로 제거 */
     /* 리포트: 원본 크기 이상으로 늘리지 않기 (흐림 방지) */
     'img[src*="report-tk2027-"]{max-width:680px;margin-left:auto;margin-right:auto}',
     /* OT: 이야기 카드 표지가 포스터를 가리지 않게, 다운로드 버튼 글자와 그림 분리 */
