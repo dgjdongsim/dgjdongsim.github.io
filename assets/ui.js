@@ -14,6 +14,8 @@
     /* 줄바꿈: 전화번호는 한 줄, 한글은 단어 단위 */
     'a[href^="tel:"]{white-space:nowrap}',
     'h1,h2,h3,h4,.lead,.eyebrow,.tag,p,li,dd,figcaption{word-break:keep-all;overflow-wrap:break-word}',
+    /* 홈 첫 화면: 휴대폰에서 제목(중부산동심)이 화면 밖으로 잘리지 않게 */
+    '@media(max-width:1080px){.home-hero>.wrap{grid-template-columns:minmax(0,1fr)!important}.home-hero>.wrap>*{min-width:0}}',
     /* 하단 메뉴 더보기 (휴대폰·태블릿) */
     '.dock .dock-more{display:none;border:0;background:none;font:inherit;cursor:pointer;justify-items:center;gap:5px;padding:8px 4px 6px;border-radius:20px;font-weight:800;color:#2B3B55;white-space:nowrap;letter-spacing:-.04em}',
     '.dock .dock-more i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#EEF1F6}',
