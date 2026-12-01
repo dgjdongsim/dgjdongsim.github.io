@@ -23,6 +23,39 @@
 @media (max-width:600px){.quote .ceo-photo{float:none;width:180px;margin:0 auto 22px}}
 </style>
 <script src="assets/season.js?v=3"></script>
+<style id="ceo-bio-css">/* 2026-12-01 대표 약력 */
+
+.ceo-bio .bio-head{text-align:center}
+.ceo-bio .bio-head h2{margin-top:8px}
+.ceo-bio .bio-now{display:flex;justify-content:center;margin:22px 0 30px}
+.ceo-bio .bio-now span{display:inline-flex;align-items:center;gap:12px;background:var(--navy,#031138);color:#fff;border-radius:999px;padding:12px 26px;font-weight:800;font-size:18px;box-shadow:0 8px 22px rgba(3,17,56,.18)}
+.ceo-bio .bio-now em{font-style:normal;color:#FEBE3E;font-weight:900}
+.ceo-bio .bio-now small{font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
+.ceo-bio .bio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:0 auto}
+.ceo-bio .bio-card{position:relative;background:#fff;border-radius:20px;padding:24px 26px 22px 30px;box-shadow:0 10px 28px rgba(20,33,61,.08);overflow:hidden}
+.ceo-bio .bio-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,#1f8a70)}
+.ceo-bio .bio-card h3{font-size:19px;margin:0 0 12px;color:var(--c,#1f8a70);letter-spacing:-.3px}
+.ceo-bio .bio-card ul{list-style:none;margin:0;padding:0}
+.ceo-bio .bio-card li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px dashed #e3e7ef;font-size:16px;line-height:1.55;color:#2a3246}
+.ceo-bio .bio-card li:first-child{border-top:0}
+.ceo-bio .bio-card li b{color:#14213d;font-weight:800;white-space:nowrap}
+.ceo-bio .bio-card li.nb{grid-template-columns:minmax(0,1fr)}
+.ceo-bio .c1{--c:#1f8a70}.ceo-bio .c2{--c:#2f6fd6}.ceo-bio .c3{--c:#d6336c}.ceo-bio .c4{--c:#d9822b}
+@media (max-width:760px){.ceo-bio{padding:44px 0 52px}.ceo-bio .bio-grid{grid-template-columns:minmax(0,1fr)}.ceo-bio .bio-now span{font-size:16px;padding:10px 20px;flex-wrap:wrap;justify-content:center}.ceo-bio .bio-card{padding:20px 18px 18px 24px}.ceo-bio .bio-card li{grid-template-columns:minmax(0,1fr);gap:2px;font-size:15px}.ceo-bio .bio-card li b{font-size:13.5px;color:var(--c)}.ceo-bio .bio-now small{width:100%;text-align:center}}
+
+/* 약력 보기 버튼 + 팝업 */
+.about .sign-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px}
+.about .sign-row .sign{margin:0}
+.bio-open{display:inline-flex;align-items:center;gap:10px;background:var(--navy,#031138);color:#fff;border:0;border-radius:999px;padding:13px 22px 13px 24px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(3,17,56,.2);transition:transform .15s,box-shadow .15s}
+.bio-open:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(3,17,56,.26)}
+.bio-open i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#FEBE3E;color:#031138;font-size:14px;font-weight:900}
+.bio-ov{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,17,56,.55);backdrop-filter:blur(3px)}
+.bio-ov.on{display:flex}
+.bio-ov .ceo-bio{position:relative;width:min(1040px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#f4f6fb;border-radius:26px;padding:34px 28px 30px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.bio-ov .bio-x{position:absolute;right:16px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#031138;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.bio-ov .bio-now{margin:16px 0 22px}
+@media (max-width:760px){.about .sign-row{flex-direction:column;align-items:flex-start}.bio-open{width:100%;justify-content:center}.bio-ov{padding:12px}.bio-ov .ceo-bio{padding:28px 14px 20px;border-radius:20px;max-height:calc(100vh - 24px)}}
+</style>
 </head>
 <body data-page="about">
 <a class="sr" href="#main">본문 바로가기</a>
@@ -55,7 +88,7 @@
     <h2 style="margin-top:10px">아이랑, 선생님이랑,<br><em>함께</em> 자라겠습니다</h2>
     <p>좋은 프로그램도 그것을 쓰는 선생님과 아이에게 맞아야 힘을 냅니다. 중부산동심은 원을 직접 찾아가 이야기를 듣고, 우리 원에 맞는 프로그램을 함께 고릅니다.</p>
     <p>선정에서 끝나지 않고 교사 오리엔테이션, 설명회, 행사까지 곁에서 돕겠습니다. AI 같은 새 도구도 교육자의 뜻 아래에서, 아이들을 위해 쓰이도록 함께 고민하겠습니다.</p>
-    <div class="sign"><small>중부산동심 대표</small>노영근</div>
+    <div class="sign-row"><div class="sign"><small>중부산동심 대표</small>노영근</div><button type="button" class="bio-open" aria-haspopup="dialog" aria-controls="ceoBio">대표 약력 보기 <i aria-hidden="true">›</i></button></div>
   </div>
   <div class="info">
     <h3>중부산동심</h3>
@@ -93,6 +126,41 @@
   </div>
 </div></section>
 </main>
+<div class="bio-ov" id="ceoBio" role="dialog" aria-modal="true" aria-labelledby="ceoBioT" hidden>
+  <div class="ceo-bio">
+    <button type="button" class="bio-x" aria-label="대표 약력 닫기">×</button>
+    <div class="bio-head"><div class="eyebrow" style="color:var(--teal)">PROFILE</div><h2 id="ceoBioT">대표 약력</h2></div>
+  <div class="bio-now"><span><em>現</em> 중부산동심 대표 <small>2017 ~ 현재</small></span></div>
+  <div class="bio-grid">
+    <div class="bio-card c1"><h3>경력</h3><ul>
+      <li><b>2022 ~ 2024</b><span>유치원·어린이집 원장님 대상 트렌드코리아 강의</span></li>
+      <li><b>2005 ~ 2016</b><span>(주)동심 사업기획팀 본부장</span></li>
+      <li><b>2001 ~ 2003</b><span>기독교방송국 PD</span></li>
+    </ul></div>
+    <div class="bio-card c2"><h3>학력</h3><ul>
+      <li class="nb"><span>서강대학교 경영대학원 수료</span></li>
+      <li class="nb"><span>단국대학교 연극영화과 졸업</span></li>
+      <li class="nb"><span>고려대학교 사범대학 부속고등학교 졸업</span></li>
+    </ul></div>
+    <div class="bio-card c3"><h3>문화·예술</h3><ul>
+      <li><b>연출</b><span>뮤지컬 〈가스펠〉</span></li>
+      <li><b>출연</b><span>뮤지컬 〈아름다운 세상을 위하여〉, 〈가스펠〉, 〈맘마미아〉, 〈번지점프를 하다〉</span></li>
+    </ul></div>
+    <div class="bio-card c4"><h3>나눔</h3><ul>
+      <li><b>봉사</b><span>아프리카 봉사활동 (케냐 · 남아공 · 말라위 · 에티오피아)</span></li>
+      <li><b>후원</b><span>사랑의 연탄 배달 후원<br>컴패션 · 초록우산 · 굿네이버스 정기후원</span></li>
+    </ul></div>
+  </div>
+  </div>
+</div>
+<script>(function(){var ov=document.getElementById('ceoBio'),b=document.querySelector('.bio-open');if(!ov||!b)return;
+function op(){ov.hidden=false;ov.classList.add('on');document.documentElement.style.overflow='hidden';ov.querySelector('.bio-x').focus();}
+function cl(){ov.classList.remove('on');ov.hidden=true;document.documentElement.style.overflow='';b.focus();}
+b.addEventListener('click',op);ov.querySelector('.bio-x').addEventListener('click',cl);
+ov.addEventListener('click',function(e){if(e.target===ov)cl();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))cl();});
+if(location.hash==='#ceo-profile')op();})();</script>
+
 <section class="ctaband" id="cta"><div class="wrap"><div class="contact band">
   <div>
     <div class="eyebrow">CONTACT</div>
