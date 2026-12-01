@@ -246,6 +246,10 @@
 .ot-dl button[data-dl^="power"]{--otimg:url(images/ot27/btn-heroes.png)}
 .ot-dl button[data-dl^="run"]{--otimg:url(images/ot27/btn-run.png)}
 .ot-body .ot-dl button[data-dl]::after{top:8px;bottom:8px;right:10px;width:26%;background:var(--otimg) right center/contain no-repeat;-webkit-mask:none;mask:none}
+
+/* 2026-12-01 계이름 재생 안내 */
+.ot-playhint{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:8px 16px;border-radius:999px;background:#fff7e0;border:1px solid #f6d98a;color:#5a4508;font-weight:700;font-size:15px}
+@media (max-width:760px){.ot-playhint{font-size:14px;padding:7px 13px}}
 </style>
 <script src="assets/season.js?v=4"></script>
 <style id="ot27">
@@ -451,7 +455,8 @@ body.ot-locked .ot-body{display:none}
 <section class="ot-sec" style="padding-top:10px"><div class="wrap">
   <div class="ot-songhead"><div><div class="ot-h">SONGS</div>
   <h2>서사가 담긴 주제곡</h2>
-  <p class="ot-lead">모든 곡은 <b>전체음원 다운로드</b>에서 한 번에 받을 수 있습니다.</p></div>
+  <p class="ot-lead">모든 곡은 <b>전체음원 다운로드</b>에서 한 번에 받을 수 있습니다.</p>
+  <p class="ot-playhint"><span aria-hidden="true">🎹</span> 계이름을 클릭하시면 노래가 재생됩니다 <span aria-hidden="true">🎶</span></p></div>
   <button type="button" class="ot-allsong ot-allsong-s" data-dl="songs" data-label="전체음원"><span class="ic" aria-hidden="true">🎵</span><span><small>4가지 주제곡 · 교사 소개곡 2종 · 엔딩곡 2종 · OT 전곡 모음집</small><b>전체음원 다운로드</b></span><i>받기 ⬇</i></button></div>
   <div class="ot-songs"><ul>
     <li><button type="button" class="ot-play ot-key" data-song="/assets/audio/ot27-song-01.mp3" aria-label="무엇이든 무럭무럭 듣기 (도)"><i class="ot-note-g" aria-hidden="true">♪</i><b class="ot-note-n" aria-hidden="true">도</b></button><div class="ot-song-t"><small>01 무럭무럭 마을</small><b>무엇이든 무럭무럭</b></div><span>01:26</span></li>
