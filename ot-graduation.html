@@ -350,11 +350,11 @@ body.ot-locked .ot-body{display:none}
 (function(){
   /* 자료 링크: 드라이브 폴더 주소가 준비되면 여기에 넣으면 버튼이 바로 열립니다 */
   var LINKS = {
-    'grad-all': 'https://drive.google.com/drive/folders/1UG7cnmXMYdLKdpNuP4PrOpzt3H6_AcUp?usp=sharing',
-    'grad-01': 'https://drive.google.com/drive/folders/1G7cHxE-e6Z7B1X4mLvpyowvlF8hxHPO8?usp=sharing',
-    'grad-02': 'https://drive.google.com/drive/folders/1fMn2cPXnKTdRdu7_UmOtbvDbx_YVOQQ9?usp=sharing',
-    'grad-media': 'https://drive.google.com/drive/folders/1SDvrQvVGnyo_Yv7yx2T9Vvqz_vOrzcs4?usp=sharing',
-    'grad-font': 'https://drive.google.com/drive/folders/1DjomYdEYhYo0aj6oKAjbK8ujcnUdGO6L?usp=sharing'
+    'grad-all': 'https://drive.usercontent.google.com/download?id=1lCpslfsscFtW5dATRq8rSfTYlQVn2t5G&export=download&confirm=t',
+    'grad-01': 'https://drive.usercontent.google.com/download?id=1J1MtJ5ihEsjDr3d7HKtE6zZ76Afrxqy8&export=download&confirm=t',
+    'grad-02': 'https://drive.usercontent.google.com/download?id=1a3BCMt9WXTiIg9nMafa8da1Drm6wBR5r&export=download&confirm=t',
+    'grad-media': 'https://drive.usercontent.google.com/download?id=1GZduSRczEZ7V-E0Ax6mVDj1JM1cryHyb&export=download&confirm=t',
+    'grad-font': 'https://drive.usercontent.google.com/download?id=1EmriuFAmOn0RO8Pokaqv96TCeHctciMZ&export=download&confirm=t'
 };
   var HP = '93f0d656e63b109c844472c7ccace196529b5414a8d6a98db9728fecbf52951f';
   var ok = false; try { ok = sessionStorage.getItem('arc-partner') === '1'; } catch(e){}
@@ -368,7 +368,7 @@ body.ot-locked .ot-body{display:none}
   var toast = document.getElementById('otToast'), tt;
   function say(s){ toast.textContent=s; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ toast.classList.remove('on'); },2600); }
   document.addEventListener('click', function(e){ var b = e.target.closest('[data-dl]'); if(!b) return; var u = LINKS[b.dataset.dl];
-    if (u) window.open(u,'_blank','noopener'); else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
+    if (u) { var a=document.createElement('a'); a.href=u; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); say('ZIP 파일 다운로드를 시작합니다. 용량이 커서 잠시 걸릴 수 있어요.'); } else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
 })();
 </script>
 <script src="/assets/stats.js" defer></script>

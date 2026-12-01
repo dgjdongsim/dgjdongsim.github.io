@@ -532,17 +532,17 @@ body.ot-locked .ot-body{display:none}
 (function(){
   /* 자료 링크: 드라이브 폴더 주소가 준비되면 여기에 넣으면 버튼이 바로 열립니다 */
   var LINKS = {
-    'songs': 'https://drive.google.com/drive/folders/1PmSaxAUE7_qPVAGz0_LXzYtAM3IxUeo7?usp=sharing',
+    'songs': 'https://drive.usercontent.google.com/download?id=1pUhSM2c3DvFfIAL1NAHTjpFrr7zhdWow&export=download&confirm=t',
     'ending': '',
     'graduation': '',
-    'muruk-k': 'https://drive.google.com/drive/folders/1xSE_n-ArpQ2I7vRfCPDcjB2m07PtCUXS?usp=sharing',
-    'muruk-d': 'https://drive.google.com/drive/folders/1jwKQFMsvWEg4ChclIUAKalsHVqrwCX-R?usp=sharing',
-    'house-k': 'https://drive.google.com/drive/folders/1nvfy1Qd4vbxayZv-KqIye7PvK5s86tyK?usp=sharing',
-    'house-d': 'https://drive.google.com/drive/folders/1Eo2LTY8pWCw_p-zNwjtoMWGMMjaFlSUa?usp=sharing',
-    'power-k': 'https://drive.google.com/drive/folders/1XfL1a0zRKNWWulRaiKMadLRITMO-gqQS?usp=sharing',
-    'power-d': 'https://drive.google.com/drive/folders/1zfVRWeeDn2KgGeMIzujU3vTHn8dZlqxE?usp=sharing',
-    'run-k': 'https://drive.google.com/drive/folders/16MA8nFnXnVvlaWnb12q3Z9yUfMwqFgVv?usp=sharing',
-    'run-d': 'https://drive.google.com/drive/folders/1x9WoE6pfDRWXvcajOIeYfiIFgNOizni6?usp=sharing'
+    'muruk-k': 'https://drive.usercontent.google.com/download?id=1PD70HGQso6PMNbNOTUwkMX6bWsu4BFQZ&export=download&confirm=t',
+    'muruk-d': 'https://drive.usercontent.google.com/download?id=15RfSMgT7yxFcdAbg3-N3AAWl4lrBEc2n&export=download&confirm=t',
+    'house-k': 'https://drive.usercontent.google.com/download?id=1rAlBfK272KvbHaCpCVcxU6vBnEWZnhV0&export=download&confirm=t',
+    'house-d': 'https://drive.usercontent.google.com/download?id=1iFQnLLoe9E89d4i1MKWJOi4uT94jqSKJ&export=download&confirm=t',
+    'power-k': 'https://drive.usercontent.google.com/download?id=1zr9Unsr6jZjvDjq6gORRHc3_GepXnqSa&export=download&confirm=t',
+    'power-d': 'https://drive.usercontent.google.com/download?id=1UcpaRlrCRxP9ZcoCvl4fSafzDnohPKE1&export=download&confirm=t',
+    'run-k': 'https://drive.usercontent.google.com/download?id=1_u5FFNfi66-aoG3LBuvXqTd-bqw6xEnK&export=download&confirm=t',
+    'run-d': 'https://drive.usercontent.google.com/download?id=1esRPDEnKxSCabu4h7J9wDJPMNVUuddfo&export=download&confirm=t'
 };
   var HP = '93f0d656e63b109c844472c7ccace196529b5414a8d6a98db9728fecbf52951f';
   var ok = false; try { ok = sessionStorage.getItem('arc-partner') === '1'; } catch(e){}
@@ -556,7 +556,7 @@ body.ot-locked .ot-body{display:none}
   var toast = document.getElementById('otToast'), tt;
   function say(s){ toast.textContent=s; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ toast.classList.remove('on'); },2600); }
   document.addEventListener('click', function(e){ var b = e.target.closest('[data-dl]'); if(!b) return; var u = LINKS[b.dataset.dl];
-    if (u) window.open(u,'_blank','noopener'); else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
+    if (u) { var a=document.createElement('a'); a.href=u; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); say('ZIP 파일 다운로드를 시작합니다. 용량이 커서 잠시 걸릴 수 있어요.'); } else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
 })();
 </script>
 <script>
