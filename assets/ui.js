@@ -169,13 +169,7 @@
 
     /* 5) OT 자료 페이지: 용량 안내, 미리보기 그림은 크게 보기만, 비밀번호 문의처 */
     if (isOT) {
-      var SIZE = { songs: '40MB', 'ending-all': '154MB', 'ending-01': '78MB', 'ending-02': '76MB', 'grad-all': '118MB', 'grad-01': '19MB', 'grad-02': '34MB', 'grad-media': '59MB', 'grad-font': '6MB' };
-      document.querySelectorAll('.ot-dl').forEach(function (d) { if (d.nextElementSibling && d.nextElementSibling.classList.contains('jb-zip')) return; d.insertAdjacentHTML('afterend', '<small class="jb-zip">ZIP · 각 약 400~450MB · PC·와이파이 권장 · 새 창에서 받기</small>'); });
-      document.querySelectorAll('[data-dl]').forEach(function (b) {
-        if (b.closest('.ot-dl') || b.classList.contains('ot-thumb')) return; var s = SIZE[b.dataset.dl]; if (!s) return;
-        if (b.nextElementSibling && b.nextElementSibling.classList.contains('jb-zip')) return;
-        b.insertAdjacentHTML('afterend', '<small class="jb-zip">ZIP · ' + s + ' · 새 창에서 받기</small>');
-      });
+      /* ZIP 용량·새 창 안내 문구는 2026-12-01 대표님 요청으로 표시하지 않음 */
       var zv = document.createElement('div'); zv.className = 'jb-zv'; zv.innerHTML = '<button type="button" aria-label="닫기">×</button><img alt="">'; document.body.appendChild(zv);
       zv.addEventListener('click', function (e) { if (e.target === zv || e.target.tagName === 'BUTTON') zv.classList.remove('on'); });
       document.querySelectorAll('.ot-thumb').forEach(function (t) { t.setAttribute('aria-label', '미리보기 크게 보기'); t.style.cursor = 'zoom-in'; });
