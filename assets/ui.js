@@ -36,6 +36,10 @@
     '}',
     '@media(max-width:680px){.dock .dock-more{flex:1;min-width:0;width:auto;font-size:11.5px;letter-spacing:-.05em;gap:4px;padding:7px 1px 5px}.dock .dock-more i{width:30px;height:30px}.dock .dock-more svg{width:19px;height:19px}}',
     '@media(min-width:681px) and (max-width:1180px){.dock .dock-more{flex:1;width:auto;min-width:0;font-size:13.5px;gap:6px}}',
+    /* 2026-12-01 대표님 요청: 하단 메뉴 아이콘·글씨 키움 (휴대폰 +1, 태블릿 +2) */
+    '@media(max-width:680px){.dock a,.dock .dock-more{font-size:12.5px!important}.dock i,.dock .dock-more i{width:32px!important;height:32px!important}.dock svg,.dock .dock-more svg{width:20px!important;height:20px!important}}',
+    '@media(max-width:360px){.dock a,.dock .dock-more{font-size:11.5px!important}}',
+    '@media(min-width:681px) and (max-width:1180px){.dock a,.dock .dock-more{font-size:15.5px!important}.dock i,.dock .dock-more i{width:46px!important;height:46px!important}.dock svg,.dock .dock-more svg{width:24px!important;height:24px!important}}',
     /* 태블릿 가로: 하단 메뉴 낮게 */
     '@media(min-width:681px) and (max-width:1180px) and (orientation:landscape) and (max-height:820px){',
     '  .dock{padding:4px 14px calc(4px + env(safe-area-inset-bottom,0px))!important}',
