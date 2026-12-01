@@ -99,7 +99,7 @@
     /* 1) 하단 메뉴 더보기 */
     var dock = document.querySelector('nav.dock, .dock');
     if (dock && !dock.querySelector('.dock-more')) {
-      var ITEMS = [['/support', 'support', '원운영상품', '교재·교구 포함'], ['/resources', 'resources', '자료실', '최신 동향·파트너 자료'], ['/benefit', 'benefit', '파트너 혜택', ''], ['/about', 'about', '대표인사말', ''], ['/contact', 'contact', '상담 문의', '051-900-4777']];
+      var ITEMS = [['/support', 'support', '원운영상품', '교재·교구 포함'], ['/resources', 'resources', '자료실', '최신 동향·파트너 자료'], ['/about', 'about', '대표인사말', '']]; /* 2026-12-01 대표님 요청: 파트너 혜택·상담 문의 제외 */
       var cur = ITEMS.some(function (x) { return x[1] === page; });
       var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'dock-more' + (cur ? ' on' : '');
       mb.setAttribute('aria-haspopup', 'dialog'); mb.setAttribute('aria-expanded', 'false');
