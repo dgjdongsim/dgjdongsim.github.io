@@ -8,7 +8,8 @@
   var MOBILE = 'width=device-width, initial-scale=1', PC = 'width=1280';
   function apply(){ m.setAttribute('content', on ? PC : MOBILE); }
   apply();
-  var small = Math.min(screen.width || 9999, screen.height || 9999) < 1100;
+  var coarse = !!(window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches);
+  var small = coarse && Math.min(screen.width || 9999, screen.height || 9999) < 1100; /* 2026-12-01 PC(마우스)에서는 버튼 숨김 */
   if (!small && !on) return;
   function add(){
     var f = document.querySelector('footer .wrap') || document.querySelector('footer');

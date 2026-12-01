@@ -1,0 +1,211 @@
+/* 중부산동심 공통 화면 보정 (2026-12-01, 홈페이지 점검 보고서 4·5번 항목 반영)
+   - 모든 페이지에서 stats.js가 불러옵니다.
+   - 휴대폰·태블릿 하단 메뉴 "더보기", 줄바꿈·터치 크기, 팝업 닫기(Esc·바깥 누르기) 통일,
+     프로그램 결과 자동 스크롤, 휴대폰 카탈로그 크게 보기, OT 자료 용량 안내·미리보기, 책 페이지 이전/다음·공유 */
+(function () {
+  if (window.__jbUi) return; window.__jbUi = 1;
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  var page = path === '/' ? 'home' : path.slice(1);
+  var isBook = /^book-\d{4}-\d{2}-\d{2}$/.test(page);
+  var isOT = /^ot(2027|-ending|-graduation)$/.test(page);
+  function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+
+  var css = [
+    /* 줄바꿈: 전화번호는 한 줄, 한글은 단어 단위 */
+    'a[href^="tel:"]{white-space:nowrap}',
+    'h1,h2,h3,h4,.lead,.eyebrow,.tag,p,li,dd,figcaption{word-break:keep-all;overflow-wrap:break-word}',
+    /* 하단 메뉴 더보기 (휴대폰·태블릿) */
+    '.dock .dock-more{display:none;border:0;background:none;font:inherit;cursor:pointer;justify-items:center;gap:5px;padding:8px 4px 6px;border-radius:20px;font-weight:800;color:#2B3B55;white-space:nowrap;letter-spacing:-.04em}',
+    '.dock .dock-more i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#EEF1F6}',
+    '.dock .dock-more svg{width:22px;height:22px;fill:none;stroke:#12294A;stroke-width:1.9;stroke-linecap:round}',
+    '.dock .dock-more.on i{background:var(--navy,#12294A)}.dock .dock-more.on svg{stroke:#fff}',
+    '.jb-more{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:rgba(10,22,44,.45)}',
+    '.jb-more.on{display:block;top:0}',
+    '.jb-more-box{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(96px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.2)}',
+    '.jb-more-box b{display:block;font-size:15px;color:#12294A;margin:0 4px 12px}',
+    '.jb-more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}',
+    '.jb-more-grid a{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:1px solid #E3E8EF;border-radius:14px;background:#F8FAFD;color:#12294A;font-weight:800;font-size:15px;text-decoration:none}',
+    '.jb-more-grid a.on{background:#12294A;color:#fff;border-color:#12294A}',
+    '.jb-more-grid a small{display:block;font-size:11.5px;font-weight:600;opacity:.7}',
+    '@media(max-width:1180px){',
+    '  .dock a[data-p="support"],.dock a.dock-res{display:none!important}',
+    '  .dock .dock-more{display:grid}',
+    '}',
+    '@media(max-width:680px){.dock .dock-more{flex:1;min-width:0;width:auto;font-size:11.5px;letter-spacing:-.05em;gap:4px;padding:7px 1px 5px}.dock .dock-more i{width:30px;height:30px}.dock .dock-more svg{width:19px;height:19px}}',
+    '@media(min-width:681px) and (max-width:1180px){.dock .dock-more{flex:1;width:auto;min-width:0;font-size:13.5px;gap:6px}}',
+    /* 태블릿 가로: 하단 메뉴 낮게 */
+    '@media(min-width:681px) and (max-width:1180px) and (orientation:landscape) and (max-height:820px){',
+    '  .dock{padding:4px 14px calc(4px + env(safe-area-inset-bottom,0px))!important}',
+    '  .dock a,.dock .dock-more{font-size:12px!important;gap:2px!important;padding:3px 4px!important}',
+    '  .dock i,.dock .dock-more i{width:30px!important;height:30px!important;border-radius:10px!important}',
+    '  .dock svg{width:18px!important;height:18px!important}',
+    '}',
+    /* 태블릿·휴대폰 터치 크기 */
+    '@media(max-width:1180px){',
+    '  .card-links .card-link{min-height:44px;display:inline-flex;align-items:center}',
+    '  .theme-video-actions a{min-height:44px;display:inline-flex;align-items:center;padding-left:12px;padding-right:12px}',
+    '  .mb-close{min-width:44px;min-height:44px}',
+    '  .bcard li>button{min-height:44px}',
+    '  .pin-link::after{content:"";position:absolute;inset:-9px -4px}',
+    '  .mb-chips button,.tr-chips button{min-height:44px}',
+    '  .pv-toc a{min-height:44px;display:inline-flex;align-items:center}',
+    '  .tr-title{display:inline-block;padding:10px 0}',
+    '  .tr-files a{min-height:40px;display:inline-flex;align-items:center}',
+    '  footer a[href^="tel:"],footer a[href^="mailto:"],main dd a[href^="tel:"],.fnote a,.pv-refuse a,.pv-agree a{display:inline-block;padding:11px 0;margin:-11px 0}',
+    '  .pv-agree{padding:10px 0}',
+    '  a.fpriv{padding:9px 0}',
+    '}',
+    /* 책 페이지: 위쪽 메뉴 한 줄 */
+    '.bp-top nav{display:flex;flex-wrap:nowrap;align-items:center;gap:14px}.bp-top nav a{white-space:nowrap;margin-left:0!important}',
+    '@media(max-width:560px){.bp-top .wrap{padding:10px 14px!important}.bp-top a.brand{font-size:0;gap:0}.bp-top a.brand img{width:34px;height:34px}.bp-top nav{gap:12px}.bp-top nav a{font-size:13px!important}}',
+    '.bp{padding-bottom:120px!important}',
+    '.jb-booknav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:26px 0 0;padding:16px 0 0;border-top:1px solid var(--line,#E3E8EF)}',
+    '.jb-booknav a,.jb-booknav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #D5DCE7;background:#fff;color:#12294A;font:inherit;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;max-width:100%}',
+    '.jb-booknav a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}',
+    '.jb-booknav .sh{background:#12294A;color:#fff;border-color:#12294A}',
+    /* 음악 미니창: 안내 문구 잘림 방지 */
+    '.mbgm-label{white-space:normal!important}.mbgm.wait .mbgm-label::after{content:" · 눌러서 재생"!important}',
+    /* PC: 상담 페이지 첫 화면에 신청서 */
+    '@media(min-width:1081px){body.pg-contact .phero{padding-top:30px!important;padding-bottom:28px!important}body.pg-contact .phero h1{font-size:clamp(34px,3.3vw,46px)!important;margin-bottom:8px}body.pg-contact main>section.first{padding-top:26px!important}}',
+    /* 대표인사말: 오른쪽 정보 카드 가운데 정렬, 약력 카드 글자 뒤 반투명 상자 */
+    '@media(min-width:1081px){body.pg-about .info{display:flex;flex-direction:column;justify-content:center}}',
+    '.bio-card ul{background:rgba(255,255,255,.8);border-radius:12px;padding:10px 12px!important}',
+    '.bio-card h3{display:inline-block;background:rgba(255,255,255,.8);border-radius:10px;padding:2px 10px}',
+    /* 리포트: 원본 크기 이상으로 늘리지 않기 (흐림 방지) */
+    'img[src*="report-tk2027-"]{max-width:680px;margin-left:auto;margin-right:auto}',
+    /* OT: 이야기 카드 표지가 포스터를 가리지 않게, 다운로드 버튼 글자와 그림 분리 */
+    '.ot-art{padding-right:30%!important}.ot-art .ot-book{width:31%!important}',
+    '.ot-body .ot-dl button[data-dl]{padding-right:calc(26% + 14px)!important}',
+    /* OT: 포함 자료는 버튼이 아니라 목록 */
+    '.ot-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}',
+    '.ot-chips::before{content:"포함 자료";font-size:12.5px;font-weight:800;color:#6B7890;margin-right:2px}',
+    '.ot-chips span{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;cursor:default!important;font-weight:700;color:#2B3B55}',
+    '.ot-chips span::before{content:"✓ ";color:#1F8A70;font-weight:900}',
+    '.jb-zip{display:block;margin:6px 2px 0;font-size:12.5px;color:#6B7890;font-weight:600}',
+    '.ot-dl+.jb-zip{margin-top:8px}',
+    '.jb-ask{margin:12px 0 0;font-size:13.5px;color:#5A6780}.jb-ask a{font-weight:800;color:inherit}',
+    /* OT 미리보기 크게 보기 */
+    '.jb-zv{position:fixed;inset:0;z-index:300;background:rgba(8,18,36,.9);display:none;align-items:center;justify-content:center;padding:20px}',
+    '.jb-zv.on{display:flex}.jb-zv img{max-width:min(1100px,100%);max-height:88vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}',
+    '.jb-zv button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#12294A;font-size:26px;cursor:pointer}',
+    /* 전자칠판 견적 안내 */
+    '.mm-eb-note{margin:0;padding:10px 24px;background:#FFF8E6;color:#6B4E00;font-size:14px;font-weight:700;border-bottom:1px solid #F3E3B5}.mm-eb-note a{color:inherit}'
+  ].join('\n');
+  var st = document.createElement('style'); st.id = 'jb-ui-css'; st.textContent = css; document.head.appendChild(st);
+
+  ready(function () {
+    document.body.classList.add('pg-' + page.replace(/[^a-z0-9-]/gi, ''));
+
+    /* 1) 하단 메뉴 더보기 */
+    var dock = document.querySelector('nav.dock, .dock');
+    if (dock && !dock.querySelector('.dock-more')) {
+      var ITEMS = [['/support', 'support', '원운영상품', '교재·교구 포함'], ['/resources', 'resources', '자료실', '최신 동향·파트너 자료'], ['/benefit', 'benefit', '파트너 혜택', ''], ['/about', 'about', '대표인사말', ''], ['/contact', 'contact', '상담 문의', '051-900-4777']];
+      var cur = ITEMS.some(function (x) { return x[1] === page; });
+      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'dock-more' + (cur ? ' on' : '');
+      mb.setAttribute('aria-haspopup', 'dialog'); mb.setAttribute('aria-expanded', 'false');
+      mb.innerHTML = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></i>더보기';
+      dock.appendChild(mb);
+      var sh = document.createElement('div'); sh.className = 'jb-more'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', '더보기 메뉴');
+      sh.innerHTML = '<div class="jb-more-box"><b>더보기</b><div class="jb-more-grid">' + ITEMS.map(function (x) { return '<a href="' + x[0] + '"' + (x[1] === page ? ' class="on" aria-current="page"' : '') + '><span>' + x[2] + (x[3] ? '<small>' + x[3] + '</small>' : '') + '</span></a>'; }).join('') + '</div></div>';
+      document.body.appendChild(sh);
+      var openM = function (v) { sh.classList.toggle('on', v); mb.setAttribute('aria-expanded', v ? 'true' : 'false'); };
+      mb.addEventListener('click', function () { openM(!sh.classList.contains('on')); });
+      sh.addEventListener('click', function (e) { if (e.target === sh) openM(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sh.classList.contains('on')) openM(false); });
+    }
+
+    /* 2) 팝업 닫기 통일: Esc 와 바깥 누르기 */
+    function closeTarget(t) {
+      var x = t.querySelector('.seminar-close,[aria-label*="닫기"],a[class*="close"],button[class*="close"]');
+      if (x) { x.click(); return; }
+      history.pushState('', document.title, location.pathname + location.search);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+    function hashOverlay() {
+      if (!location.hash || location.hash.length < 2) return null;
+      var t; try { t = document.querySelector(location.hash); } catch (e) { return null; }
+      if (!t) return null; var cs = getComputedStyle(t);
+      return (cs.position === 'fixed' && cs.display !== 'none') ? t : null;
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var mz = document.querySelector('.mz.on, .mz.open');
+      if (mz) { var zx = mz.querySelector('.mz-x'); if (zx) { zx.click(); e.stopPropagation(); return; } }
+      var mm = document.querySelector('.mm.on');
+      if (mm) { var x = mm.querySelector('.mm-x'); if (x) { x.click(); e.stopPropagation(); return; } }
+      var zv = document.querySelector('.jb-zv.on'); if (zv) { zv.classList.remove('on'); return; }
+      var t = hashOverlay(); if (t) closeTarget(t);
+    }, true);
+    document.addEventListener('click', function (e) {
+      var t = hashOverlay(); if (t && e.target === t) { e.preventDefault(); closeTarget(t); return; }
+      var mm = e.target.classList && e.target.classList.contains('mm') && e.target.classList.contains('on') ? e.target : null;
+      if (mm) { var x = mm.querySelector('.mm-x'); if (x) x.click(); }
+    });
+
+    /* 3) 교육 프로그램: 휴대폰에서 영역을 누르면 결과로 이동 */
+    var areaBtns = document.getElementById('areaBtns');
+    if (areaBtns) areaBtns.addEventListener('click', function (e) {
+      if (!e.target.closest('button') || window.innerWidth > 760) return;
+      setTimeout(function () { var c = document.getElementById('count'); if (!c) return; var y = c.getBoundingClientRect().top + window.scrollY - 86; window.scrollTo({ top: y, behavior: 'smooth' }); }, 60);
+    });
+
+    /* 4) 휴대폰: 펼침면 카탈로그는 크게 보기로 열기 / 전자칠판 견적 안내 */
+    var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
+    function onModal() {
+      var mm = document.querySelector('.mm.on'); if (!mm) return;
+      var h = mm.querySelector('.mm-head h3'); var note = mm.querySelector('.mm-eb-note');
+      var isEb = h && /^전자칠판/.test(h.textContent.trim());
+      if (isEb && !note) { var head = mm.querySelector('.mm-head'); if (head) head.insertAdjacentHTML('afterend', '<p class="mm-eb-note">견적 문의: 중부산동심 <a href="tel:0519004777">051-900-4777</a> · 카탈로그 속 \'지사\'는 중부산동심을 뜻합니다.</p>'); }
+      else if (!isEb && note) note.remove();
+      if (window.innerWidth > 600 || !seen) return;
+      var mv = mm.querySelector('.mv'); var img = mv && mv.querySelector('.mv-img');
+      if (!mv || !img || seen.has(mv)) return;
+      var go = function () { if (seen.has(mv) || !img.naturalWidth) return; seen.add(mv); if (img.naturalWidth > img.naturalHeight * 1.15 && mm.classList.contains('on')) { var b = mm.querySelector('.mv-big'); if (b) b.click(); } };
+      if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+    }
+    if (window.MutationObserver) new MutationObserver(function () { onModal(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+
+    /* 5) OT 자료 페이지: 용량 안내, 미리보기 그림은 크게 보기만, 비밀번호 문의처 */
+    if (isOT) {
+      var SIZE = { songs: '40MB', 'ending-all': '154MB', 'ending-01': '78MB', 'ending-02': '76MB', 'grad-all': '118MB', 'grad-01': '19MB', 'grad-02': '34MB', 'grad-media': '59MB', 'grad-font': '6MB' };
+      document.querySelectorAll('.ot-dl').forEach(function (d) { if (d.nextElementSibling && d.nextElementSibling.classList.contains('jb-zip')) return; d.insertAdjacentHTML('afterend', '<small class="jb-zip">ZIP · 각 약 400~450MB · PC·와이파이 권장 · 새 창에서 받기</small>'); });
+      document.querySelectorAll('[data-dl]').forEach(function (b) {
+        if (b.closest('.ot-dl') || b.classList.contains('ot-thumb')) return; var s = SIZE[b.dataset.dl]; if (!s) return;
+        if (b.nextElementSibling && b.nextElementSibling.classList.contains('jb-zip')) return;
+        b.insertAdjacentHTML('afterend', '<small class="jb-zip">ZIP · ' + s + ' · 새 창에서 받기</small>');
+      });
+      var zv = document.createElement('div'); zv.className = 'jb-zv'; zv.innerHTML = '<button type="button" aria-label="닫기">×</button><img alt="">'; document.body.appendChild(zv);
+      zv.addEventListener('click', function (e) { if (e.target === zv || e.target.tagName === 'BUTTON') zv.classList.remove('on'); });
+      document.querySelectorAll('.ot-thumb').forEach(function (t) { t.setAttribute('aria-label', '미리보기 크게 보기'); t.style.cursor = 'zoom-in'; });
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('.ot-thumb'); if (!t) return;
+        e.preventDefault(); e.stopPropagation();
+        var im = t.querySelector('img'); if (!im) return; zv.querySelector('img').src = im.currentSrc || im.src; zv.querySelector('img').alt = im.alt || ''; zv.classList.add('on');
+      }, true);
+      var gb = document.querySelector('.ot-gbox');
+      if (gb && !gb.querySelector('.jb-ask')) gb.insertAdjacentHTML('beforeend', '<p class="jb-ask">비밀번호 문의: 사무실 <a href="tel:0519004777">051-900-4777</a></p>');
+    }
+
+    /* 6) 책 페이지: 이전/다음 책, 공유하기 */
+    if (isBook && Array.isArray(window.MORNING_BOOKS)) {
+      var now = new Date(Date.now() + 9 * 3600e3), today = now.toISOString().slice(0, 10), hr = now.getUTCHours();
+      var pub = window.MORNING_BOOKS.filter(function (b) { return b.date < today || (b.date === today && hr >= 7); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      var me = page.slice(5), i = -1; pub.forEach(function (b, k) { if (b.date === me) i = k; });
+      var cta = document.querySelector('.bp-cta');
+      if (cta && !document.querySelector('.jb-booknav')) {
+        var prev = i > 0 ? pub[i - 1] : null, next = i >= 0 && i < pub.length - 1 ? pub[i + 1] : null;
+        var nv = document.createElement('nav'); nv.className = 'jb-booknav'; nv.setAttribute('aria-label', '다른 책 보기');
+        nv.innerHTML = (prev ? '<a href="/book-' + prev.date + '" rel="prev">← <span>No.' + i + ' ' + prev.title + '</span></a>' : '<span></span>') +
+          '<button type="button" class="sh">공유하기</button>' +
+          (next ? '<a href="/book-' + next.date + '" rel="next"><span>No.' + (i + 2) + ' ' + next.title + '</span> →</a>' : '<span></span>');
+        cta.parentNode.insertBefore(nv, cta);
+        nv.querySelector('.sh').addEventListener('click', function () {
+          var u = location.origin + location.pathname, t = document.title;
+          if (navigator.share) { navigator.share({ title: t, url: u }).catch(function () {}); return; }
+          var done = function () { var b = nv.querySelector('.sh'); b.textContent = '링크를 복사했어요'; setTimeout(function () { b.textContent = '공유하기'; }, 2200); };
+          if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function () { prompt('링크를 복사해 주세요', u); }); else prompt('링크를 복사해 주세요', u);
+        });
+      }
+    }
+  });
+})();
