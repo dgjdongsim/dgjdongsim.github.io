@@ -19,7 +19,7 @@
     '.dock .dock-more i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#EEF1F6}',
     '.dock .dock-more svg{width:22px;height:22px;fill:none;stroke:#12294A;stroke-width:1.9;stroke-linecap:round}',
     '.dock .dock-more.on i{background:var(--navy,#12294A)}.dock .dock-more.on svg{stroke:#fff}',
-    '.jb-more{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:rgba(10,22,44,.45)}',
+    '.jb-more{position:fixed;left:0;right:0;bottom:0;z-index:54;display:none;background:rgba(10,22,44,.45)}',
     '.jb-more.on{display:block;top:0}',
     '.jb-more-box{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(96px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.2)}',
     '.jb-more-box b{display:block;font-size:15px;color:#12294A;margin:0 4px 12px}',
