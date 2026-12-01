@@ -29,6 +29,9 @@
     '.jb-more-grid{display:grid;grid-template-columns:1fr;gap:8px}',
     '.jb-more-grid a{display:flex;align-items:center;justify-content:flex-end;text-align:right;gap:10px;min-height:52px;padding:10px 16px;border:1px solid #E3E8EF;border-radius:14px;background:#F8FAFD;color:#12294A;font-weight:800;font-size:15px;text-decoration:none}',
     '.jb-more-grid a.on{background:#12294A;color:#fff;border-color:#12294A}',
+    '.jb-more-grid a .jb-mi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}',
+    '.jb-more-grid a .jb-mi svg{width:22px;height:22px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+    '.jb-more-grid a.on .jb-mi{background:#fff!important}',
     '.jb-more-grid a small{display:block;font-size:11.5px;font-weight:600;opacity:.7}',
     '@media(max-width:1180px){',
     '  .dock a[data-p="support"],.dock a.dock-res{display:none!important}',
@@ -105,14 +108,14 @@
     /* 1) 하단 메뉴 더보기 */
     var dock = document.querySelector('nav.dock, .dock');
     if (dock && !dock.querySelector('.dock-more')) {
-      var ITEMS = [['/support', 'support', '원운영상품', '교재·교구 포함'], ['/resources', 'resources', '자료실', '최신 동향·파트너 자료'], ['/about', 'about', '대표인사말', '']]; /* 2026-12-01 대표님 요청: 파트너 혜택·상담 문의 제외 */
+      var ITEMS = [['/support', 'support', '원운영상품', '교재·교구 포함', '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>', '#fdf0e0', '#a0611b'], ['/resources', 'resources', '자료실', '최신 동향·파트너 자료', '<path d="M4 4h4v16H4z"/><path d="M10 4h4v16h-4z"/><path d="M16.4 4.6l3.4 0.9-3.9 14.9-3.4-0.9z"/>', '#F3ECDD', '#9A7B3C'], ['/about', 'about', '대표인사말', '', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>', '#efe9fb', '#6B4FD8']]; /* 2026-12-01 대표님 요청: 파트너 혜택·상담 문의 제외 */
       var cur = ITEMS.some(function (x) { return x[1] === page; });
       var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'dock-more' + (cur ? ' on' : '');
       mb.setAttribute('aria-haspopup', 'dialog'); mb.setAttribute('aria-expanded', 'false');
       mb.innerHTML = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></i>더보기';
       dock.appendChild(mb);
       var sh = document.createElement('div'); sh.className = 'jb-more'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', '더보기 메뉴');
-      sh.innerHTML = '<div class="jb-more-box"><b>더보기</b><div class="jb-more-grid">' + ITEMS.map(function (x) { return '<a href="' + x[0] + '"' + (x[1] === page ? ' class="on" aria-current="page"' : '') + '><span>' + x[2] + (x[3] ? '<small>' + x[3] + '</small>' : '') + '</span></a>'; }).join('') + '</div></div>';
+      sh.innerHTML = '<div class="jb-more-box"><b>더보기</b><div class="jb-more-grid">' + ITEMS.map(function (x) { return '<a href="' + x[0] + '"' + (x[1] === page ? ' class="on" aria-current="page"' : '') + '><span>' + x[2] + (x[3] ? '<small>' + x[3] + '</small>' : '') + '</span><i class="jb-mi" style="background:' + x[5] + '"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:' + x[6] + '">' + x[4] + '</svg></i></a>'; }).join('') + '</div></div>';
       document.body.appendChild(sh);
       var place = function () { var dr = dock.getBoundingClientRect(), br = mb.getBoundingClientRect(); var bx = sh.querySelector('.jb-more-box'); bx.style.setProperty('--jb-more-b', Math.max(8, Math.round(window.innerHeight - dr.top + 12)) + 'px'); var w = bx.offsetWidth || 250, right = 10; var cx = window.innerWidth - right - (br.left + br.width / 2); bx.style.setProperty('--jb-more-x', Math.min(w - 20, Math.max(20, Math.round(cx))) + 'px'); };
       var openM = function (v) { if (v) place(); sh.classList.toggle('on', v); if (v) place(); mb.setAttribute('aria-expanded', v ? 'true' : 'false'); };
