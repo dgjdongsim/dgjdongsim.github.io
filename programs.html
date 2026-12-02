@@ -85,6 +85,23 @@
 .ap-tabs button::before{background:rgba(255,255,255,.5)}
 .ap-tabs button[aria-selected=true]::before{background:linear-gradient(rgba(20,33,61,.5),rgba(20,33,61,.62))}
 .ap-tabs button b{font-size:23px}
+/* 태블릿 전용 연간계획안 축소 (2026-12-02) */
+@media(min-width:761px) and (max-width:1180px){
+.ap-sec{padding:56px 0 64px}
+.ap-head h2{font-size:34px;margin:8px 0 10px}.ap-head p{font-size:15px;line-height:1.65}.ap-lock{font-size:13.5px;padding:8px 18px;margin-top:14px}
+.ap-tabs{gap:12px;margin-top:22px}.ap-tabs button{min-height:78px;padding:12px 8px;border-radius:16px}.ap-tabs button b{font-size:18px}.ap-tabs button small{font-size:12.5px}
+.ap-note{font-size:13.5px;margin:12px 0 20px}
+.ap-grid{gap:14px}
+.ap-card{padding:16px 14px 12px;border-radius:18px}
+.ap-hd{gap:9px;margin-bottom:6px}.ap-ic{width:36px;height:36px;border-radius:10px;padding:3px}.ap-cov{width:40px;height:52px;border-radius:7px}
+.ap-cat{font-size:11.5px}.ap-card h3{font-size:17px;margin-top:2px}
+.ap-row{padding:8px 9px;gap:8px;margin-top:6px;border-radius:12px}
+.ap-k{min-width:40px;font-size:11.5px;padding:5px 3px;border-radius:7px}.ap-k2{min-width:40px}.ap-k2 b{font-size:10.5px;padding:3px 2px;border-radius:6px}
+.ap-tx b{font-size:13.5px;line-height:1.35}.ap-tx b i{font-size:10.5px;padding:1px 6px;margin-left:2px}.ap-tx small{font-size:11.5px}
+.ap-get{padding:7px 13px;font-size:13px}.ap-get-s{padding:6px 9px;font-size:12px}.ap-gets{gap:4px}
+.ap-ask{padding:6px 11px;font-size:12px}
+.ap-foot{font-size:12.5px}
+}
 </style>
 </head>
 <body data-page="programs">
@@ -182,7 +199,7 @@
 </nav>
 <script src="assets/media-modal.js?v=32"></script>
 <script src="assets/site.js?v=area30"></script>
-<script src="assets/plans.js?v=7" defer></script>
+<script src="assets/plans.js?v=8" defer></script>
 <script src="assets/visits.js" defer></script>
 <script src="/assets/stats.js" defer></script>
 </body>
