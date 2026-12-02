@@ -63,6 +63,7 @@
 @media(max-width:1000px){.nt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.nt-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.nt-chips button{flex:0 0 auto;font-size:13.5px;padding:7px 12px}.nt-grid{grid-template-columns:minmax(0,1fr)}.nt-hero{padding:26px 20px}.nt-art .ab{padding:18px 18px 24px}.nt-reader{padding:10px 8px 110px}}
 .nt-art .ev-list{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.nt-art .ev-list li{background:#f5f6fb;border-radius:14px;padding:14px 16px;margin:0}.nt-art .ev-list button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:0;font:inherit;font-size:15.5px;color:var(--ink);text-align:left;cursor:pointer;word-break:keep-all}.nt-art .ev-list button span{flex:none;font-size:13px;font-weight:800;color:#fff;background:#6B4FD8;border-radius:999px;padding:7px 13px}.nt-art .ev-list button:hover span{background:#031138}
+.nt-x2w{display:flex;justify-content:flex-end;margin-top:14px}.nt-x2{width:52px;height:52px;border-radius:50%;border:0;background:#031138;color:#FEBE3E;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -8px rgba(3,17,56,.6)}.nt-x2:hover{background:#12294A}
 </style>
 </head>
 <body data-page="desk">
@@ -162,7 +163,7 @@ arts.concat(ben).forEach(function(n){var b='<span class="nt-badge '+(CLS[n.cat]|
 var c=document.createElement('button');c.className='nt-card';c.dataset.id=n.id;c.dataset.cat=n.cat;
 c.innerHTML='<img src="'+n.img+'" alt="" loading="lazy"><div class="nb">'+b+'<h3>'+e(n.title)+'</h3><p>'+e(n.sub)+'</p>'+(n.cat==='파트너기관혜택'?'<span class="nt-go">자세히 보기 →</span>':'')+'</div>';grid.appendChild(c);
 var t=document.createElement('template');t.id='art-'+n.id;
-t.innerHTML='<img src="'+n.img+'" alt=""><div class="ab">'+b+'<h2>'+e(n.title)+'</h2><p class="sub">'+e(n.sub)+'</p>'+n.body+((n.more||[]).length?'<div class="nt-more">'+n.more.map(function(m){return '<a href="'+m[1]+'"'+(/^https?:/.test(m[1])&&m[1].indexOf('jbdongsim.co.kr')<0?' target="_blank" rel="noopener"':'')+'>'+e(m[0])+' →</a>'}).join('')+'</div>':'')+'<p class="nt-foot">글 · 중부산동심 &nbsp;|&nbsp; 사진 · AI로 만든 이미지 (실제 인물이 아닙니다)</p></div>';
+t.innerHTML='<img src="'+n.img+'" alt=""><div class="ab">'+b+'<h2>'+e(n.title)+'</h2><p class="sub">'+e(n.sub)+'</p>'+n.body+((n.more||[]).length?'<div class="nt-more">'+n.more.map(function(m){return '<a href="'+m[1]+'"'+(/^https?:/.test(m[1])&&m[1].indexOf('jbdongsim.co.kr')<0?' target="_blank" rel="noopener"':'')+'>'+e(m[0])+' →</a>'}).join('')+'</div>':'')+'<p class="nt-foot">글 · 중부산동심 &nbsp;|&nbsp; 사진 · AI로 만든 이미지 (실제 인물이 아닙니다)</p>'+(n.cat==='파트너기관혜택'?'<div class="nt-x2w"><button type="button" class="nt-x2" aria-label="닫고 목록으로">✕</button></div>':'')+'</div>';
 document.body.appendChild(t);});
 })();
 </script>
@@ -193,7 +194,7 @@ B.querySelectorAll('[data-copy]').forEach(function(el){var b=document.createElem
 R.classList.add('open');R.scrollTop=0;document.body.style.overflow='hidden';if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);}
 function close(){R.classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);}
 document.querySelectorAll('.nt-card').forEach(function(c){c.onclick=function(){open(c.dataset.id)}});
-document.getElementById('ntX').onclick=close;R.onclick=function(e){if(e.target===R)close()};
+document.getElementById('ntX').onclick=close;B.addEventListener('click',function(e){if(e.target.closest('.nt-x2'))close()});R.onclick=function(e){if(e.target===R)close()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&R.classList.contains('open'))close()});
 document.querySelectorAll('#ntChips button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#ntChips button').forEach(function(x){x.classList.toggle('on',x===b)});var c=b.dataset.c;document.querySelectorAll('.nt-card').forEach(function(k){k.style.display=(!c||k.dataset.cat===c)?'':'none'})}});
 if(location.hash.length>1)open(location.hash.slice(1));
