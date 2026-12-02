@@ -13,10 +13,10 @@ sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||naviga
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
 addEventListener('appinstalled',function(){try{localStorage.setItem('jbA2hsDone','1')}catch(e){}var b=d.getElementById('jbA2');if(b)b.hidden=true});
 if(sa){d.documentElement.classList.add('is-app');return}
-var css='.jba2{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:350;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #14213D;border-radius:22px;padding:12px 12px 12px 14px;box-shadow:0 18px 40px -14px rgba(10,18,36,.55);max-width:520px;margin:0 auto;font-family:inherit;animation:jba2in .35s ease}'
+var css='.jba2{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:350;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #14213D;border-radius:20px;padding:10px 8px 10px 12px;box-shadow:0 18px 40px -14px rgba(10,18,36,.55);max-width:520px;margin:0 auto;font-family:inherit;animation:jba2in .35s ease}'
 +'.jba2[hidden]{display:none}@keyframes jba2in{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}'
-+'.jba2 img{width:52px;height:52px;border-radius:14px;flex:none}.jba2 .t{flex:1;min-width:0}.jba2 .t b{display:block;font-size:17px;color:#14213D;letter-spacing:-.02em}.jba2 .t span{display:block;font-size:13px;color:#4A5568;line-height:1.4;margin-top:2px}'
-+'.jba2 .go{flex:none;border:0;border-radius:14px;background:#F5B841;color:#14213D;font:inherit;font-weight:800;font-size:15px;padding:12px 16px;cursor:pointer;position:relative}'
++'.jba2 img{width:46px;height:46px;border-radius:12px;flex:none}.jba2 .t{flex:1;min-width:0}.jba2 .t b{display:block;font-size:16px;color:#14213D;letter-spacing:-.03em;white-space:nowrap}.jba2 .t span{display:block;font-size:12.5px;color:#4A5568;line-height:1.35;margin-top:2px;word-break:keep-all}'
++'.jba2 .go{flex:none;border:0;border-radius:14px;background:#F5B841;color:#14213D;font:inherit;font-weight:800;font-size:14.5px;padding:11px 13px;cursor:pointer;position:relative;white-space:nowrap}'
 +'.jba2 .go::after{content:"👆";position:absolute;right:-6px;bottom:-16px;font-size:24px;animation:jba2tap 1.4s ease-in-out infinite;pointer-events:none}@keyframes jba2tap{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-5px)}}'
 +'.jba2 .x{flex:none;border:0;background:none;color:#64748B;font-size:22px;line-height:1;padding:6px;cursor:pointer}'
 +'.jba2m{position:fixed;inset:0;z-index:360;background:rgba(10,18,36,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}.jba2m[hidden]{display:none}'
@@ -34,7 +34,7 @@ function steps(){
 function guide(){var g=steps(),m=d.getElementById('jbA2m');m.querySelector('p').textContent=g[0];m.querySelector('ol').innerHTML=g[1].map(function(s){return '<li>'+s+'</li>'}).join('');var cr=m.querySelector('.cr');if(inapp&&android){cr.hidden=false;cr.href='intent://'+location.host+location.pathname+'?a2hs=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end'}else cr.hidden=true;m.hidden=false}
 function build(){
  var b=d.createElement('div');b.className='jba2';b.id='jbA2';b.hidden=true;b.setAttribute('role','dialog');b.setAttribute('aria-label','홈 화면에 추가');
- b.innerHTML='<img src="/assets/icon-192.png" alt=""><div class="t"><b>앱처럼 바로 열기</b><span>휴대폰 홈 화면에 중부산동심을 추가하세요</span></div><button type="button" class="go">추가하기</button><button type="button" class="x" aria-label="닫기">✕</button>';
+ b.innerHTML='<img src="/assets/icon-192.png" alt=""><div class="t"><b>앱처럼 바로 열기</b><span>홈 화면에 중부산동심을 추가하세요</span></div><button type="button" class="go">추가하기</button><button type="button" class="x" aria-label="닫기">✕</button>';
  var m=d.createElement('div');m.className='jba2m';m.id='jbA2m';m.hidden=true;m.innerHTML='<div class="box" role="dialog" aria-modal="true"><h3>홈 화면에 추가하기</h3><p></p><ol></ol><div class="btns"><a class="cr" hidden>크롬으로 열기</a><button type="button" class="ok">확인</button></div></div>';
  d.body.appendChild(b);d.body.appendChild(m);
  b.querySelector('.go').onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(r){if(r.outcome==='accepted'){b.hidden=true;try{localStorage.setItem('jbA2hsDone','1')}catch(e){}}dp=null})}else guide()};
