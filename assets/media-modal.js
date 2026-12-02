@@ -154,7 +154,7 @@
     var it = current; if (!it) return;
     [].forEach.call($('.mm-tabs').children, function (b) { b.classList.toggle('on', b.dataset.v === view); });
     var host = box.querySelector('.mm-main') || $('.mm-body'), h = '';
-    if (view === 'video') h = '<div class="mm-mscroll"><div class="mm-label">' + (it.videoLabel || '제품 영상') + '</div>' + videoHtml(it) + '</div>';
+    if (view === 'video') h = '<div class="mm-mscroll"><div class="mm-label">' + (it.videoLabel || '프로그램홍보영상') + '</div>' + videoHtml(it) + '</div>';
     else if (view === 'cat') h = (isPC() || box.querySelector('.mm-box.mwide')) ? catHtml(it) : catGrid(it);
     else if (view === 'topic') h = '<div class="mm-mscroll">' + topicHtml(it) + '</div>';
     else if (view === 'frame') h = '<iframe class="mm-frame" src="' + it.frame + '" title="' + esc(it.title) + '" allowfullscreen></iframe>';
@@ -169,7 +169,7 @@
     var tabs = $('.mm-tabs'), opts = [];
     if (it.cat) opts.push(['cat', '카탈로그']);
     if (it.topic) opts.push(['topic', it.topicTab || '연간주제']);
-    if (it.yt || it.mp4) opts.push(['video', '제품영상']);
+    if (it.yt || it.mp4) opts.push(['video', '프로그램홍보영상']);
     tabs.innerHTML = opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('');
     tabs.hidden = opts.length < 2 || !!it.html || !!it.frame;
     var cta = $('.mm-cta');
