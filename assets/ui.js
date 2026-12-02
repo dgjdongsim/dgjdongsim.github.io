@@ -231,6 +231,8 @@
       if (isDesk) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
       nav.insertBefore(a, nav.firstElementChild);
     }
+    /* 메뉴 페이지 번호 줄(.tabs): 1번 파트너 혜택 → 원운영데스크 */
+    document.querySelectorAll('.tabs a[data-p="benefit"]').forEach(function (t) { t.setAttribute('data-p', 'desk'); t.href = '/desk'; t.innerHTML = '<i>1</i>원운영데스크'; });
     var d = document.querySelector('nav.dock');
     if (d && !d.querySelector('.dock-desk')) {
       var k = document.createElement('a'); k.className = 'dock-desk'; k.setAttribute('data-p', 'desk'); k.href = '/desk'; k.setAttribute('aria-label', '원운영데스크');
