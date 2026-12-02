@@ -196,6 +196,7 @@ document.getElementById('ntX').onclick=close;R.onclick=function(e){if(e.target==
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&R.classList.contains('open'))close()});
 document.querySelectorAll('#ntChips button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#ntChips button').forEach(function(x){x.classList.toggle('on',x===b)});var c=b.dataset.c;document.querySelectorAll('.nt-card').forEach(function(k){k.style.display=(!c||k.dataset.cat===c)?'':'none'})}});
 if(location.hash.length>1)open(location.hash.slice(1));
+window.addEventListener('hashchange',function(){if(location.hash.length>1)open(location.hash.slice(1))});
 })();
 </script>
 <script src="assets/site.js?v=area33"></script>
