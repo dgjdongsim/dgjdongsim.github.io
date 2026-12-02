@@ -108,9 +108,9 @@
   var current = null;
   function sampleHtml(sm) {
     if (!sm) return '';
-    if (sm.yt) return (sm.label ? '<p style="margin:0 2px 8px;font-weight:800;color:#14213D">' + esc(sm.label) + '</p>' : '') + '<div class="mm-video"><iframe src="https://www.youtube-nocookie.com/embed/' + sm.yt + '?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&modestbranding=1" title="수업컨텐츠샘플" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    if (sm.yt) return (sm.label ? '<p style="margin:0 2px 8px;font-weight:800;color:#14213D">' + esc(sm.label) + '</p>' : '') + '<div class="mm-video"><iframe src="https://www.youtube-nocookie.com/embed/' + sm.yt + '?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&modestbranding=1" title="수업컨텐츠영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
     if (sm.mp4) return '<div class="mm-video"><video src="' + sm.mp4 + '" controls autoplay playsinline preload="metadata"></video></div>';
-    if (sm.drv) return '<div class="mm-video" style="position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"><iframe src="https://drive.google.com/file/d/' + sm.drv + '/preview" title="수업컨텐츠샘플" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>';
+    if (sm.drv) return '<div class="mm-video" style="position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"><iframe src="https://drive.google.com/file/d/' + sm.drv + '/preview" title="수업컨텐츠영상" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>';
     return '';
   }
   function videoHtml(it) {
@@ -162,7 +162,7 @@
     [].forEach.call($('.mm-tabs').children, function (b) { b.classList.toggle('on', b.dataset.v === view); });
     var host = box.querySelector('.mm-main') || $('.mm-body'), h = '';
     if (view === 'video') h = '<div class="mm-mscroll"><div class="mm-label">' + (it.videoLabel || '프로그램홍보영상') + '</div>' + videoHtml(it) + '</div>';
-    else if (view === 'sample') h = '<div class="mm-mscroll"><div class="mm-label">수업컨텐츠샘플</div>' + sampleHtml(it.sample) + '</div>';
+    else if (view === 'sample') h = '<div class="mm-mscroll"><div class="mm-label">수업컨텐츠영상</div>' + sampleHtml(it.sample) + '</div>';
     else if (view === 'cat') h = (isPC() || box.querySelector('.mm-box.mwide')) ? catHtml(it) : catGrid(it);
     else if (view === 'topic') h = '<div class="mm-mscroll">' + topicHtml(it) + '</div>';
     else if (view === 'frame') h = '<iframe class="mm-frame" src="' + it.frame + '" title="' + esc(it.title) + '" allowfullscreen></iframe>';
@@ -178,7 +178,7 @@
     if (it.cat) opts.push(['cat', '카탈로그']);
     if (it.topic) opts.push(['topic', it.topicTab || '연간주제']);
     if (it.yt || it.mp4) opts.push(['video', '프로그램홍보영상']);
-    if (it.sample) opts.push(['sample', '수업컨텐츠샘플']);
+    if (it.sample) opts.push(['sample', '수업컨텐츠영상']);
     tabs.innerHTML = opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('');
     tabs.hidden = opts.length < 2 || !!it.html || !!it.frame;
     var cta = $('.mm-cta');
