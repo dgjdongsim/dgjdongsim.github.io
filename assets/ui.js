@@ -214,3 +214,34 @@
     }
   });
 })();
+
+
+/* 2026-12-03 원운영데스크 (대표님 확정)
+   - 위쪽 메뉴: 원운영데스크 맨 앞, 아침책방·파트너 혜택은 원운영데스크 안 분류로 이동 (홈 화면 아침책방 칸은 그대로)
+   - 아래 메뉴: PC는 원운영데스크 맨 앞 / 휴대폰·태블릿은 홈 → 원운영데스크 → 프로그램 → 원내행사 → 부모교육 → 더보기 */
+(function () {
+  if (window.__jbDesk) return; window.__jbDesk = 1;
+  var isDesk = /^\/desk(\.html)?\/?$/.test(location.pathname);
+  try { var st = document.createElement('style'); st.textContent = 'nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-p="benefit"]{display:none!important}.dock a.dock-desk span{font-size:.86em;letter-spacing:-.07em;white-space:nowrap}'; document.head.appendChild(st); } catch (e) {}
+  function run() {
+    var nav = document.querySelector('nav.main');
+    if (nav && !nav.querySelector('[data-p="desk"]')) {
+      nav.querySelectorAll('a.nav-book,a[data-p="benefit"]').forEach(function (x) { x.remove(); });
+      var a = document.createElement('a'); a.setAttribute('data-p', 'desk'); a.href = '/desk'; a.textContent = '원운영데스크';
+      if (isDesk) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+      nav.insertBefore(a, nav.firstElementChild);
+    }
+    var d = document.querySelector('nav.dock');
+    if (d && !d.querySelector('.dock-desk')) {
+      var k = document.createElement('a'); k.className = 'dock-desk'; k.setAttribute('data-p', 'desk'); k.href = '/desk'; k.setAttribute('aria-label', '원운영데스크');
+      k.innerHTML = '<i><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path><path d="M3 12h18"></path></svg></i><span>원운영데스크</span>';
+      if (isDesk) { d.querySelectorAll('a.on').forEach(function (x) { x.classList.remove('on'); }); k.classList.add('on'); k.setAttribute('aria-current', 'page'); }
+      var old = d.querySelector('a.dock-book'); if (old) old.remove();
+      var mq = window.matchMedia ? matchMedia('(max-width:1180px)') : null;
+      var place = function () { var hm = d.querySelector('a[data-p="home"]'); if (mq && mq.matches && hm) { d.insertBefore(hm, d.firstElementChild); d.insertBefore(k, hm.nextSibling); } else { d.insertBefore(k, d.firstElementChild); } };
+      place(); try { mq && mq.addEventListener('change', place); } catch (e) {}
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  setTimeout(run, 600);
+})();

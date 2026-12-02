@@ -826,3 +826,6 @@ header.top .brand>div{position:relative;top:5.5px}
 
 /* 2026-11-29 대표님 요청: PC(1181px 이상)에서는 하단 고정 메뉴 숨김. 태블릿·휴대폰은 그대로 */
 @media(min-width:1181px){.dock{display:none!important}footer{padding-bottom:48px!important}}
+
+/* 2026-12-03 원운영데스크: 아침책방·파트너 혜택 메뉴는 원운영데스크 안으로 (ui.js에서 메뉴 재배치) */
+nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-p="benefit"]{display:none!important}
