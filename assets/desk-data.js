@@ -54,12 +54,8 @@ window.DESK_NOTES = [
   "title": "원 행사 현장 지원",
   "sub": "설명회부터 재롱잔치까지 현장에서 함께",
   "img": "images/notes/note-b4.jpg",
-  "body": "<p>원의 큰 행사는 준비도, 당일 진행도 손이 많이 갑니다. 중부산동심이 현장에서 함께 준비합니다.</p><ul><li>아나운서급 서울말로 진행하는 설명회 및 오리엔테이션</li><li>재롱잔치 사회 서비스</li><li>각종 현수막 지원</li><li>뽀로로·크롱 대형 탈 지원</li><li>에어아치 지원</li></ul><p>실제 현장 사진은 파트너기관혜택 페이지의 '이미지 보기'에서 확인하실 수 있습니다.</p>",
+  "body": "<p>원의 큰 행사는 준비도, 당일 진행도 손이 많이 갑니다. 중부산동심이 현장에서 함께 준비합니다.</p><ul class=\"ev-list\"><li><button type=\"button\" data-gal=\"briefing\">아나운서급 서울말로 진행하는 설명회 및 오리엔테이션<span>이미지 보기 →</span></button></li><li><button type=\"button\" data-gal=\"emcee\">재롱잔치 사회 서비스<span>이미지 보기 →</span></button></li><li><button type=\"button\" data-gal=\"banner\">각종 현수막 지원<span>이미지 보기 →</span></button></li><li><button type=\"button\" data-gal=\"pororo\">뽀로로·크롱 대형 탈 지원 서비스<span>이미지 보기 →</span></button></li><li><button type=\"button\" data-gal=\"air\">에어아치 지원<span>이미지 보기 →</span></button></li></ul>",
   "more": [
-   [
-    "현장 사진 보기 (파트너기관혜택)",
-    "https://jbdongsim.co.kr/benefit#benefit-list"
-   ],
    [
     "원내행사 보기",
     "https://jbdongsim.co.kr/events"
