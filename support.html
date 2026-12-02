@@ -145,17 +145,17 @@
 .shopv-hd small{display:block;font-size:12px;font-weight:500;opacity:.75}
 .shopv-hd a,.shopv-hd button{flex:none;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap}
 .shopv-ask{background:#F5B841;color:#14213D}
-.shopv-new{background:rgba(255,255,255,.14);color:#fff}
 .shopv-x{background:#fff;color:#14213D;width:38px;height:38px;padding:0!important;font-size:20px!important;line-height:38px}
 .shopv-body{position:relative;flex:1;background:#F4F6FA}
 .shopv-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .shopv-load{position:absolute;inset:0;display:grid;place-items:center;color:#64748B;font-size:15px}
 html.shopv-on,html.shopv-on body{overflow:hidden}
-@media(max-width:760px){.shopv{padding:0}.shopv-box{border-radius:0}.shopv-hd{padding:8px 8px 8px 14px;gap:6px}.shopv-hd b{font-size:15px}.shopv-hd small{display:none}.shopv-new{display:none}.shopv-hd a,.shopv-hd button{font-size:13px;padding:7px 11px}}
+button.btn-line[data-shop]{border:1.5px solid var(--navy,#14213D)!important;background:#fff;color:var(--navy,#14213D);cursor:pointer;font-family:inherit}
+@media(max-width:760px){.shopv{padding:0}.shopv-box{border-radius:0}.shopv-hd{padding:8px 8px 8px 14px;gap:6px}.shopv-hd b{font-size:15px}.shopv-hd small{display:none}.shopv-hd a,.shopv-hd button{font-size:13px;padding:7px 11px}}
 </style>
-<div class="shopv" id="shopView" hidden role="dialog" aria-modal="true" aria-label="상품 보기"><div class="shopv-box"><div class="shopv-hd"><b id="shopTitle">상품 보기<small>두손 쇼핑몰 화면 · 견적과 주문은 중부산동심으로 문의해 주세요</small></b><a class="shopv-ask" href="/contact">견적 문의</a><a class="shopv-new" id="shopNew" href="#" target="_blank" rel="noopener noreferrer">새 창으로 ↗</a><button type="button" class="shopv-x" id="shopClose" aria-label="닫기">✕</button></div><div class="shopv-body"><div class="shopv-load">상품 화면을 불러오는 중입니다…</div><iframe id="shopFrame" title="상품 보기" loading="lazy"></iframe></div></div></div>
-<script id="shop-view-js">(function(){var V=document.getElementById('shopView'),F=document.getElementById('shopFrame'),T=document.getElementById('shopTitle'),N=document.getElementById('shopNew');
-function open(u,t){var m=innerWidth<=900?u.replace('://www.','://m.'):u;F.src=m;N.href=u;T.firstChild.nodeValue=t+' 상품 보기';V.hidden=false;document.documentElement.classList.add('shopv-on');}
+<div class="shopv" id="shopView" hidden role="dialog" aria-modal="true" aria-label="상품 보기"><div class="shopv-box"><div class="shopv-hd"><b id="shopTitle">상품 보기<small>두손 쇼핑몰 화면 · 견적과 주문은 중부산동심으로 문의해 주세요</small></b><a class="shopv-ask" href="/contact">견적 문의</a><button type="button" class="shopv-x" id="shopClose" aria-label="닫기">✕</button></div><div class="shopv-body"><div class="shopv-load">상품 화면을 불러오는 중입니다…</div><iframe id="shopFrame" title="상품 보기" loading="lazy"></iframe></div></div></div>
+<script id="shop-view-js">(function(){var V=document.getElementById('shopView'),F=document.getElementById('shopFrame'),T=document.getElementById('shopTitle'),N=null;
+function open(u,t){var m=innerWidth<=900?u.replace('://www.','://m.'):u;F.src=m;T.firstChild.nodeValue=t+' 상품 보기';V.hidden=false;document.documentElement.classList.add('shopv-on');}
 function close(){V.hidden=true;F.src='about:blank';document.documentElement.classList.remove('shopv-on');}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-shop]');if(a){e.preventDefault();e.stopImmediatePropagation();open(a.dataset.url,a.dataset.shop);return}if(e.target===V||(e.target.closest&&e.target.closest('#shopClose')))close();},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!V.hidden)close()});})();</script>
