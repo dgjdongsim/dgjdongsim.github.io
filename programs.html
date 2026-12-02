@@ -20,6 +20,52 @@
 <link rel="stylesheet" href="assets/style.css?v=12">
 <script src="assets/season.js?v=3"></script>
 <style id="chip-fit">/* 2026-12-01 연령 표시 칩: 버튼 줄과 같은 줄일 때 늘어나지 않게 (다른 카드와 동일) */.pcard .meta>.chip{align-self:center}</style>
+<style id="ap-css">/* 2027 연간계획안 (2026-12-02) */
+.btn-plan{background:#F5B841;color:#14213D;gap:10px;padding:12px 24px 12px 12px;box-shadow:0 12px 28px -12px rgba(245,184,65,.9)}
+.btn-plan .bp-ic{width:32px;height:32px;border-radius:10px;background:#fff;display:inline-grid;place-items:center;color:#1E8A5A;flex:none}
+.ap-sec{background:#F3F6FB;padding:84px 0 92px;scroll-margin-top:70px}
+.ap-head{text-align:center;max-width:760px;margin:0 auto}
+.ap-head .eyebrow{color:#1E8A5A;letter-spacing:.14em;font-weight:800;font-size:14px}
+.ap-head h2{font-size:clamp(28px,4vw,44px);margin:10px 0 14px;color:#14213D;letter-spacing:-.02em}
+.ap-head p{color:#4A5568;line-height:1.75;margin:0}
+.ap-lock{display:inline-block;margin-top:18px;background:#FFF6E0;border:1px solid #F3D48A;color:#8A5A00;font-weight:800;border-radius:999px;padding:10px 22px;font-size:15px}
+.ap-lock a{color:inherit}
+.ap-tabs{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1140px;margin:30px auto 0}
+.ap-tabs button{border:2px solid #DCE3EE;background:#fff;color:#14213D;border-radius:20px;padding:18px 10px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;font:inherit}
+.ap-tabs button b{font-size:21px}.ap-tabs button small{font-size:15px;font-weight:700;color:#475569}
+.ap-tabs button[aria-selected=true]{background:#14213D;border-color:#14213D;color:#fff}
+.ap-tabs button[aria-selected=true] small{color:#E2E8F0}
+.ap-note{text-align:center;color:#4A5568;margin:16px 0 28px;font-size:15px}
+.ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.ap-grid[hidden]{display:none}
+.ap-card{background:#fff;border:1px solid #E5EAF2;border-radius:24px;padding:26px 26px 22px;box-shadow:0 14px 34px -28px rgba(20,33,61,.5)}
+.ap-cat{font-size:14px;font-weight:800;color:#5B6576}
+.ap-card h3{font-size:24px;margin:6px 0 14px;color:#14213D}
+.ap-row{display:flex;align-items:center;gap:14px;background:#F4F6FA;border-radius:16px;padding:14px 16px;margin-top:10px}
+.ap-k{flex:none;min-width:62px;text-align:center;color:#fff;font-weight:800;font-size:15px;border-radius:10px;padding:8px 6px}
+.ap-pdf{background:#DC4A2C}.ap-hwp{background:#2F6FD6}.ap-xls{background:#1E8A4A}.ap-img{background:#7C4FD8}.ap-ppt{background:#E0702A}.ap-none{background:#9AA3B2;font-size:13px}
+.ap-tx{flex:1;min-width:0}.ap-tx b{display:block;color:#14213D;font-size:16.5px;line-height:1.4}
+.ap-tx b i{font-style:normal;display:inline-block;background:#FFF1CC;color:#8A5A00;font-size:12.5px;border-radius:6px;padding:2px 8px;margin-left:4px;vertical-align:2px}
+.ap-tx small{color:#6B7280;font-size:14px}
+.ap-get,.ap-ask{flex:none;border:0;background:#1E8A5A;color:#fff;font-weight:800;font-size:16px;border-radius:999px;padding:12px 22px;cursor:pointer;font-family:inherit;text-decoration:none}
+.ap-get:hover{background:#17724A}
+.ap-ask{background:#fff;color:#14213D;border:1.5px solid #CBD5E1;padding:10px 18px;font-size:14.5px}
+.ap-wait .ap-tx b{color:#5B6576}
+.ap-foot{text-align:center;color:#6B7280;font-size:13.5px;margin-top:30px;line-height:1.7}
+.ap-modal{position:fixed;inset:0;z-index:300;background:rgba(10,18,36,.55);display:grid;place-items:center;padding:20px}
+.ap-modal[hidden]{display:none}
+.ap-box{background:#fff;border-radius:22px;padding:28px 26px 22px;width:min(100%,400px);box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.ap-box h4{margin:0 0 6px;font-size:21px;color:#14213D}.ap-fn{margin:0 0 16px;color:#4A5568;font-size:14.5px;word-break:keep-all}
+.ap-box label{font-weight:800;font-size:14px;color:#14213D}
+.ap-box input{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1.5px solid #CBD5E1;border-radius:12px;padding:13px 14px;font-size:17px;font-family:inherit}
+.ap-err{color:#C2410C;font-size:14px;min-height:20px;margin:8px 0 4px}
+.ap-btns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.ap-btns button{border:0;border-radius:12px;padding:13px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}
+#apCancel{background:#EEF1F5;color:#334155}#apOk{background:#1E8A5A;color:#fff}#apOk:disabled{opacity:.75}
+.ap-help{text-align:center;color:#6B7280;font-size:13px;margin:12px 0 0}
+@media(max-width:760px){.ap-sec{padding:56px 0 64px}.ap-grid{grid-template-columns:minmax(0,1fr);gap:16px}.ap-card{padding:20px 16px 16px;border-radius:20px}.ap-card h3{font-size:21px}.ap-row{padding:12px;gap:10px}.ap-k{min-width:52px;font-size:13.5px}.ap-tx b{font-size:15px}.ap-get{padding:10px 16px;font-size:15px}.ap-tabs{gap:10px}.ap-tabs button b{font-size:18px}.ap-tabs button small{font-size:13px}.ap-lock{font-size:13.5px;padding:9px 16px}}
+@media(min-width:1081px){.phero .btns{flex-wrap:nowrap}.phero .btns .btn{padding-left:20px;padding-right:20px;white-space:nowrap}.phero .btns .btn-plan{padding:12px 20px 12px 12px}}
+</style>
 </head>
 <body data-page="programs">
 <a class="sr" href="#main">본문 바로가기</a>
@@ -41,7 +87,7 @@
     <h1>우리 원에 맞는<br><em>교육 프로그램</em></h1>
     <p>만 1세부터 5세까지 <span data-n="areas">11</span>개 영역 <span data-n="programs">29</span>개 프로그램. 원의 교육철학과 아이들의 연령에 맞춰 비교해 안내합니다.</p>
     <p class="age-note" style="margin:8px 0 0;font-size:13.5px;opacity:.85">※ 프로그램 대상 연령은 <b>만 나이</b> 기준입니다. 공급사 카탈로그·연간 주제 자료는 세는 나이(예: 5·6·7세)로 적힌 경우가 있습니다.</p>
-    <div class="btns"><a class="btn btn-yellow" href="#list">프로그램 고르기 ↓</a><a class='btn btn-ghost' href='/contact'>샘플 · 방문 상담</a></div>
+    <div class="btns"><a class="btn btn-yellow" href="#list">프로그램 고르기 ↓</a><a class='btn btn-ghost' href='/contact'>샘플 · 방문 상담</a><a class="btn btn-plan" href="#annual-plans"><span class="bp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>2027 연간계획안 받기 ↓</a></div>
   </div>
   <div class="phero-art">
     <img src="images/hero-3d-11.jpg" alt="유치원을 둘러싼 11개 교육 영역을 표현한 3D 인포그래픽" width="1536" height="1024">
@@ -67,6 +113,7 @@
   <div class="help"><div><h3>어떤 프로그램이 우리 원에 맞을지 고민되신다면</h3><p>샘플 교재와 연간계획안을 가지고 원으로 찾아갑니다. 관심 프로그램을 비교해 설명드리고, 도입 뒤에는 교사 오리엔테이션으로 돕습니다.</p></div><a class='btn btn-navy' href='/contact'>샘플 · 방문 상담 요청</a></div>
   <p class="note">프로그램 구성과 대상 연령은 각 공급사의 2027학년도 기준에 따라 달라질 수 있습니다. 자세한 구성은 상담 때 최신 자료로 안내해 드립니다.</p>
 </div></section>
+<section class="ap-sec" id="annual-plans" aria-label="2027 연간계획안"></section>
 </main>
 <section class="ctaband" id="cta"><div class="wrap"><div class="contact band">
   <div>
@@ -115,6 +162,7 @@
 </nav>
 <script src="assets/media-modal.js?v=32"></script>
 <script src="assets/site.js?v=area30"></script>
+<script src="assets/plans.js?v=1" defer></script>
 <script src="assets/visits.js" defer></script>
 <script src="/assets/stats.js" defer></script>
 </body>
