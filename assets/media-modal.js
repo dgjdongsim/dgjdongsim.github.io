@@ -1,6 +1,6 @@
 /* 중부산동심 공통 자료 팝업: 카탈로그(사이트 이미지) · 영상(유튜브/사이트 mp4) · 웹 자료(iframe) · 부모교육 자세히 보기 */
 (function () {
-  var LIB = {"나은프로젝트":{"cat":["naun",10],"topic":"images/topic-naun.png","yt":"Szs5BbkMfz4","hideTop":1},"드아트빌":{"cat":["deart",28],"mp4":"assets/video-deart.mp4?v=1"},"프레아트빌":{"cat":["preart",16],"mp4":"assets/video-preart.mp4?v=1"},"한국프로젝트":{"cat":["kproject",26],"topic":"images/topic-kproject.png","mp4":"assets/video-kproject.mp4?v=2"},"점핑잉글리시":{"cat":["jumping",5],"mp4":"assets/video-jumping.mp4"},"챗키드로":{"cat":["chatkidro",1],"yt":"j-lABwWfYeU"},"하임슐레":{"cat":["heim",2],"yt":"44Qi4JZx0Yw"},"꼬모아르떼":{"cat":["como",2],"mp4":"assets/video-como.mp4"},"수학어드벤처":{"cat":["math",13],"yt":"1Y4joLOKvPU"},"매쓰캥거루":{"cat":["kangaroo",2],"yt":"6wYn7oRZ4fo"},"테비박스":{"cat":["tevi",2],"yt":"1xMreF0I3_M"},"한글어드벤처":{"cat":["hangul",15],"yt":"YNncKp5VlNE"},"이야기모자":{"cat":["iyagi",14],"yt":"ezWyWAiUy2o"},"플레이콩":{"cat":["playkong",14],"yt":"FAlfhPOWWAk"},"초록별 도보미":{"cat":["chorok",14],"yt":"nF2I4IOCMrA"},"누리과정 플러스":{"cat":["nuri3",12],"yt":"OvA4Lk_D8js","hideTop":1},"윙스 (WINGS)":{"cat":["wings",6],"yt":"Doh-z7O-AT4"},"티키토키":{"cat":["tikitoki",12],"mp4":"assets/video-tikitoki.mp4"},"책보플러스":{"cat":["chaekbo",16],"yt":"wt08c8a5XNU","hideTop":1},"도대체과학연구소":{"cat":["dodaeche",16],"yt":"fKQAAekBknA"},"젤리아이":{"cat":["jelly",18],"yt":"wLHiW259wgs"},"셀업키즈 (SEL UP)":{"cat":["selup",14],"mp4":"assets/video-selup.mp4?v=2"},"아이마이미":{"cat":["imimi",24],"yt":"0IWJkLha3zg"},"엉뚱한 과학":{"cat":["eongttung",15],"yt":"k99iMQq_krM"},"세힘":{"cat":["sehim",25],"yt":"mPxON3v35-U"},"오플레이":{"cat":["oplay",28],"yt":"0enHcdh1vqY"},"아이한글수":{"cat":["aihs2",5],"topic":"images/topic-aihs.jpg?v=4","topicLabel":"세트 연간 구성 · 유아(3,4,5세)","topicTab":"세트 연간보기"},"까르르한글수학":{"cat":["kkarr2",2],"yt":"akFoLQKYAzc","hideTop":1}};
+  var LIB = {"나은프로젝트":{"cat":["naun",10],"topic":"images/topic-naun.png","yt":"Szs5BbkMfz4","hideTop":1},"드아트빌":{"cat":["deart",28],"mp4":"assets/video-deart.mp4?v=1"},"프레아트빌":{"cat":["preart",16],"mp4":"assets/video-preart.mp4?v=1"},"한국프로젝트":{"cat":["kproject",26],"topic":"images/topic-kproject.png","mp4":"assets/video-kproject.mp4?v=2"},"점핑잉글리시":{"cat":["jumping",5],"mp4":"assets/video-jumping.mp4"},"챗키드로":{"cat":["chatkidro",1],"yt":"j-lABwWfYeU"},"하임슐레":{"cat":["heim",2],"yt":"44Qi4JZx0Yw"},"꼬모아르떼":{"cat":["como",2],"mp4":"assets/video-como.mp4"},"수학어드벤처":{"cat":["math",13],"yt":"1Y4joLOKvPU","sample":{"mp4":"assets/sample-math.mp4?v=1"}},"매쓰캥거루":{"cat":["kangaroo",2],"yt":"6wYn7oRZ4fo"},"테비박스":{"cat":["tevi",2],"yt":"1xMreF0I3_M"},"한글어드벤처":{"cat":["hangul",15],"yt":"YNncKp5VlNE","sample":{"drv":"1O7jYcs665inYvLt79CjMipI65jcGQRFp"}},"이야기모자":{"cat":["iyagi",14],"yt":"ezWyWAiUy2o"},"플레이콩":{"cat":["playkong",14],"yt":"FAlfhPOWWAk"},"초록별 도보미":{"cat":["chorok",14],"yt":"nF2I4IOCMrA"},"누리과정 플러스":{"cat":["nuri3",12],"yt":"OvA4Lk_D8js","hideTop":1},"윙스 (WINGS)":{"cat":["wings",6],"yt":"Doh-z7O-AT4"},"티키토키":{"cat":["tikitoki",12],"mp4":"assets/video-tikitoki.mp4"},"책보플러스":{"cat":["chaekbo",16],"yt":"wt08c8a5XNU","hideTop":1},"도대체과학연구소":{"cat":["dodaeche",16],"yt":"fKQAAekBknA"},"젤리아이":{"cat":["jelly",18],"yt":"wLHiW259wgs"},"셀업키즈 (SEL UP)":{"cat":["selup",14],"mp4":"assets/video-selup.mp4?v=2"},"아이마이미":{"cat":["imimi",24],"yt":"0IWJkLha3zg"},"엉뚱한 과학":{"cat":["eongttung",15],"yt":"k99iMQq_krM"},"세힘":{"cat":["sehim",25],"yt":"mPxON3v35-U"},"오플레이":{"cat":["oplay",28],"yt":"0enHcdh1vqY"},"아이한글수":{"cat":["aihs2",5],"topic":"images/topic-aihs.jpg?v=4","topicLabel":"세트 연간 구성 · 유아(3,4,5세)","topicTab":"세트 연간보기"},"까르르한글수학":{"cat":["kkarr2",2],"yt":"akFoLQKYAzc","hideTop":1,"sample":{"drv":"1O7jYcs665inYvLt79CjMipI65jcGQRFp"}}};
   var EXTRA = { bag: { title: '가방 카탈로그', cat: ['bag', 56], cta: '원 운영 지원' }, eboard: { title: '전자칠판 · 젤리아이 × 에이텍시스템 65인치 4K', cat: ['eboard', 8], cta: '원 운영 지원' }, playdot: { title: '독점수입교구 카탈로그', cat: ['playdot', 40], cta: '원 운영 지원' } };
   var css = document.createElement('style');
   css.textContent = [
@@ -106,6 +106,12 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
   var current = null;
+  function sampleHtml(sm) {
+    if (!sm) return '';
+    if (sm.mp4) return '<div class="mm-video"><video src="' + sm.mp4 + '" controls autoplay playsinline preload="metadata"></video></div>';
+    if (sm.drv) return '<div class="mm-video" style="position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"><iframe src="https://drive.google.com/file/d/' + sm.drv + '/preview" title="수업컨텐츠샘플" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>';
+    return '';
+  }
   function videoHtml(it) {
     if (it.yt && it.ext) return '<div class="mm-video mm-ext" style="position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"><a href="https://www.youtube.com/watch?v=' + it.yt + '" target="_blank" rel="noopener" style="position:absolute;inset:0;display:block;color:#fff;text-decoration:none"><img src="https://i.ytimg.com/vi/' + it.yt + '/hqdefault.jpg" alt="' + esc(it.title || '영상') + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:16px;background:#FF0033;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 24px rgba(0,0,0,.4)">▶</span><span style="position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:800;font-size:15px;text-align:center">유튜브에서 영상 보기 ↗</span></a></div><p style="margin:8px 2px 0;font-size:12.5px;color:#6B7890">영상 제공처 설정으로 유튜브 앱·사이트에서 재생됩니다.</p>';
     if (it.yt) return '<div class="mm-video' + (it.hideTop ? ' mm-hidetop' : '') + '"><iframe src="https://www.youtube-nocookie.com/embed/' + it.yt + '?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&modestbranding=1" title="' + esc(it.title || '영상') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
@@ -155,6 +161,7 @@
     [].forEach.call($('.mm-tabs').children, function (b) { b.classList.toggle('on', b.dataset.v === view); });
     var host = box.querySelector('.mm-main') || $('.mm-body'), h = '';
     if (view === 'video') h = '<div class="mm-mscroll"><div class="mm-label">' + (it.videoLabel || '프로그램홍보영상') + '</div>' + videoHtml(it) + '</div>';
+    else if (view === 'sample') h = '<div class="mm-mscroll"><div class="mm-label">수업컨텐츠샘플</div>' + sampleHtml(it.sample) + '</div>';
     else if (view === 'cat') h = (isPC() || box.querySelector('.mm-box.mwide')) ? catHtml(it) : catGrid(it);
     else if (view === 'topic') h = '<div class="mm-mscroll">' + topicHtml(it) + '</div>';
     else if (view === 'frame') h = '<iframe class="mm-frame" src="' + it.frame + '" title="' + esc(it.title) + '" allowfullscreen></iframe>';
@@ -170,6 +177,7 @@
     if (it.cat) opts.push(['cat', '카탈로그']);
     if (it.topic) opts.push(['topic', it.topicTab || '연간주제']);
     if (it.yt || it.mp4) opts.push(['video', '프로그램홍보영상']);
+    if (it.sample) opts.push(['sample', '수업컨텐츠샘플']);
     tabs.innerHTML = opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('');
     tabs.hidden = opts.length < 2 || !!it.html || !!it.frame;
     var cta = $('.mm-cta');
@@ -249,7 +257,7 @@
         o.info = { area: q('.hd .chip'), intro: q('.pintro'), target: q('.chip.age'), vendor: q('.chip.ven'), points: [].map.call(pc.querySelectorAll('ul li'), function (li) { return li.textContent.trim(); }) };
         if (o.info.area && !b.dataset.mmArea) o.area = o.info.area; }
       if (b.dataset.mmArea) document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
-      return open(o, b.dataset.mmKind === 'video' ? 'video' : b.dataset.mmKind === 'topic' && it.topic ? 'topic' : 'cat'); }
+      return open(o, b.dataset.mmKind === 'sample' && it.sample ? 'sample' : b.dataset.mmKind === 'video' ? 'video' : b.dataset.mmKind === 'topic' && it.topic ? 'topic' : 'cat'); }
     // 2) 기타 자료 (가방 카탈로그, 웹 카탈로그)
     var x = e.target.closest('[data-mm-extra],[data-mm-frame]');
     if (x) { e.preventDefault();
