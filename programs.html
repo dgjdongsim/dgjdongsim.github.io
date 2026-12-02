@@ -85,6 +85,10 @@
 .ap-tabs button::before{background:rgba(255,255,255,.5)}
 .ap-tabs button[aria-selected=true]::before{background:linear-gradient(rgba(20,33,61,.5),rgba(20,33,61,.62))}
 .ap-tabs button b{font-size:23px}
+/* 전체보기 탭 (2026-12-02) */
+.ap-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ap-tabs .ap-tab-a{background:#fff url(/images/ap-skin-all.jpg) center/cover no-repeat!important}
+@media(max-width:760px){.ap-tabs{gap:8px}.ap-tabs button{padding:12px 4px;border-radius:14px}.ap-tabs button b{font-size:16px}.ap-tabs button small{font-size:11.5px;letter-spacing:-.02em}}
 /* 태블릿 전용 연간계획안 축소 (2026-12-02) */
 @media(min-width:761px) and (max-width:1180px){
 .ap-sec{padding:56px 0 64px}
@@ -199,7 +203,7 @@
 </nav>
 <script src="assets/media-modal.js?v=32"></script>
 <script src="assets/site.js?v=area30"></script>
-<script src="assets/plans.js?v=9" defer></script>
+<script src="assets/plans.js?v=10" defer></script>
 <script src="assets/visits.js" defer></script>
 <script src="/assets/stats.js" defer></script>
 </body>
