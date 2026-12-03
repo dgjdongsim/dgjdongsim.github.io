@@ -820,7 +820,7 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 }
 @media(min-width:1181px){.top nav.main{gap:2px}.top nav.main>a{padding-left:9px!important;padding-right:9px!important}.top nav.main>a.nav-book{margin:0 12px}}
 
-/* 2026-11-29 로고 윗변과 '중부산동심' 글자 윗끝을 한 줄로 맞춤 (PC·태블릿·휴대폰) */
+/* 2026-11-29 로고 윗변과 '동광주동심' 글자 윗끝을 한 줄로 맞춤 (PC·태블릿·휴대폰) */
 header.top .brand>div{position:relative;top:5.5px}
 @media(max-width:600px){header.top .brand>div{top:6px}}
 

@@ -5,7 +5,7 @@ var d=document,h=d.head,ua=navigator.userAgent;
 function addLink(rel,href,extra){if(d.querySelector('link[rel="'+rel+'"]'))return;var l=d.createElement('link');l.rel=rel;l.href=href;if(extra)for(var k in extra)l.setAttribute(k,extra[k]);h.appendChild(l)}
 function addMeta(n,c){if(d.querySelector('meta[name="'+n+'"]'))return;var m=d.createElement('meta');m.name=n;m.content=c;h.appendChild(m)}
 addLink('manifest','/manifest.webmanifest');addLink('apple-touch-icon','/assets/icon-180.png');
-addMeta('apple-mobile-web-app-capable','yes');addMeta('mobile-web-app-capable','yes');addMeta('apple-mobile-web-app-title','중부산동심');addMeta('apple-mobile-web-app-status-bar-style','default');
+addMeta('apple-mobile-web-app-capable','yes');addMeta('mobile-web-app-capable','yes');addMeta('apple-mobile-web-app-title','동광주동심');addMeta('apple-mobile-web-app-status-bar-style','default');
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})})}
 var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua),mobile=ios||android,
 kakao=/KAKAOTALK/i.test(ua),naver=/NAVER\(inapp/i.test(ua),inapp=kakao||naver||/Instagram|FBAN|FBAV|Line\/|DaumApps|BAND\//i.test(ua),samsung=/SamsungBrowser/i.test(ua),
@@ -27,14 +27,14 @@ var st=d.createElement('style');st.textContent=css;h.appendChild(st);
 function steps(){
  if(inapp){ if(android) return ['지금은 '+(kakao?'카카오톡':naver?'네이버':'앱')+' 안의 화면이라 바로 추가할 수 없어요.',['아래 <b>크롬으로 열기</b>를 누르세요','크롬에서 다시 나오는 <b>추가하기</b>를 누르면 끝']];
    return ['지금은 '+(kakao?'카카오톡':naver?'네이버':'앱')+' 안의 화면이라 바로 추가할 수 없어요.',[kakao?'오른쪽 아래 <b>⋯ (더보기)</b>를 누르세요':'오른쪽 아래(또는 위) <b>⋯ 메뉴</b>를 누르세요','<b>Safari로 열기</b> (또는 다른 브라우저로 열기)를 고르세요','Safari 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>']]; }
- if(ios) return ['아이폰은 Safari에서 세 번만 누르면 됩니다.',['화면 아래(아이패드는 위)의 <b>공유 버튼(□↑)</b>을 누르세요','메뉴를 올려 <b>홈 화면에 추가</b>를 고르세요','오른쪽 위 <b>추가</b>를 누르면 홈 화면에 중부산동심 아이콘이 생겨요']];
+ if(ios) return ['아이폰은 Safari에서 세 번만 누르면 됩니다.',['화면 아래(아이패드는 위)의 <b>공유 버튼(□↑)</b>을 누르세요','메뉴를 올려 <b>홈 화면에 추가</b>를 고르세요','오른쪽 위 <b>추가</b>를 누르면 홈 화면에 동광주동심 아이콘이 생겨요']];
  if(samsung) return ['삼성 인터넷에서 이렇게 추가하세요.',['아래쪽 <b>≡ 메뉴</b>를 누르세요','<b>현재 페이지 추가</b> → <b>홈 화면</b>을 고르세요','<b>추가</b>를 누르면 끝']];
  return ['크롬에서 이렇게 추가하세요.',['오른쪽 위 <b>⋮ 메뉴</b>를 누르세요','<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 고르세요','<b>설치(추가)</b>를 누르면 끝']];
 }
 function guide(){var g=steps(),m=d.getElementById('jbA2m');m.querySelector('p').textContent=g[0];m.querySelector('ol').innerHTML=g[1].map(function(s){return '<li>'+s+'</li>'}).join('');var cr=m.querySelector('.cr');if(inapp&&android){cr.hidden=false;cr.href='intent://'+location.host+location.pathname+'?a2hs=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end'}else cr.hidden=true;m.hidden=false}
 function build(){
  var b=d.createElement('div');b.className='jba2';b.id='jbA2';b.hidden=true;b.setAttribute('role','dialog');b.setAttribute('aria-label','홈 화면에 추가');
- b.innerHTML='<img src="/assets/icon-192.png" alt=""><div class="t"><b>앱처럼 바로 열기</b><span>홈 화면에 중부산동심을 추가하세요</span></div><button type="button" class="go">추가하기</button><button type="button" class="x" aria-label="닫기">✕</button>';
+ b.innerHTML='<img src="/assets/icon-192.png" alt=""><div class="t"><b>앱처럼 바로 열기</b><span>홈 화면에 동광주동심을 추가하세요</span></div><button type="button" class="go">추가하기</button><button type="button" class="x" aria-label="닫기">✕</button>';
  var m=d.createElement('div');m.className='jba2m';m.id='jbA2m';m.hidden=true;m.innerHTML='<div class="box" role="dialog" aria-modal="true"><h3>홈 화면에 추가하기</h3><p></p><ol></ol><div class="btns"><a class="cr" hidden>크롬으로 열기</a><button type="button" class="ok">확인</button></div></div>';
  d.body.appendChild(b);d.body.appendChild(m);
  b.querySelector('.go').onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(r){if(r.outcome==='accepted'){b.hidden=true;try{localStorage.setItem('jbA2hsDone','1')}catch(e){}}dp=null})}else guide()};

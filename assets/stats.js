@@ -1,14 +1,14 @@
-/* 중부산동심 방문 통계 (2026-11-29): 네이버 애널리틱스 + 구글 애널리틱스(ID 설정 시)
-   내부 접속 제외: 한 번 https://jbdongsim.co.kr/?notrack=1 로 들어오면 그 기기·브라우저는 통계에서 빠짐 (?notrack=0 으로 해제) */
+/* 동광주동심 방문 통계 (2026-11-29): 네이버 애널리틱스 + 구글 애널리틱스(ID 설정 시)
+   내부 접속 제외: 한 번 https://dgjdongsim.github.io/?notrack=1 로 들어오면 그 기기·브라우저는 통계에서 빠짐 (?notrack=0 으로 해제) */
 /* 움직이는 로고 불러오기 (모든 페이지 공통, 통계 제외와 무관) */
 (function () { try { var P = document.createElement('script'); P.src = '/assets/pcview.js?v=1'; document.head.appendChild(P); } catch (e) {} })();
 /* 홈 화면에 추가(앱처럼 바로 열기) 안내 2026-12-02 */
 (function () { try { var A = document.createElement('script'); A.src = '/assets/a2hs.js?v=2'; A.defer = true; document.head.appendChild(A); } catch (e) {} })();
 (function () { try { var U = document.createElement('script'); U.src = '/assets/ui.js?v=14'; document.head.appendChild(U); } catch (e) {} })();
-(function () { try { var L = document.createElement('script'); L.src = '/assets/logo.js?v=6'; L.async = true; document.head.appendChild(L); } catch (e) {} })();
+(function () { try { var L = document.createElement('script'); L.src = '/assets/logo.js?v=dgj1'; L.async = true; document.head.appendChild(L); } catch (e) {} })();
 (function () {
-  var NAVER_WA = '8c47d739786a28';
-  var GA_ID = 'G-WM6P2QE5QQ'; // 구글 애널리틱스 (nyk150829@gmail.com, 계정 중부산동심)
+  var NAVER_WA = ''; // 동광주동심 전용 ID 발급 전까지 비움
+  var GA_ID = ''; // 구글 애널리틱스 (nyk150829@gmail.com, 계정 동광주동심)
   var off = false;
   try {
     var q = location.search;
@@ -21,7 +21,7 @@
   function load(src, cb) { var s = document.createElement('script'); s.async = true; s.src = src; if (cb) s.onload = cb; document.head.appendChild(s); }
   // 네이버 애널리틱스
   window.wcs_add = window.wcs_add || {}; window.wcs_add['wa'] = NAVER_WA;
-  load('https://wcs.pstatic.net/wcslog.js', function () { if (window.wcs) { try { window.wcs_do(); } catch (e) {} } });
+  if (NAVER_WA) load('https://wcs.pstatic.net/wcslog.js', function () { if (window.wcs) { try { window.wcs_do(); } catch (e) {} } });
   // 구글 애널리틱스
   if (GA_ID) {
     window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };

@@ -94,7 +94,7 @@
       (x.video ? '<h4>1분 영상 요약</h4><div class="mb-vwrap"><video controls playsinline preload="none"' + (x.poster ? ' poster="' + esc(x.poster) + '"' : '') + '><source src="' + esc(x.video) + '" type="video/mp4"></video></div>' : '') + '<h4>핵심 요약</h4><ol class="mb-ol">' + (x.points || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' +
       ((x.summary || []).length ? '<h4>책 내용 정리</h4>' + x.summary.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') : '') +
       '<div class="mb-use">' + (x.atSchool ? '<div><b>원에서는</b> ' + esc(x.atSchool) + '</div>' : '') + (x.atHome ? '<div><b>가정에서는</b> ' + esc(x.atHome) + '</div>' : '') + '</div>' +
-      '<p class="mb-note">이 요약은 중부산동심이 책을 읽고 정리한 글입니다. 자세한 내용은 책에서 확인해 주세요.</p>' +
+      '<p class="mb-note">이 요약은 동광주동심이 책을 읽고 정리한 글입니다. 자세한 내용은 책에서 확인해 주세요.</p>' +
       '<div class="mb-btns"><button type="button" class="btn btn-line mb-share" data-book="' + x.date + '">공유하기</button></div></div>';
     dlg.showModal();
     (function () { var v = dlg.querySelector('.mb-vwrap video'); if (!v) return; v.preload = 'metadata'; })();

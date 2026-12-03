@@ -66,10 +66,10 @@ if (tiles) {
     n = areaOf(n);
     const list = PROGRAMS.filter(p => p.area === n);
     areaGuide.querySelector('.area-guide-body').innerHTML = `
-      <div class="area-guide-title"><img src="${icon(n)}" alt=""><div><small>중부산동심 자체 요약 자료</small><h2 id="area-guide-title">${esc(n)} 프로그램</h2><p>${list.length}개 프로그램을 한눈에 비교해 보세요.</p></div></div>
+      <div class="area-guide-title"><img src="${icon(n)}" alt=""><div><small>동광주동심 자체 요약 자료</small><h2 id="area-guide-title">${esc(n)} 프로그램</h2><p>${list.length}개 프로그램을 한눈에 비교해 보세요.</p></div></div>
       <div class="area-guide-list">${list.map(p => `<article><div class="area-guide-meta"><span>${esc(p.target)}</span>${p.vendor ? `<span>${esc(p.vendor)}</span>` : ''}</div><h3>${esc(p.name)}</h3>${p.intro ? `<p>${esc(p.intro)}</p>` : ''}<ul>${p.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="area-guide-media">${(CARD_LINKS[p.name] || []).map(([t, id]) => cardLinkHtml(p.name, t, id, n)).join('')}</div><a href="contact.html?area=${encodeURIComponent(n)}&program=${encodeURIComponent(p.name)}">이 프로그램 상담하기 →</a></article>`).join('')}</div>
       <section class="area-media-viewer" hidden aria-label="원본 자료 미리보기"></section>
-      <p class="area-guide-note">프로그램 요약은 중부산동심이 작성했습니다. 카탈로그와 프로그램홍보영상은 누구나 바로 볼 수 있어요. 연도가 표시된 구자료는 최신 구성과 다를 수 있습니다.</p>
+      <p class="area-guide-note">프로그램 요약은 동광주동심이 작성했습니다. 카탈로그와 프로그램홍보영상은 누구나 바로 볼 수 있어요. 연도가 표시된 구자료는 최신 구성과 다를 수 있습니다.</p>
       <a class="area-guide-all" href="programs.html?area=${encodeURIComponent(n)}">${esc(n)} 프로그램 페이지 전체 보기 →</a>`;
     areaGuide.showModal();
   };
@@ -142,7 +142,7 @@ if (cards) {
     <h3>아이의 마음에서 관계로</h3><p>감정을 알아차리고 표현하는 일에서 시작해 친구의 생각을 살피고, 함께 해결하며 스스로 선택하는 연습으로 이어집니다.</p>
     <div class="guide-steps"><div><b>1 · 나</b><span>내 감정과 행동 이해하기</span></div><div><b>2 · 우리</b><span>공감·소통·협력하기</span></div><div><b>3 · 성장</b><span>긍정적으로 생각하고 조절하기</span></div></div>
     <h3>교실에서의 활용</h3><ul><li>SEL 그림책과 놀이·게임으로 마음과 관계를 이야기합니다.</li><li>마음 일기장과 아침 클래스 타임 카드로 일상에 연결합니다.</li><li>활동 범위와 교구 구성은 2027학년도 최신 공급사 자료로 확인합니다.</li></ul>
-    <p class="guide-note">위 프로그램 요약은 중부산동심이 작성했습니다. 카탈로그의 내용과 실제 공급 범위는 최신 안내를 확인해 주세요.</p>
+    <p class="guide-note">위 프로그램 요약은 동광주동심이 작성했습니다. 카탈로그의 내용과 실제 공급 범위는 최신 안내를 확인해 주세요.</p>
     <a class="guide-contact" href="contact.html?area=%EC%82%AC%ED%9A%8C%EC%A0%95%EC%84%9C&program=%EC%85%80%EC%97%85%ED%82%A4%EC%A6%88%20(SEL%20UP)">상담·샘플 요청하기</a></div>`;
   document.body.append(guide);
   cards.addEventListener('click', e => { if (e.target.closest('.guide-link')) { e.preventDefault(); guide.showModal(); } });
@@ -164,7 +164,7 @@ if (form) {
     const f = new FormData(form), err = $('#err');
     if (!String(f.get('name')).trim() || !String(f.get('tel')).trim()) { err.style.display = 'block'; err.textContent = '성함과 연락처를 적어 주세요.'; return; }
     err.style.display = 'none';
-    text = ['[중부산동심 상담 신청]', '구분: ' + f.get('who'), '원 유형: ' + f.get('type'), '원 이름: ' + (f.get('org') || '-'), '성함: ' + f.get('name'), '연락처: ' + f.get('tel'), '관심 영역: ' + (f.getAll('area').join(', ') || '-'), '참석 인원·주문 수량: ' + (f.get('qty') || '-'), '문의: ' + (f.get('msg') || '-')].join('\n');
+    text = ['[동광주동심 상담 신청]', '구분: ' + f.get('who'), '원 유형: ' + f.get('type'), '원 이름: ' + (f.get('org') || '-'), '성함: ' + f.get('name'), '연락처: ' + f.get('tel'), '관심 영역: ' + (f.getAll('area').join(', ') || '-'), '참석 인원·주문 수량: ' + (f.get('qty') || '-'), '문의: ' + (f.get('msg') || '-')].join('\n');
     $('#outText').textContent = text;
     $('#smsBtn').href = 'sms:' + TEL + '?&body=' + encodeURIComponent(text);
     const r = $('#result'), btn = $('#sendBtn'), title = $('#resultTitle'), btns = r.querySelector('.btns');

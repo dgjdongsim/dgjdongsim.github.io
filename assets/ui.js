@@ -1,4 +1,4 @@
-/* 중부산동심 공통 화면 보정 (2026-12-01, 홈페이지 점검 보고서 4·5번 항목 반영)
+/* 동광주동심 공통 화면 보정 (2026-12-01, 홈페이지 점검 보고서 4·5번 항목 반영)
    - 모든 페이지에서 stats.js가 불러옵니다.
    - 휴대폰·태블릿 하단 메뉴 "더보기", 줄바꿈·터치 크기, 팝업 닫기(Esc·바깥 누르기) 통일,
      프로그램 결과 자동 스크롤, 휴대폰 카탈로그 크게 보기, OT 자료 용량 안내·미리보기, 책 페이지 이전/다음·공유 */
@@ -14,7 +14,7 @@
     /* 줄바꿈: 전화번호는 한 줄, 한글은 단어 단위 */
     'a[href^="tel:"]{white-space:nowrap}',
     'h1,h2,h3,h4,.lead,.eyebrow,.tag,p,li,dd,figcaption{word-break:keep-all;overflow-wrap:break-word}',
-    /* 홈 첫 화면: 휴대폰에서 제목(중부산동심)이 화면 밖으로 잘리지 않게 */
+    /* 홈 첫 화면: 휴대폰에서 제목(동광주동심)이 화면 밖으로 잘리지 않게 */
     '@media(max-width:1080px){.home-hero>.wrap{grid-template-columns:minmax(0,1fr)!important}.home-hero>.wrap>*{min-width:0}}',
     /* 하단 메뉴 더보기 (휴대폰·태블릿) */
     '.dock .dock-more{display:none;border:0;background:none;font:inherit;cursor:pointer;justify-items:center;gap:5px;padding:8px 4px 6px;border-radius:20px;font-weight:800;color:#2B3B55;white-space:nowrap;letter-spacing:-.04em}',
@@ -166,7 +166,7 @@
       var mm = document.querySelector('.mm.on'); if (!mm) return;
       var h = mm.querySelector('.mm-head h3'); var note = mm.querySelector('.mm-eb-note');
       var isEb = false; /* 2026-12-01 전자칠판 안내 삽입은 창 멈춤 위험으로 중지 */
-      if (isEb && !note) { var head = mm.querySelector('.mm-head'); if (head) head.insertAdjacentHTML('afterend', '<p class="mm-eb-note">견적 문의: 중부산동심 <a href="tel:0519004777">051-900-4777</a> · 카탈로그 속 \'지사\'는 중부산동심을 뜻합니다.</p>'); }
+      if (isEb && !note) { var head = mm.querySelector('.mm-head'); if (head) head.insertAdjacentHTML('afterend', '<p class="mm-eb-note">견적 문의: 동광주동심 <a href="tel:0519004777">051-900-4777</a> · 카탈로그 속 \'지사\'는 동광주동심을 뜻합니다.</p>'); }
       else if (!isEb && note) note.remove();
       if (window.innerWidth > 600 || !seen) return;
       var mv = mm.querySelector('.mv'); var img = mv && mv.querySelector('.mv-img');
