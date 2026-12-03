@@ -189,7 +189,7 @@ document.body.appendChild(t);});
 <script>
 (function(){
 var R=document.getElementById('ntReader'),B=document.getElementById('ntBody');
-function open(id){var tp=document.getElementById('art-'+id);if(!tp)return;B.innerHTML='';B.appendChild(tp.content.cloneNode(true));
+function open(id){var tp=document.getElementById('art-'+id);if(!tp)return;B.innerHTML='';B.appendChild(tp.content.cloneNode(true));var ab=B.querySelector('.ab');if(ab&&!ab.querySelector('.nt-x2')){var w=document.createElement('div');w.className='nt-x2w';w.innerHTML='<button type="button" class="nt-x2" aria-label="닫고 목록으로">✕</button>';ab.appendChild(w);}
 B.querySelectorAll('[data-copy]').forEach(function(el){var b=document.createElement('button');b.className='cp';b.type='button';b.textContent='📋 문장 복사';b.onclick=function(){var txt=el.childNodes[0]?el.innerText.replace(/📋 문장 복사|✓ 복사됨/g,'').trim():'';(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent='✓ 복사됨';setTimeout(function(){b.textContent='📋 문장 복사'},1800)}).catch(function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);});};el.appendChild(b);});
 R.classList.add('open');R.scrollTop=0;document.body.style.overflow='hidden';if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);}
 function close(){R.classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);}
