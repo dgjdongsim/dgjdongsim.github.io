@@ -233,6 +233,8 @@
     }
     /* 메뉴 페이지 번호 줄(.tabs): 1번 파트너 혜택 → 원운영데스크 */
     document.querySelectorAll('.tabs a[data-p="benefit"]').forEach(function (t) { t.setAttribute('data-p', 'desk'); t.href = '/desk'; t.innerHTML = '<i>1</i>원운영데스크'; });
+    /* 6번 학부모 안내 → 자료실 */
+    document.querySelectorAll('.tabs a[data-p="parents"]').forEach(function (t) { t.setAttribute('data-p', 'resources'); t.href = '/resources'; t.innerHTML = '<i>6</i>자료실'; t.classList.toggle('on', /^\/resources/.test(location.pathname)); });
     var d = document.querySelector('nav.dock');
     if (d && !d.querySelector('.dock-desk')) {
       var k = document.createElement('a'); k.className = 'dock-desk'; k.setAttribute('data-p', 'desk'); k.href = '/desk'; k.setAttribute('aria-label', '원운영데스크');
